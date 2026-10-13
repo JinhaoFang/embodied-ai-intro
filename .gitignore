@@ -1,0 +1,24 @@
+# 本地学习状态与个人偏好（不要提交到公开仓库）
+.learning/
+.env
+.env.*
+!.env.example
+# 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+# 设备日志/大型实验结果和训练权重（公开前先脱敏并筛选）
+outputs/
+runs/
+wandb/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+# OS/editor
+.DS_Store
+.vscode/
+.claude
+.agents
