@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" width="820" height="540" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<title>两连杆平面机械臂：同一个手的位置有两组关节角（逆运动学的两个解）</title>
+<rect width="820" height="540" fill="#ffffff"/>
+<path d="M50.0,470.0 A330.0,330.0 0 0 1 710.0,470.0 L410.0,470.0 A29.999999999999993,29.999999999999993 0 0 0 350.0,470.0 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="704.0" y="440.0" text-anchor="end" font-size="13" fill="#64748b">灰色：可到达区域的上半部分</text>
+<text x="704.0" y="458.0" text-anchor="end" font-size="13" fill="#64748b">内半径 L1−L2，外半径 L1+L2</text>
+<line x1="40.0" y1="470.0" x2="720.0" y2="470.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="724.0" y="475.0" font-size="13" fill="#64748b">x</text>
+<line x1="380.0" y1="480.0" x2="380.0" y2="130.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="376.0" y="124.0" text-anchor="end" font-size="13" fill="#64748b">y</text>
+<polyline points="380.0,470.0 535.884572681199,380.0000000000001 574.7074294465772,235.11112605663988" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="535.884572681199" cy="380.0000000000001" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<polyline points="380.0,470.0 439.53112449607204,300.12932796908945 574.707429446577,235.11112605663973" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<circle cx="439.53112449607204" cy="300.12932796908945" r="6" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<rect x="364.0" y="470.0" width="32" height="14" fill="#475569"/>
+<circle cx="380.0" cy="470.0" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="574.7074294465772" cy="235.1111260566398" r="7" fill="#0f172a"/>
+<text x="586.7074294465772" y="225.1111260566398" font-size="14" fill="#0f172a">手（末端）(0.325, 0.391) m</text>
+<text x="404.0" y="492.0" font-size="13" fill="#0f172a">基座坐标系原点</text>
+<text x="549.884572681199" y="402.0000000000001" font-size="13" fill="#2563eb">肘</text>
+<text x="427.53112449607204" y="290.12932796908945" text-anchor="end" font-size="13" fill="#b45309">肘</text>
+<line x1="30" y1="31" x2="70" y2="31" stroke="#2563eb" stroke-width="5"/>
+<text x="80" y="36" font-size="14" fill="#0f172a">解 1（本例给定的关节角）：θ1 = 30.0°，θ2 = 45.0°</text>
+<line x1="30" y1="59" x2="70" y2="59" stroke="#b45309" stroke-width="5" stroke-dasharray="7 5"/>
+<text x="80" y="64" font-size="14" fill="#0f172a">解 2（另一种肘部朝向）：θ1 = 70.7°，θ2 = -45.0°</text>
+<text x="30" y="96" font-size="13" fill="#64748b">L1 = 0.3 m，L2 = 0.25 m；角度从 x 轴起逆时针为正，θ2 是第二节相对第一节转过的角</text>
+</svg>

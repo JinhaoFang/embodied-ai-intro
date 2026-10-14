@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 712" width="900" height="712" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<title>一个动作在 RoboTwin 里怎样变成关节运动：规划、时间参数化、每个物理小步内的控制与物理推进</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<rect width="900" height="712" fill="#ffffff"/>
+
+<text x="40" y="34" font-size="13" fill="#64748b">左列：发生了什么（RoboTwin 中的对应代码）</text>
+<text x="660" y="34" font-size="13" fill="#64748b">右列：属于哪门学问</text>
+
+<rect x="40" y="50" width="580" height="86" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="60" y="78" font-size="16" font-weight="700" fill="#1d4ed8">策略给出一个动作</text>
+<text x="60" y="102" font-size="13" fill="#475569">关节格式 qpos：12 个目标关节角 + 2 个夹爪值，共 14 个数</text>
+<text x="60" y="122" font-size="13" fill="#475569">末端格式 ee：每只手臂 位置 3 + 四元数 4 + 夹爪 1，共 16 个数</text>
+
+<line x1="330" y1="136" x2="330" y2="158" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="40" y="160" width="580" height="74" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="60" y="188" font-size="16" font-weight="700" fill="#0f172a">仅末端格式：换坐标系，求关节路径</text>
+<text x="60" y="212" font-size="13" fill="#475569">目标位姿 世界坐标系 → 机器人基座坐标系；规划器求逆运动学并避开碰撞（plan_path）</text>
+<rect x="660" y="172" width="200" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="760" y="202" text-anchor="middle" font-size="14" fill="#0f172a">坐标变换 · 逆运动学 · 规划</text>
+
+<line x1="330" y1="234" x2="330" y2="256" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="40" y="258" width="580" height="74" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+<text x="60" y="286" font-size="16" font-weight="700" fill="#0f172a">把路径排上时间表</text>
+<text x="60" y="310" font-size="13" fill="#475569">每 1/250 秒一个关节目标点，附带目标速度（关节格式用 TOPP）</text>
+<rect x="660" y="270" width="200" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="760" y="300" text-anchor="middle" font-size="14" fill="#0f172a">轨迹生成</text>
+
+<line x1="330" y1="332" x2="330" y2="362" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="24" y="364" width="852" height="270" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="8 6"/>
+<text x="44" y="390" font-size="14" font-weight="700" fill="#475569">每个物理小步（1/250 秒）重复一次，直到这段路径走完或任务成功</text>
+
+<rect x="40" y="404" width="580" height="60" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+<text x="60" y="429" font-size="15" font-weight="700" fill="#0f172a">设定关节驱动目标，加上重力补偿</text>
+<text x="60" y="451" font-size="13" fill="#475569">set_drive_target / set_drive_velocity_target；compute_passive_force → set_qf</text>
+
+<line x1="330" y1="464" x2="330" y2="478" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="40" y="480" width="580" height="60" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+<text x="60" y="505" font-size="15" font-weight="700" fill="#0f172a">PD 驱动算力矩：力矩 = 刚度 × 角度差 + 阻尼 × 速度差</text>
+<text x="60" y="527" font-size="13" fill="#475569">角度差 = 目标角 − 实际角；在物理求解器内部计算；默认刚度 1000、阻尼 200</text>
+<rect x="660" y="432" width="200" height="80" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="760" y="467" text-anchor="middle" font-size="14" fill="#0f172a">控制</text>
+<text x="760" y="489" text-anchor="middle" font-size="12" fill="#64748b">目标 → 力矩</text>
+
+<line x1="330" y1="540" x2="330" y2="554" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="40" y="556" width="580" height="60" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+<text x="60" y="581" font-size="15" font-weight="700" fill="#0f172a">物理引擎推进一步，然后检查是否成功</text>
+<text x="60" y="603" font-size="13" fill="#475569">力矩、重力、接触力 → 加速度 → 新的关节角和物体位置；check_success</text>
+<rect x="660" y="561" width="200" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="760" y="591" text-anchor="middle" font-size="14" fill="#0f172a">动力学 · 接触</text>
+
+<line x1="330" y1="634" x2="330" y2="656" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="40" y="658" width="580" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="60" y="686" font-size="15" font-weight="700" fill="#1d4ed8">新观测：相机图像 + 记录的关节值（交回策略）</text>
+</svg>

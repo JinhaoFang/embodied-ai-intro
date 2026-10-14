@@ -8,7 +8,7 @@
 | 编号 | 资料 | 本手册用它支持什么 | 核验 |
 |---|---|---|---|
 | R1 | Liu et al., *Aligning Cyber Space with Physical World: A Comprehensive Survey on Embodied AI*, [arXiv:2407.06886](https://arxiv.org/abs/2407.06886)（v8，2025-08-25） | 领域骨架：具身感知、具身交互、具身智能体、虚实迁移四个研究目标；第 II 节列出 6 类机器人形态（固定基座、轮式、履带、四足、人形、仿生）及其擅长场景 | 2026-10-13 核验摘要页；2026-10-14 核验第 II 节 |
-| R2 | Lynch & Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017；[官方免费预印本与视频](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) | 自由度、运动学、控制（第 2 周主教材） | 2026-10-13 核验书目信息与免费资源；内容待逐章核对 |
+| R2 | Lynch & Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017；[官方免费预印本与视频](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) | 第 2 周：自由度与位形（2.1 节、定义 2.1）、任务空间与工作空间（2.5 节）、坐标系与四元数（第 3 章）、正运动学（第 4 章开头、例 4.3 关于 6 自由度）、逆运动学的多解与无解（第 6 章开头）、动力学定义（第 8 章）、控制系统组成与 PD 控制及重力下的稳态误差（11.1 节、11.4.1 节）、运动与力不能在同一方向独立控制（第 1 章）、接触三要素（第 12 章开头）；读者疑问补充：直流电机力矩 = 力矩常数 × 电流、力矩指令即电流指令、驱动器调电压、减速器放大力矩（8.9 节），轨迹 = 路径 + 时间安排、时间最优时间安排（第 9 章开头、9.4 节），PID 与 I 项稳定上限、“很多机器人控制器 Ki = 0”、前馈控制（11.4.1 节） | 2026-10-13 核验书目信息；2026-10-14 逐段核对上述章节。所读 PDF 为官网链接的 2017 年 5 月预印本；官网说明 2019 年 12 月的更新版只做了少量更正和补充，引用页码时以章节号为准 |
 | R3 | Capuano et al., *Robot Learning: A Tutorial*, [arXiv:2510.12403](https://arxiv.org/abs/2510.12403) | 第 4 周的行为克隆、强化学习、VLA 入门候选教材 | 仅核对书目信息 |
 | R4 | Gymnasium 文档：[Env API](https://gymnasium.farama.org/api/env/) | `reset()` 和 `step()` 的返回值；terminated（按任务规则终止）与 truncated（规则之外的截断，常为超时）；Gymnasium 本身不定义“成功” | 2026-10-13 核验 |
 | R5 | Kim et al., *OpenVLA*, [arXiv:2406.09246](https://arxiv.org/abs/2406.09246) | VLA 的代表：7B 参数、约 97 万条真实机器人示范 | 2026-10-13 核验摘要页 |
@@ -20,17 +20,22 @@
 |---|---|---|---|
 | R6 | Isaac Sim [官方文档](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html) | 可导入 URDF / MJCF / USD；PhysX 或 Newton 物理；RTX 传感器；合成数据 | 6.1.0 下载页标注 2026 年 9 月发布；2026-10-13 核验 |
 | R7 | Isaac Lab [官方文档](https://isaac-sim.github.io/IsaacLab/main/index.html)、[Releases](https://github.com/isaac-sim/IsaacLab/releases) | 官方定位：构建在 Isaac Sim 上的统一、模块化机器人学习框架；`decimation` 的定义（每个策略周期内的物理步数），环境步长 = decimation × 物理步长 | 最新为 v3.0.0-EA（抢先体验版，对应 Isaac Sim 6.1）；2026-10-13 核验 |
-| R8 | RoboTwin 2.0：论文 [arXiv:2506.18088](https://arxiv.org/abs/2506.18088)；[官方代码](https://github.com/RoboTwin-Platform/RoboTwin)（MIT 许可） | 50 个双臂任务、5 种本体、5 类域随机化。代码层面：依赖 `sapien==3.0.0b1`；`place_empty_cup` 的场景随机化、专家脚本读取真值、成功判定规则；本任务步数上限 500；物理步长默认 1/250 秒；一个动作内部拆成多个物理小步并逐步检查成功；评测脚本的成功率计算和“专家做不成的开局被跳过” | 代码基于 main 分支 commit ea8b211；2026-10-14 核验 |
+| R8 | RoboTwin 2.0：论文 [arXiv:2506.18088](https://arxiv.org/abs/2506.18088)；[官方代码](https://github.com/RoboTwin-Platform/RoboTwin)（MIT 许可） | 50 个双臂任务、5 种本体、5 类域随机化。代码层面：依赖 `sapien==3.0.0b1`；`place_empty_cup` 的场景随机化、专家脚本读取真值、成功判定规则；本任务步数上限 500；物理步长默认 1/250 秒；一个动作内部拆成多个物理小步并逐步检查成功；评测脚本的成功率计算和“专家做不成的开局被跳过”。第 2 周补充：`take_action` 的两种动作格式、TOPP 时间参数化、规划失败时手臂不动；`robot.py` 的驱动刚度 1000 / 阻尼 200、`compute_passive_force` 重力补偿、观测读 `get_drive_target()` 而非 `get_qpos()`；`planner.py` 世界坐标系到基座坐标系的换算与 cuRobo 规划 | 代码基于 main 分支 commit ea8b211；2026-10-14 核验 |
 | R9 | RoboDojo：[arXiv:2607.04434](https://arxiv.org/abs/2607.04434)、[官方代码](https://github.com/RoboDojo-Benchmark/RoboDojo) | 仿真加真机的统一评测：42 个仿真任务（基于 Isaac Sim）+ 18 个真机任务；当前版本只提供评测；策略经 XPolicyLab 接入 | README 徽标为 Isaac Sim 5.1 / Isaac Lab 2.3；2026-10-13 核验 |
-| R10 | Hugging Face LeRobot：[RoboTwin 文档](https://huggingface.co/docs/lerobot/robotwin)；数据集 [`lerobot/robotwin_unified`](https://huggingface.co/datasets/lerobot/robotwin_unified) | 本体 aloha-agilex 共 14 个自由度，三路相机；数据集元数据：27,500 局、标注 30 帧/秒，`observation.state` 和 `action` 均为 14 维；第 15950 局为“把空杯放到杯垫上”，179 帧 | 文档是第三方封装，非 RoboTwin 官方；文档称数据集为 Apache 2.0 许可、超过 10 万条轨迹，但数据集元数据显示 27,500 局，原因未查明；2026-10-14 核验 |
+| R10 | Hugging Face LeRobot：[RoboTwin 文档](https://huggingface.co/docs/lerobot/robotwin)；数据集 [`lerobot/robotwin_unified`](https://huggingface.co/datasets/lerobot/robotwin_unified) | 本体 aloha-agilex 共 14 个自由度，三路相机；数据集元数据：27,500 局、标注 30 帧/秒，`observation.state` 和 `action` 均为 14 维；第 15950 局为“把空杯放到杯垫上”，179 帧 ；环境封装 [`src/lerobot/envs/robotwin.py`](https://github.com/huggingface/lerobot/blob/main/src/lerobot/envs/robotwin.py)（main 分支 commit ae2b57f）用 `joint_action` 作为策略看到的关节状态 | 文档是第三方封装，非 RoboTwin 官方；文档称数据集为 Apache 2.0 许可、超过 10 万条轨迹，但数据集元数据显示 27,500 局，原因未查明；2026-10-14 核验 |
 | R11 | LeRobot 数据集可视化工具：[Space](https://huggingface.co/spaces/lerobot/visualize_dataset)、[源码](https://github.com/huggingface/lerobot-dataset-visualizer) | 第 1 周微实践：同步播放视频和关节曲线 | 链接返回正常（2026-10-14）；实际界面未目视检查 |
+| R13 | SAPIEN 文档：[Hello World](https://sapien-sim.github.io/docs/user_guide/getting_started/hello_world.html)、[Drive Robot with PID Controller](https://sapien-sim.github.io/docs/user_guide/robotics/pid.html)；[GitHub](https://github.com/haosulab/SAPIEN) | 默认用 PhysX 5 模拟刚体；关节驱动公式：力 = 刚度 ×（目标位置 − 位置）+ 阻尼 ×（目标速度 − 速度）；不补偿被动力也不关重力时有稳态误差 | 文档为 sapien 3.0；RoboTwin 依赖 3.0.0b1（2024-05-22 发布）；2026-10-14 核验 |
+| R14 | SciPy 文档：[`Rotation.as_quat`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.as_quat.html) | 默认四元数顺序为 (x, y, z, w)，`scalar_first=True` 时实部在前 | 2026-10-14 核验 |
+| R15 | mplib 源码：[`mplib/planner.py`](https://github.com/haosulab/MPlib/blob/main/mplib/planner.py) 的 `TOPP` | “Time-Optimal Path Parameterization”：用 toppra 在关节速度和加速度上限约束下求最快时间表 | 读的是 main 分支，RoboTwin 实际依赖的 mplib 版本未核对；2026-10-14 核验 |
 
 ## 本手册自己的数据观察（Agent 执行，非论文结论）
 
 | 观察 | 方法 | 日期 |
 |---|---|---|
-| 第 15950 局中，每一帧的 `action` 都等于下一帧的 `observation.state`（最大差值 0） | 读取数据集 parquet 文件逐帧比较 | 2026-10-14 |
+| 第 15950 局中，每一帧的 `action` 都等于下一帧的 `observation.state`（最大差值 0）。原因：RoboTwin 记录的关节值是驱动目标（见 R8） | 读取数据集 parquet 文件逐帧比较 | 2026-10-14 |
 | 第 15950 局的夹爪与关节时间线（第 1 周 3.7 节） | 同上，结合从头部相机视频截取的 6 个关键帧 | 2026-10-14 |
+| 第 15950 局右臂各关节在第 30→70、90→140 帧的变化量（第 2 周第 8 节 B（答案在第 12 节）） | 同上，读取 `observation.state` 第 8–14 维 | 2026-10-14 |
+| 两连杆正/逆运动学数值、单关节 PD 四种情形与 PID 对比（第 2 周第 4、5、10 节，图 5–7） | 运行 [`experiments/w02_minimal_principles.py`](../experiments/w02_minimal_principles.py)（仅 Python 标准库，无随机数） | 2026-10-14 |
 
 ## 尚未核验，正文不作为结论
 
@@ -40,3 +45,5 @@
 | RoboDojo 的排行榜数字、真机本体，以及“真机部分只是补充检查”这一说法 | 只在检索摘要里出现，原文未找到 | 需要引用时打开论文正文 |
 | 第 1 周第 4 节“各任务分支的观测、动作、成功条件”，以及 7.2 节“策略与控制的分界线会移动” | 概念性说法，未逐一对照平台 | 用到对应分支时核对 |
 | 夹爪 vs 灵巧手、是否需要触觉等关于身体的争论 | 未找到合适的一手来源，正文未写 | 需要时专门调研 |
+| 数据集 `observation.state` 来自 RoboTwin 的 `joint_action`（驱动目标） | 由 R8、R10 代码与第 15950 局观察推断，转换脚本未找到 | 找到 LeRobot 的 RoboTwin 数据转换脚本后核对 |
+| aloha-agilex 各关节的物理含义、底座在世界坐标系中的位置 | 只有数据集里的关节名和代码默认值 | 读本体资产中的 URDF 与 config.yml |
