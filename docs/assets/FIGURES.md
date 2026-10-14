@@ -8,3 +8,6 @@
 
 | 图 | 读者看完应理解什么 | 类型 | 编辑源文件 / 脚本 | 证据等级与示意状态 | 使用位置 | 生图授权 / 检查备注 |
 |---|---|---|---|---|---|---|
+| 图 1 三把尺子 | 闭环环节、任务分支、工具生态是三把不同的尺子，同一样东西在每把尺子上都有位置 | 知识地图（分类，无箭头） | [`fig-01-three-views.svg`](fig-01-three-views.svg)（手写 SVG，直接编辑） | 教学归纳，非实测；平台归类依据 resources R6–R10 | `docs/knowledge-map.md` §3；`docs/chapters/week-01.md` §2 | 非生成式。v2（2026-10-14）修正“三列彼此独立”的矛盾说法，并合并重叠的工具格；Agent 以 960×520 渲染检查；学习者未审阅 |
+| 图 2 闭环与一次 step 的内部 | 策略在环境外；一次 step 内部由控制器、物理推进、感知和成功判定组成；成功规则在设计时写定；评测脚本统计成功率 | 闭环数据流图 + 系统边界 | [`fig-02-closed-loop.svg`](fig-02-closed-loop.svg)（手写 SVG，直接编辑） | 以 RoboTwin `place_empty_cup` 为例的教学抽象；依据 R4、R8（官方代码）；非实测 | `docs/chapters/week-01.md` §3 | 非生成式。v2（2026-10-14）加入 step 边界和评测出口；Agent 以 960×690 渲染检查；学习者未审阅 |
+| 图 3 第 15950 局关键帧 | 把示范时间线和真实画面对上（第 0、60、90、130、155、178 帧） | 数据截图拼图 | [`fig-03-episode15950-keyframes.png`](fig-03-episode15950-keyframes.png)：用 ffmpeg 从 `lerobot/robotwin_unified` 的 `videos/observation.images.cam_high/chunk-000/file-112.mp4` 按时间戳（起点 844.567 秒，+帧号/30）截取，缩放到 320 宽后 3×2 拼接 | **真实数据截图**，非示意 | `docs/chapters/week-01.md` §3.7、§5 | 非生成式。许可：LeRobot 文档称数据集为 Apache 2.0，但数据集页面无许可证说明；**公开发布前请学习者确认** |

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<title>具身智能的三种切法：闭环环节、任务分支、工具生态</title>
+<rect width="960" height="520" fill="#ffffff"/>
+<rect x="20" y="20" width="290" height="418" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="165" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">闭环环节</text>
+<text x="165" y="78" text-anchor="middle" font-size="14" fill="#475569">系统怎么运转</text>
+<rect x="38" y="98" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="52" y="122" font-size="16" font-weight="600" fill="#0f172a">任务与成功条件</text>
+<text x="52" y="143" font-size="14" fill="#475569">做什么、怎样算成功</text>
+<rect x="38" y="164" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="52" y="188" font-size="16" font-weight="600" fill="#0f172a">感知与观测</text>
+<text x="52" y="209" font-size="14" fill="#475569">传感器给策略看什么</text>
+<rect x="38" y="230" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="52" y="254" font-size="16" font-weight="600" fill="#0f172a">策略</text>
+<text x="52" y="275" font-size="14" fill="#475569">观测 → 动作的决策</text>
+<rect x="38" y="296" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="52" y="320" font-size="16" font-weight="600" fill="#0f172a">控制与执行</text>
+<text x="52" y="341" font-size="14" fill="#475569">动作 → 电机与关节运动</text>
+<rect x="38" y="362" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="52" y="386" font-size="16" font-weight="600" fill="#0f172a">物理环境与反馈</text>
+<text x="52" y="407" font-size="14" fill="#475569">世界变化，产生下一次观测</text>
+<rect x="335" y="20" width="290" height="418" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="480" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">任务分支</text>
+<text x="480" y="78" text-anchor="middle" font-size="14" fill="#475569">解决什么问题</text>
+<rect x="353" y="98" width="254" height="56" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="367" y="122" font-size="16" font-weight="600" fill="#0f172a">操作 Manipulation</text>
+<text x="367" y="143" font-size="14" fill="#475569">抓取、放置、开抽屉</text>
+<text x="595" y="122" text-anchor="end" font-size="14" font-weight="600" fill="#2563eb">本手册主线</text>
+<rect x="353" y="164" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="367" y="188" font-size="16" font-weight="600" fill="#0f172a">导航 Navigation</text>
+<text x="367" y="209" font-size="14" fill="#475569">在空间中到达目标</text>
+<rect x="353" y="230" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="367" y="254" font-size="16" font-weight="600" fill="#0f172a">移动与运动控制</text>
+<text x="367" y="275" font-size="14" fill="#475569">行走、平衡、全身控制</text>
+<rect x="353" y="296" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="367" y="320" font-size="16" font-weight="600" fill="#0f172a">交互与问答</text>
+<text x="367" y="341" font-size="14" fill="#475569">带语言的探索与问答</text>
+<rect x="650" y="20" width="290" height="418" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="795" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">工具生态</text>
+<text x="795" y="78" text-anchor="middle" font-size="14" fill="#475569">用什么实现</text>
+<rect x="668" y="98" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="682" y="122" font-size="16" font-weight="600" fill="#0f172a">仿真器</text>
+<text x="682" y="143" font-size="14" fill="#475569">例：Isaac Sim</text>
+<rect x="668" y="164" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="682" y="188" font-size="16" font-weight="600" fill="#0f172a">机器人学习框架</text>
+<text x="682" y="209" font-size="14" fill="#475569">例：Isaac Lab</text>
+<rect x="668" y="230" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="682" y="254" font-size="16" font-weight="600" fill="#0f172a">任务集 + 示范数据 + 基准</text>
+<text x="682" y="275" font-size="14" fill="#475569">例：RoboTwin 2.0</text>
+<rect x="668" y="296" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="682" y="320" font-size="16" font-weight="600" fill="#0f172a">仿真 + 真机统一评测</text>
+<text x="682" y="341" font-size="14" fill="#475569">例：RoboDojo</text>
+<rect x="668" y="362" width="254" height="56" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="682" y="386" font-size="16" font-weight="600" fill="#0f172a">现成的策略模型</text>
+<text x="682" y="407" font-size="14" fill="#475569">例：OpenVLA</text>
+<text x="20" y="470" font-size="15" fill="#0f172a">三列是三把不同的尺子，不是三个互斥的分组：同一样东西在每一列都能找到位置。</text>
+<text x="20" y="498" font-size="15" fill="#475569">例：RoboTwin 2.0 —— 工具：任务集与数据平台；分支：操作；在闭环里：定义任务和成功判定。</text>
+</svg>
