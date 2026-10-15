@@ -24,7 +24,6 @@
     "figures": "docs/assets/FIGURES.md",
     "agents": "AGENTS.md",
     "agent_docs": "docs/agents",
-    "research": "docs/research",
     "templates": "docs/templates",
     "experiment_code": "experiments"
   }
