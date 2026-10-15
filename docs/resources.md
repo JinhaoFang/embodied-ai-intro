@@ -33,6 +33,10 @@
 | R19 | OpenUSD：[Introduction to USD](https://openusd.org/release/intro.html) | 第 3 周：USD 用于交换和组装 3D 场景；分层与非破坏性覆盖；schema（几何、材质、物理等） | 文档版本 26.08；2026-10-14 核验 |
 | R20 | PhysX 5 文档：[Simulation](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/docs/Simulation.html) | 第 3 周：`simulate(dt)` 把场景里所有物体向前推进这段时间，推进期间不允许读写场景；固定步长与子步（模拟频率高于应用更新率时用子步） | 读的是 5.5.1 版页面；2026-10-14 核验 |
 | R21 | XPolicyLab：[README](https://github.com/XPolicyLab/XPolicyLab)、论文 [arXiv:2608.09892](https://arxiv.org/abs/2608.09892)（v3，2026-08-25） | 第 3 周：策略与评测环境之间的统一接口，把 N×M 套接线降为 N+M；统一观测、动作、轨迹格式和最小适配器接口；策略以服务运行，经 websocket 与环境客户端通信；README 称截至 2026 年 10 月接入 63 个策略（论文摘要写 42 个，是更早的数字；摘要说同一套适配器服务 RoboTwin 与 RoboDojo 仿真评测，也用于标准化真机评测） | README 读到“Supported Benchmarks”一节，论文只读摘要；2026-10-14 核验 |
+| R22 | MuJoCo 官方文档：[Overview](https://mujoco.readthedocs.io/en/stable/overview.html)、[Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html)、[XML Reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html)、[Python 绑定](https://mujoco.readthedocs.io/en/stable/python.html)、[GitHub](https://github.com/google-deepmind/mujoco)（Apache-2.0）；[MuJoCo Warp](https://mujoco.readthedocs.io/en/stable/mjwarp/index.html)、[Newton](https://github.com/newton-physics/newton)、[Playground](https://github.com/google-deepmind/mujoco_playground) | 第 3 周 2.4、3.5、4.3 节：自我定位“general purpose physics engine”；MJCF 角度默认度、URDF 恒弧度；默认步长 0.002 秒；软接触；碰撞只针对凸形状；文档里的 CCD 指凸体碰撞检测；Python 数组是内存视图 | 3.16.0（2026-10-14 发布）；2026-10-15 读原文，未运行 |
+| R23 | Blender 官方：[下载页](https://www.blender.org/download/)、[物理总览](https://docs.blender.org/manual/en/latest/physics/introduction.html)、[刚体](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)、[命令行参数](https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html)、[作为 Python 模块](https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html)、[PyPI bpy](https://pypi.org/project/bpy/)、[Blender Lab MCP](https://www.blender.org/lab/mcp-server/)；第三方：[BlenderProc](https://github.com/DLR-RM/BlenderProc) | 第 3 周 4.6 节与第 8 节：5.2.2 LTS；物理为动画和特效服务；`blender -b -P`；`bpy` 只支持 Python 3.13；官方 MCP 要求 Blender 5.1 以上，页面警告会无防护地执行 LLM 生成的代码；BlenderProc 是 DLR-RM 的项目；官方没有 URDF / MJCF 导出（依据站内索引检索，不是逐页阅读） | 5.2.2 LTS（2026-09-15）；2026-10-15 读原文，未运行；第三方未读代码 |
+| R24 | Isaac Sim 的 agent 入口：[Agent Skills](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/agent_skills.html)、[Isaac Sim MCP Server](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/isaac_sim_mcp.html)、[Python Server](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/python_server.html)、[Standalone Python](https://docs.isaacsim.omniverse.nvidia.com/latest/python_scripting/manual_standalone_python.html)；`v6.2.0` 标签的 [skills/SKILLS.md](https://github.com/isaac-sim/IsaacSim/blob/v6.2.0/skills/SKILLS.md) | 第 3 周第 8 节：官方 skills（44 个技能目录）；MCP 只做文档检索；Python Server 默认 127.0.0.1:8226、`require_auth` 默认关；安全边界在进程外的沙箱 | Isaac Sim 6.2.0 标签；文档页脚 2026-10-14；2026-10-15 读原文，未运行 |
+| R25 | 其他工具的命令行与 agent 说明：Isaac Lab [skills/README.md](https://github.com/isaac-sim/IsaacLab/blob/develop/skills/README.md)；RoboTwin [README](https://github.com/RoboTwin-Platform/RoboTwin/blob/ea8b211/README.md)（commit ea8b211）；LeRobot [AGENT_GUIDE.md](https://github.com/huggingface/lerobot/blob/main/AGENT_GUIDE.md) | 第 3 周第 8 节：Isaac Lab 17 个面向用户的 skills、`uv run isaaclab train`；RoboTwin 的 `scripts/eval_policy.sh` 与 `--dry-run`；LeRobot 的 21 个 `lerobot-*` 命令 | Isaac Lab `develop` 分支（2026-10-15）；未运行 |
 
 ## 本手册自己的数据观察（Agent 执行，非论文结论）
 
@@ -43,7 +47,7 @@
 | 第 15950 局右臂各关节在第 30→70、90→140 帧的变化量（第 2 周第 8 节 B（答案在第 12 节）） | 同上，读取 `observation.state` 第 8–14 维 | 2026-10-14 |
 | 两连杆正/逆运动学数值、单关节 PD 四种情形与 PID 对比（第 2 周第 4、5、10 节，图 5–7） | 运行 [`experiments/w02_minimal_principles.py`](../experiments/w02_minimal_principles.py)（仅 Python 标准库，无随机数） | 2026-10-14 |
 | 在 Windows 11 上安装并首次启动 Isaac Sim 6.2.0 完整应用（官方 Windows 包，MD5 与下载页一致）：启动日志显示版本 6.2.0、“Isaac Sim Full App is loaded”、识别到显卡和驱动、0 条错误和 9 条无害警告；首次启动约 13.5 分钟（含着色器与扩展预热）；日志显示着色器缓存默认在 `%LOCALAPPDATA%\ov\cache\shaders`、上限 4000 MB，扩展数据在 `%LOCALAPPDATA%\ov\data`；官方兼容性检查器由学习者运行，**检查器面板上的逐项判定没有留下日志，Agent 未看到** | 学习者运行并确认；Agent 读取 Kit 启动日志核对 | 2026-10-15 |
-| 落体步长对比、薄板穿透（逐步检测与扫掠检测）、三种时钟的物理步数、单位陷阱、教学 URDF 的解析与正运动学（第 3 周第 2、3、8 节，图 9）；玩具模型，不是任何物理引擎 | 运行 [`experiments/w03_sim_loop_minimal.py`](../experiments/w03_sim_loop_minimal.py) 与 [`two_link_arm.urdf`](../experiments/assets/two_link_arm.urdf)（仅 Python 标准库，无随机数）；URDF 的正运动学与第 2 周脚本在 (30°, 45°) 上结果一致 | 2026-10-14 |
+| 落体步长对比、薄板穿透（逐步检测与扫掠检测）、三种时钟的物理步数、单位陷阱、教学 URDF 的解析与正运动学（第 3 周第 2、3、9 节，图 9）；玩具模型，不是任何物理引擎 | 运行 [`experiments/w03_sim_loop_minimal.py`](../experiments/w03_sim_loop_minimal.py) 与 [`two_link_arm.urdf`](../experiments/assets/two_link_arm.urdf)（仅 Python 标准库，无随机数）；URDF 的正运动学与第 2 周脚本在 (30°, 45°) 上结果一致 | 2026-10-14 |
 
 ## 尚未核验，正文不作为结论
 
@@ -57,7 +61,11 @@
 | aloha-agilex 各关节的物理含义、底座在世界坐标系中的位置 | 只有数据集里的关节名和代码默认值 | 读本体资产中的 URDF 与 config.yml |
 | Isaac Sim 的许可证条款 | GitHub 仓库 README 徽标写 Apache-2.0，仓库许可证文件显示为多项许可（接口返回“NOASSERTION”）；Isaac Lab README 提示 Isaac Sim 含专有许可组件 | 需要公开引用或分发时读许可证文件 |
 | Isaac Sim 是否支持在 WSL2 上运行 | 官方硬件要求表没有列出 WSL2；容器文档只写明“Docker Compose 网页查看器部署不支持 Windows 主机（含 WSL）”，那只针对这一种部署方式；整体是否支持没有读到明确声明（检索摘要提到 WSL2 的说法只出现在 ROS 2 安装页，未逐页核实） | 安装前查官方安装文档与论坛 |
-| Newton 物理后端 | Isaac Sim 文档和 Isaac Lab README 提到，本手册没有读 | 需要时读 Newton 官方文档 |
+| Newton 物理后端 | 只读了 Newton README 的定位和 MuJoCo Warp 文档里的相关说明；没读 Newton 文档站，也没核实 Isaac Sim 选 Newton 时底下具体用哪个求解器 | 需要时读 Newton 文档与 Isaac Sim 的物理后端页 |
+| MuJoCo 的使用比例（“最常用”） | 没有一手统计，正文不写 | 需要时找综述或统计 |
+| MuJoCo 对刚体是否有连续碰撞检测 | 读过的文档页里没找到说明 | 需要写穿透相关句子时再查 |
+| 官方 skills 在 Windows + WSL 的 Claude Code 里能否被发现 | 没有试 | 学习者授权后实测 |
+| ROS 官方有没有 MCP | 只查了 ros2、ros、ros-infrastructure、osrf 四个组织，没找到 | 需要引用 ROS 与 agent 的关系时 |
 | RoboTwin 的 IsaacLab-Arena 分支，RoboDojo 引用的 IsaacLab-Arena 与 MagicSim | 只在 README 里看到名字，没有读 | 需要时再读 |
 | 第 3 周 4.4 节“成功检查的频率不同会漏掉短暂成立的成功条件” | 由两段代码得出的推论，没有实验验证 | 第 5 周读评测代码或做实验时验证 |
 | 第 3 周第 6 节选型表与“迁移成本” | 个人归纳，没有实际迁移过 | 第 5 周选定平台后复核 |

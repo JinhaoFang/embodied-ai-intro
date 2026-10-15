@@ -1,12 +1,13 @@
 # 第 3 周：仿真工具链——四个平台各管哪一层
 
-> 状态：Agent 草稿 v1（2026-10-14）。学习者尚未阅读。平台事实来自官方文档、官方源码和官方 README，Agent 于 2026-10-14 逐条对照原文核对；第 2、3、8 节的数字来自 Agent 运行的小脚本（纯 Python 标准库，可复现）。**本章没有用任何仿真器跑过教程或实验**：关于 Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 行为的说法，全部来自读文档和读代码。Isaac Sim 6.2.0 已在 Windows 11 上安装，学习者本人运行了官方兼容性检查器并启动了完整应用，Agent 在启动日志里核对到：版本 6.2.0、应用加载完成、识别到显卡、没有错误；Isaac Lab、RoboTwin、RoboDojo 没有安装。读者练习部分尚无人完成。来源和局限见章末。
+> 状态：Agent 草稿 v1.1（2026-10-15），学习者尚未阅读。来源和当前局限见章末。
 
 ## 本周中心问题与验收
 
 - **中心问题**：Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 总被放在一起说。它们是四个互相竞争的工具吗？每一个到底负责第 2 周图 4 里的哪一格？
 - **验收**：能解释这四个平台的边界；能说出什么时候该看 Isaac Sim、什么时候该看 RoboTwin；不把 RoboDojo 误当成训练框架。
-- **本周产物**：图 8（平台分层与依赖）、图 9（步长太大时穿过薄板）、平台对照表（第 5 节）、选型表（第 6 节）、版本与环境记录（第 7 节）、[术语表](../glossary.md)新增词条、一个可运行的小脚本 [`experiments/w03_sim_loop_minimal.py`](../../experiments/w03_sim_loop_minimal.py) 和一份教学用 URDF [`two_link_arm.urdf`](../../experiments/assets/two_link_arm.urdf)。
+- **补充验收（概念，待学习者确认是否采用）**：能说出 agent 通过哪几条路使用仿真工具，以及运行前要留心什么。MuJoCo 和 Blender 是对照材料，不计入验收。
+- **本周产物**：图 8（平台分层与依赖）、图 9（步长太大时穿过薄板）、平台对照表（第 5 节）、选型表（第 6 节）、版本与环境记录（第 7 节）、Agent 如何使用这些工具（第 8 节）、[术语表](../glossary.md)新增词条、一个可运行的小脚本 [`experiments/w03_sim_loop_minimal.py`](../../experiments/w03_sim_loop_minimal.py) 和一份教学用 URDF [`two_link_arm.urdf`](../../experiments/assets/two_link_arm.urdf)。
 
 **前置**：第 2 周的图 4（一个动作的完整旅程）、第 5 节（PD 控制）、第 7 节（接触）；第 1 周 7.3、7.4 节（物理步长、控制频率、策略频率）。本章继续用杯子任务 `place_empty_cup`。
 
@@ -34,6 +35,8 @@
 | RoboDojo | 仿真加真机的统一评测基准，只评测不训练 | 任务集 / 基准 |
 
 所以：**Isaac Sim 和 SAPIEN 在同一层，做的是同一类事，对一个具体项目来说通常是二选一；Isaac Lab 在 Isaac Sim 上面一层；RoboTwin 和 RoboDojo 在更上面一层。** 它们不是四个互相取代的对手，而是叠在一起用的零件。（“二选一”不等于“随时可以换”：上层软件往往只适配其中一个，比如 RoboTwin 是为 SAPIEN 写的。）
+
+本章后面还会遇到两个不在上表里的名字：**MuJoCo**（和 Isaac Sim、SAPIEN 同层的另一个仿真库，4.3 节）和 **Blender**（建模与渲染软件，**不是**仿真器，4.6 节）。
 
 一个类比帮你记：做一个电子游戏，要有算物体怎么动的物理引擎、把场景和画面搭出来的游戏引擎、关卡和规则、排行榜和裁判。它们大致对应本周的物理引擎、仿真器、任务集和评测规则。**这个类比有三处不成立**：学习框架和策略接口在游戏里没有对应物；游戏里的“玩家”是人，这里的“玩家”是策略模型；游戏物理只要看上去像，机器人仿真则要尽量接近真实，而且接近的程度本身就是研究问题（虚实迁移）。
 
@@ -77,7 +80,7 @@ python3 -I experiments/w03_sim_loop_minimal.py --drop
 
 各引擎在第 2 步里用什么算法求解，差别很大，本手册不展开。你只需要记住：**物理引擎对外的接口，就是“给定 dt，往前算一步”。**
 
-**物理引擎和仿真器的区别**：物理引擎只负责第 2 步的计算核心；仿真器是物理引擎加上场景管理、机器人导入、传感器、渲染和脚本接口。Isaac Sim 的官方首页说它可以用 PhysX 或 Newton（文档列出的另一个物理后端，本章没有读）做物理，自己负责场景、传感器和渲染。SAPIEN 的文档说它默认用 PhysX 5 模拟刚体。
+**物理引擎和仿真器的区别**：物理引擎只负责第 2 步的计算核心；仿真器是物理引擎加上场景管理、机器人导入、传感器、渲染和脚本接口。Isaac Sim 的官方首页说它可以用 PhysX 或 Newton（文档列出的另一个物理后端；本章只读了它 README 里的一句定位，见 4.3 节）做物理，自己负责场景、传感器和渲染。SAPIEN 的文档说它默认用 PhysX 5 模拟刚体。有些库两边都沾边：MuJoCo 的官方介绍自称“物理引擎”，却自带模型语言、查看器、传感器和渲染，见 4.3 节。
 
 ### 2.3 三种时钟：物理步、渲染帧、策略步
 
@@ -109,6 +112,8 @@ Isaac Lab 把“策略步里有多少物理步”设成一个固定整数，叫 
 仿真器只在每一步的整点看世界。**东西太快、太薄，两个整点之间已经穿过去了，引擎就看不到碰撞。** 就像用每秒 2 帧的相机拍子弹。
 
 Isaac Sim 的官方教程“Physics Simulation Fundamentals”里有个现成例子：先在 3 米高处放一块 2 × 2 米的薄平台（把一个方块在竖直方向缩到 0.01 倍），再把一个方块从 Z = 80 的高度落下，方块直接穿过了平台。教程给出的解释是：时间是离散的，一步里还在平台上方，下一步已经整个越过了平台。教程还说地面不会这样，因为地面平面带有一种“力场”，会把穿进去的物体推回地面；解决办法是打开**连续碰撞检测**（CCD）：不只看当前位置，而是把物体从上一步的位置“扫”到这一步的位置，看路上有没有撞到东西。官方教程说，这个选项要在物理场景和刚体两处都打开。
+
+> **注意**：MuJoCo 的文档里也到处写着 CCD，但那里指的是凸体碰撞检测（convex collision detection），和上面的连续碰撞检测不是一回事。
 
 下面用玩具模型复现这个现象，场景是自己设定的：直径 0.05 米的小球从 80 米落下，经过 3 米高、厚 0.01 米的薄板，落到板处速度约 38.9 米/秒。起点高度从 80.00 米起每次加 0.01 米，共 65 个起点，看每种步长下能不能发现碰撞：
 
@@ -243,6 +248,10 @@ Isaac Sim 的 URDF 导入器（扩展 `isaacsim.asset.importer.urdf`，默认启
 
 **导入之后通常还有活要自己干**：官方文档说，位置控制要设置驱动的刚度，速度控制要设置驱动的阻尼，并提供了增益调节扩展和教程。这正是第 2 周 PD 控制里的 Kp 和 Kd，在仿真里叫刚度和阻尼，RoboTwin 的默认值是 1000 和 200。所以“把 URDF 转成 USD”不等于“机器人能动得好”：碰撞体、基座是否固定、驱动增益、单位，都要检查。
 
+### 3.5 MJCF：MuJoCo 的说明书
+
+MuJoCo（4.3 节）读的是自己的格式 **MJCF**。写法和 URDF 不同：URDF 先列一堆连杆、再用关节连起来；MJCF 的子 body（相当于连杆）直接嵌套在父 body 的标签里。最值得记住的是**单位陷阱**：官方 XML 参考写明，MJCF 的角度默认用度，读 URDF 时一律按弧度。同一个数写进两种文件，意思可能差 57 倍，和上面的 2.18 是同一类陷阱。
+
 ---
 
 ## 4. 四个平台各管哪一层
@@ -251,8 +260,8 @@ Isaac Sim 的 URDF 导入器（扩展 `isaacsim.asset.importer.urdf`，默认启
 
 | 层 | 白话 | 没有它会怎样 | 例子 |
 |---|---|---|---|
-| 物理引擎 | 只负责“给定 dt，往前算一步” | 物体不会动、不会碰 | PhysX、Newton |
-| 仿真器 | 物理引擎 + 场景 + 机器人导入 + 传感器 + 渲染 + 脚本接口 | 要自己从零搭舞台 | Isaac Sim、SAPIEN |
+| 物理引擎 | 只负责“给定 dt，往前算一步” | 物体不会动、不会碰 | PhysX、Newton；MuJoCo 也算（它还带仿真器的一部分功能，见 4.3） |
+| 仿真器 | 物理引擎 + 场景 + 机器人导入 + 传感器 + 渲染 + 脚本接口 | 要自己从零搭舞台 | Isaac Sim、SAPIEN、MuJoCo |
 | 机器人学习框架 | 把仿真包装成可训练的环境：并行、`reset`/`step`、观测奖励终止、对接训练库 | 每个人自己写一遍环境和训练接线 | Isaac Lab |
 | 任务集 / 基准 | 一组固定的题目、示范数据和评测规则 | 没法比较不同方法 | RoboTwin 2.0、RoboDojo |
 | 策略接口 | 把任意策略接到不同基准上 | 每个策略要为每个基准各写一套接线 | XPolicyLab |
@@ -263,12 +272,12 @@ Isaac Sim 的 URDF 导入器（扩展 `isaacsim.asset.importer.urdf`，默认启
 
 ![四个平台各在哪一层](../assets/fig-08-platform-layers.svg)
 
-*图 8：从上到下是越来越底层的支撑；箭头表示“上层建在下层之上”。这张图表示依赖关系，不是运行时间的先后。*
+*图 8：从上到下是越来越底层的支撑；箭头表示“上层建在下层之上”。这张图表示依赖关系，不是运行时间的先后。紫色一列是 MuJoCo：它自成一套，并且这一格跨了仿真器和物理引擎两行（4.3 节解释原因）。*
 
 读图时抓三点：
 
-1. **同一行的两格是同类选项**（Isaac Sim 与 SAPIEN；RoboDojo 与 RoboTwin），不同行的叠着用。同类选项不能随意对调：上层软件通常只适配其中一个。
-2. 蓝色和绿色是**两套各自独立的栈**。RoboTwin 的主分支建在 SAPIEN 上，不需要 Isaac Sim；RoboDojo 的仿真部分建在 Isaac Sim 和 Isaac Lab 上。
+1. **同一行的格子是同类选项**（Isaac Sim、SAPIEN 与 MuJoCo；RoboDojo 与 RoboTwin），不同行的叠着用。同类选项不能随意对调：上层软件通常只适配其中一个。
+2. 蓝色、绿色和紫色是**三套各自独立的栈**。RoboTwin 的主分支建在 SAPIEN 上，不需要 Isaac Sim；RoboDojo 的仿真部分建在 Isaac Sim 和 Isaac Lab 上；紫色的 MuJoCo 这一套本章只画到第一层，建在它上面的库不展开，RoboTwin 和 RoboDojo 都不建在它上面。
 3. XPolicyLab 在两套栈之上，同时服务两个基准。
 
 ### 4.3 逐个看
@@ -291,6 +300,12 @@ Isaac Sim 的 URDF 导入器（扩展 `isaacsim.asset.importer.urdf`，默认启
 
 - **是什么**：RoboTwin 底层用的仿真库。文档说它默认用 PhysX 5 模拟刚体；关节驱动是第 2 周讲过的 PD 形式；有 URDF 加载器和渲染相机。
 - **和 Isaac Sim 的关系**：同属“仿真器”这一层，做的是同一类事，但不是插拔式替换：RoboTwin 的代码是为 SAPIEN 写的。本手册不比较谁更好，也没有读过 SAPIEN 的完整文档，只用到 RoboTwin 要用的部分。
+
+**MuJoCo（仿真器，官方自称物理引擎）**
+
+- **是什么**：Google DeepMind 维护的物理库（Apache-2.0 许可证，最新版 3.16.0）。官方自称“通用物理引擎”，但自带模型格式 MJCF、查看器、传感器和离屏渲染，足够单独当轻量仿真器用，所以图 8 把它画成跨“仿真器”和“物理引擎”两行。
+- **不管什么**：任务、奖励、终止不在它本体里，由建在它上面的库提供，例如 MuJoCo Playground、robosuite、dm_control。它的 GPU 并行版 MuJoCo Warp 和 Newton 有关，本章不展开。RoboTwin 和 RoboDojo 都不建在它上面，第 5 周的两条路径也不用它，所以本章只写到这里。
+- **两个容易踩的坑**：① 文档里的 CCD 是凸体碰撞检测，不是 2.4 节的连续碰撞检测；② 它的接触是“软”的，物体静止时会陷进去一点点，这是模型故意允许的，不是 bug，也不是 2.4 节“整个穿过去”。
 
 **RoboTwin 2.0（任务集 / 基准）**
 
@@ -339,15 +354,22 @@ Isaac Lab 的返回值里 `terminated` 和 `time_outs` 分开，对应第 1 周 
 
 所以一个完整的流程是：**在别处训练出策略（比如用 Isaac Lab 加某个训练库，或你自己的代码）→ 用 XPolicyLab 的适配器把它包成服务 → 由 RoboDojo 的客户端去跑评测。** RoboDojo 在其中只是“考场”。
 
+### 4.6 你会遇到、但不是仿真器的东西：Blender
+
+**Blender** 是开源的 3D 建模、动画和渲染软件（这类软件常称 DCC，数字内容创作工具）。它也有“刚体物理”，但官方手册把它放在动画和特效的语境里，挂在动画的时间线上；作者没有在手册里找到面向机器人的接口（reset、step、观测这类），也没找到 URDF / MJCF 导出。所以**别把它当仿真器**，本章不把它画进图 8。
+
+你会在具身资料里遇到它的两个位置：**做资产、转格式**（能导出 USD、glTF、OBJ 等；导进 Isaac Sim 之后，刚体和碰撞体仍要自己加）；**批量渲染合成图像**（例如第三方项目 BlenderProc，产物是图像和标注，不是训练环境）。
+
 ---
 
 ## 5. 平台对照表
 
-| 名字 | 属于哪一层 | 建在什么之上 | 你主要拿它做什么 | 它不负责什么 | 版本（2026-10-14） |
+| 名字 | 属于哪一层 | 建在什么之上 | 你主要拿它做什么 | 它不负责什么 | 版本（2026-10-14 起核对） |
 |---|---|---|---|---|---|
 | Isaac Sim | 仿真器 | Omniverse Kit、USD、RTX、PhysX 或 Newton | 搭场景、导入机器人、传感器、合成数据 | 任务、奖励、成功条件、训练 | 6.2.0（当天发布） |
 | Isaac Lab | 学习框架 | Isaac Sim（Newton 无 Kit 工作流除外） | 并行训练环境，对接 RL / 模仿学习库 | 不是仿真器本体；不替你决定评测协议 | v3.0.0-EA（对应 Sim 6.1）；开发主线对应 Sim 6.2；v2.3.X 对应 Sim 4.5–5.1 |
 | SAPIEN | 仿真器 | PhysX 5 | 被 RoboTwin 用来仿真 | —— | RoboTwin 依赖 3.0.0b1 |
+| MuJoCo | 仿真器（官方自称物理引擎） | 自成一体：C/C++ 库，带 Python 绑定 | 轻量的物理实验；读建在它上面的项目 | 任务、奖励、终止的定义，训练环境和基准（由别的库提供） | 3.16.0（2026-10-14 发布） |
 | RoboTwin 2.0 | 任务集 / 基准 | SAPIEN（主分支） | 现成的双臂任务、示范数据、评测 | 没有独立学习框架；策略接入在 XPolicyLab | 代码 commit ea8b211（2026-09-24） |
 | RoboDojo | 任务集 / 基准 | Isaac Sim 5.1 + Isaac Lab（依托项目还有其他） | 在分维度协议下评测策略，含真机 | 不训练策略 | 本次发布 eval-only；依赖 Isaac Sim 5.1、Isaac Lab 2.3 |
 | XPolicyLab | 策略接口 | 不依赖某个仿真器 | 把策略接到多个基准 | 不是仿真器，也不是基准 | README 称 63 个策略 |
@@ -365,7 +387,10 @@ Isaac Lab 的返回值里 `terminated` 和 `time_outs` 分开，对应第 1 周 
 | 直接拿现成的双臂任务、示范数据和评测脚本做研究 | RoboTwin 2.0 | 50 个任务、示范和评测都有；主分支基于 SAPIEN，不依赖 Isaac | 机器人是它自带的 5 种本体；和 Isaac 生态不通用 |
 | 手里已有策略，想在更严格的、分维度的、含真机的协议下评测 | RoboDojo（经 XPolicyLab 接入） | 评测任务、协议、榜单齐全 | 固定在 Isaac Sim 5.1 与 Isaac Lab 2.3；不训练 |
 | 想让同一个策略同时跑多个基准 | XPolicyLab | 一份适配器接多个环境 | 要按它的格式包装策略 |
-| 现在没有合适的 GPU，也不想装大软件 | 本章的零安装路径（第 8 节） | 读文档、读源码、跑小脚本 | 不能声称跑过仿真器，见第 8 节 |
+| 想用一个在 CPU 上就能跑的轻量物理引擎做小实验，或读懂建在 MuJoCo 上的项目 | MuJoCo | 官方 Python 包自带库，不需要 GPU | 第 5 周的两条路径都不用它；动手要 `pip install`，需要先授权 |
+| 做 3D 资产、转格式、渲染合成图片 | Blender（不是仿真器） | 能导出 USD、glTF、OBJ 等 | 没有面向机器人的接口 |
+| 让 agent 帮你操作这些工具 | 第 8 节 | 官方给了哪些入口 | 都等于让 agent 在你的机器上执行代码 |
+| 现在没有合适的 GPU，也不想装大软件 | 本章的零安装路径（第 9 节） | 读文档、读源码、跑小脚本 | 不能声称跑过仿真器，见第 9 节 |
 
 **一个迁移成本的推断**：如果想把杯子任务从 RoboTwin 搬到 Isaac Lab，机器人要先从 URDF 转成 USD，任务要重新写成 manager 式或 direct 式环境（观测、奖励、终止），成功判定的检查频率也会变。RoboTwin 里写好的 `place_empty_cup` 不能直接拿过去用。这是读代码后的推断，没有实际迁移过。
 
@@ -375,7 +400,7 @@ Isaac Lab 的返回值里 `terminated` 和 `time_outs` 分开，对应第 1 周 
 
 ## 7. 版本与环境记录
 
-### 7.1 版本地图（2026-10-14 核对）
+### 7.1 版本地图（2026-10-14 起核对；MuJoCo、Blender 为 2026-10-15）
 
 平台版本变化很快：**这一节所有数字，使用前都要回到官方页面确认。**
 
@@ -386,6 +411,8 @@ Isaac Lab 的返回值里 `terminated` 和 `time_outs` 分开，对应第 1 周 
 | RoboDojo | Isaac Sim 5.1 + Isaac Lab 2.3，README 标 Python 3.11；官网安装文档建议 Linux（Ubuntu 22.04）、驱动 570 或 580、CUDA 12.8 | 要用 RoboDojo，就不要装最新的 Isaac Sim 6.x |
 | RoboTwin 2.0 | 主分支 commit ea8b211（2026-09-24）；依赖 `sapien==3.0.0b1`、`torch==2.4.1` | 第 1、2 周读过的代码（commit ea8b211）至今没有变化 |
 | XPolicyLab | README 称 63 个策略；论文 arXiv:2608.09892 摘要写 42 个 | RoboDojo 的 README 写的是“40 多个”，数字随时间在更新，以 XPolicyLab 自己的 README 为准 |
+| MuJoCo | 3.16.0（2026-10-14 发布），近几个月约每 1–5 周一版 | `pip install mujoco` 要求 Python 3.10 以上 |
+| Blender | 5.2.2 LTS（2026-09-15） | `pip install bpy`（5.2.2）只支持 Python 3.13；官方 MCP 要求 Blender 5.1 以上 |
 
 **由此得出一条实用规则**：先决定要跑哪个基准，再倒推 Isaac Sim 和 Isaac Lab 的版本；不要先装最新版。Python 版本也不同（Isaac Lab 3.0 标 3.12，RoboDojo 标 3.11），要用各自独立的虚拟环境。
 
@@ -435,9 +462,30 @@ WSL 用户提示：`nvidia-smi` 可能不在 PATH 里，可以试 `/usr/lib/wsl/
 
 ---
 
-## 8. 微实践
+## 8. Agent 如何使用这些工具
 
-按“不用安装任何东西”的顺序排：A、B、C 只需要 Python 3 和浏览器，D 是可选项。
+现在更常见的做法，是让 coding agent（Claude Code、Codex CLI 这类能读文档、写代码、跑命令的 AI 程序）替你去操作仿真工具。agent 够到这些工具，大致有三条路（作者的归纳）：**写 Python 脚本并运行**、**在终端敲命令**、**通过 MCP 连接服务**。官方没有说哪一种更好，各取所需。下表是各工具官方实际提供的入口（“没找到”只表示作者没在官方文档和仓库里搜到）：
+
+| 工具 | 写代码 | 敲命令 | MCP | 官方给 agent 的说明 |
+|---|---|---|---|---|
+| Isaac Sim 6.2 | standalone Python 脚本，可无头运行 | `python.bat`（Linux 是 `python.sh`）运行脚本；`isaac-sim.sh --no-window` 无窗口启动 | 官方 MCP，只查文档 | 官方 Agent Skills（`v6.2.0` 标签下 44 个技能）、`AGENTS.md` |
+| Isaac Lab（`develop` 分支） | Python 里的 `train`、`play` 函数 | `uv run isaaclab train` | 没找到 | 17 个面向用户的 skills |
+| MuJoCo | `pip install mujoco` | `python -m mujoco.viewer`、`render` 等 | 官方没找到 | 没找到 |
+| Blender 5.2 | `bpy`（`pip install bpy`，只支持 Python 3.13） | `blender -b -P 脚本` | 官方：Blender Lab 的 MCP | 未查 |
+| RoboTwin | Python 项目 | `scripts/eval_policy.sh`（加 `--dry-run` 只检查计划、不启动） | 没找到 | 没找到 |
+| LeRobot | Python 库 | 21 个 `lerobot-*` 命令 | 没找到 | `AGENT_GUIDE.md` |
+
+三件事要留心：
+
+1. **Isaac Sim 的官方 MCP 只查文档，不能操作仿真器。** 能让 agent 操作正在运行的 Isaac Sim 的，是官方的 Python Server 扩展：它在本机开一个套接字，收到 Python 代码就执行；默认只监听本机（127.0.0.1:8226），认证默认是关的。另一条路是 agent 自己写脚本再运行。
+2. **这些入口本质上都是“让 agent 在你的机器上执行代码”。** 官方自己也这么提醒：Isaac Sim 的 skills 页说，工具白名单管不住仿真器进程里跑的 Python，真正的边界是操作系统的沙箱；Blender 官方 MCP 页说，它会在没有任何防护的情况下执行 LLM 生成的代码，建议在虚拟机里用。运行之前，先看清它要执行什么、在哪里执行。
+3. **安装软件、接受许可协议，要你本人确认。** 这是本仓库的规则（`AGENTS.md`）；NVIDIA 官方的安装 skill 也要求先问你再动手，只是没有本仓库这么严。
+
+---
+
+## 9. 微实践
+
+A、B、C 不用安装任何东西（需要 Python 3 和浏览器）；D、E 是可选项，E 要先装东西，需要你授权。
 
 ### A. 预测再运行：时间是怎么被切开的（约 15 分钟）
 
@@ -477,9 +525,16 @@ python3 -I experiments/w03_sim_loop_minimal.py --urdf experiments/assets/two_lin
 
 读官方 [Physics Simulation Fundamentals](https://docs.isaacsim.omniverse.nvidia.com/latest/physics/simulation_fundamentals.html) 的“Rigid Body”“Colliders”两节，对应 2.4、2.5 节的内容；再读 [Hello World](https://docs.isaacsim.omniverse.nvidia.com/latest/core_api_tutorials/tutorial_core_hello_world.html)，看它用哪几行代码创建了一个会下落的方块。教程需要 Isaac Sim 的图形界面才能照做，所以要先满足 7.2 节的官方要求。**这是可选项，不影响本周验收。**
 
+### E. 可选：在真实引擎里对照 2.1 的落体（需要你先授权安装）
+
+1. 在独立的虚拟环境里 `pip install mujoco`（Python 3.10 以上）。
+2. 照 MuJoCo 官方文档 [Overview](https://mujoco.readthedocs.io/en/stable/overview.html) 里的最小例子（一个地面、一个带自由关节的方块），用[官方 Python 绑定](https://mujoco.readthedocs.io/en/stable/python.html)加载，循环调用 `mujoco.mj_step`，记录时间和方块高度。
+3. **先预测再运行**：(a) 落地时刻和 2.1 节的 0.4515 秒比，差多少？差别来自哪里？(b) 方块停住以后，会不会陷进地面一点点？(c) 把 `m.opt.timestep` 从默认的 0.002 改成 0.02，会发生什么？
+4. 记录轨迹时要写 `.copy()`，否则列表里全是同一块内存的最终值（官方文档的提醒）。
+
 ---
 
-## 9. 常见误区
+## 10. 常见误区
 
 - **“Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 是四个同类对手，选一个。”** 它们在不同的层，大多是叠着用的。只有同一行（Isaac Sim 与 SAPIEN；RoboTwin 与 RoboDojo）才是“同类二选一”的关系，而且连这种二选一，也各有依赖和代价，不是随时能换。
 - **“Isaac Lab 是另一个仿真器。”** 它建在 Isaac Sim 上，负责把仿真包成可训练的环境。
@@ -491,10 +546,13 @@ python3 -I experiments/w03_sim_loop_minimal.py --urdf experiments/assets/two_lin
 - **“不同平台的成功率可以直接比。”** 任务、步数上限、检查频率、评测协议都可能不同，不能直接比较。
 - **“装最新版最好。”** 基准往往固定在旧版本（RoboDojo 在 Isaac Sim 5.1），Isaac Lab 的版本又和 Isaac Sim 严格配对。
 - **“官方文档能装，我的机器就能跑。”** 先对照硬件要求表。官方表格里没有列出 WSL2。
+- **“Blender 有刚体物理，所以能拿来训练机器人。”** Blender 的物理为动画和特效服务，没有面向机器人的接口。它在具身流程里多半用来做资产、转格式、渲染合成图。
+- **“MuJoCo 文档里的 CCD 就是连续碰撞检测。”** 在 MuJoCo 里，CCD 是凸体碰撞检测；同一个缩写，先看展开。
+- **“Isaac Sim 有官方 MCP，所以 agent 能用它操作仿真器。”** 官方 MCP 只做文档检索；操作运行中的仿真器靠 Python Server，或者 agent 自己写的脚本。
 
 ---
 
-## 10. 自测题
+## 11. 自测题
 
 1. 把下面五个名字归到图 8 的层里，并说出各自建在谁之上：PhysX、Isaac Sim、Isaac Lab、RoboDojo、XPolicyLab。
 2. 你有一个新训练好的 VLA 策略，想看它在“记忆、长时程”这类维度上的表现。应该怎样把它接到 RoboDojo 上？RoboDojo 能不能继续训练这个策略？
@@ -503,10 +561,12 @@ python3 -I experiments/w03_sim_loop_minimal.py --urdf experiments/assets/two_lin
 5. 用自己的话说明 URDF 和 USD 的区别。把 URDF 导入 Isaac Sim 以后，你至少还要检查哪三件事？如果一个关节限位 `2.18` 本来是弧度，被一个按度读取的字段读到，会发生什么？
 6. **迁移题**：假设你只有一台没有独立显卡的笔记本，不能安装 Isaac Sim。请设计一条能完成本周验收的“最小替代路径”，并说明哪些话不能说。
 7. **串联题**：用杯子任务，从“策略输出 14 个数”开始，到“任务被判成功”结束，把本周和第 2 周学过的角色按先后串起来：策略、XPolicyLab 适配器、环境的 `step`、控制器、物理引擎、成功判定。注意区分“依赖关系”和“运行时顺序”。
+8. MuJoCo 在图 8 里为什么是一格跨两行？它文档里的 CCD 和 Isaac Sim 教程里的 CCD 是一回事吗？朋友说“Blender 有刚体物理，能拿来训练机器人”，你怎么回答？
+9. 你想让 agent 在 Isaac Sim 里运行一段 Python。官方 MCP 能做这件事吗？有哪两种办法？各自要留心什么？
 
 ---
 
-## 11. 参考答案
+## 12. 参考答案
 
 1. 物理引擎：**PhysX**，是最底层，被 Isaac Sim 和 SAPIEN 用到。仿真器：**Isaac Sim**，建在 Omniverse Kit、USD、RTX 和 PhysX（或 Newton）之上。学习框架：**Isaac Lab**，建在 Isaac Sim 上（只有不依赖 Kit 的 Newton 工作流可以不用）。任务集 / 基准：**RoboDojo**，仿真部分建在 Isaac Sim 5.1 和 Isaac Lab 上。策略接口：**XPolicyLab**，站在策略和评测环境之间，不依赖某个仿真器。
 2. 通过 **XPolicyLab**：按它的约定给策略写适配器（README 里，每个策略目录需要提供 `eval.sh` 和 `deploy.yml`），策略作为服务运行，RoboDojo 的客户端去连接并跑评测。RoboDojo 本次发布是 eval-only，**不负责训练**；继续训练要用你自己的训练代码，或者别的框架（比如 Isaac Lab 加某个训练库）。
@@ -515,16 +575,19 @@ python3 -I experiments/w03_sim_loop_minimal.py --urdf experiments/assets/two_lin
 5. URDF 是 ROS 的机器人描述 XML，只描述一台机器人，只能表示树结构，角度用弧度；USD 描述整个 3D 场景，可以分层叠加覆盖，物理信息通过 schema 附加到节点上，Isaac Sim 的关节限位教程提醒用度。导入后至少检查：**碰撞体**（是否缺失、近似方式对不对）、**基座**（固定还是可移动）、**驱动增益**（刚度和阻尼），还有**单位**。把弧度的 2.18 当度读，就是 2.18°（0.038 弧度），关节几乎不动，限位也会被理解成一个非常小的范围。
 6. 最小替代路径：读官方文档（Physics Simulation Fundamentals、URDF 导入器、Isaac Lab 任务工作流）；读 `step` 与 `take_action` 的源码并填 4.4 节的表；运行本章脚本；用 URDF 解析脚本核对运动学。**可以说**：理解了平台分层、`step` 的结构、离散时间带来的现象。**不能说**：跑过 Isaac Sim、Isaac Lab、RoboTwin 或 RoboDojo；复现过任何仿真结果；本章的玩具模型“证明”了某个引擎的行为。这也是路线图里“允许的最小替代路径”的边界。
 7. 依赖关系和运行时顺序是两回事。**依赖**（图 8）：策略和基准都通过 XPolicyLab 连接；基准建在仿真器上；物理引擎在最底。**运行时顺序**：基准的评测客户端从环境得到观测 → 经 XPolicyLab 的服务交给策略 → 策略输出 14 个数 → 回到环境的 `step`（或 `take_action`）→ 规划与时间表 → 每个物理小步里控制器算出力矩 → 物理引擎推进 → 检查成功。成功判定属于环境一侧，不在策略里。
+8. MuJoCo 官方自称物理引擎，却自带模型格式、查看器、传感器和渲染，可单独当轻量仿真器用，所以跨“物理引擎”和“仿真器”两行。CCD 不是一回事：MuJoCo 里是凸体碰撞检测，Isaac Sim 教程里是连续碰撞检测。Blender 不行：它的物理为动画和特效服务，没有面向机器人的接口；它在具身资料里多半用来做资产、转格式、渲染合成图。
+9. 官方 MCP 不能，它只查文档。两种办法：agent 自己写 standalone 脚本再运行；或用官方的 Python Server，把代码经本机套接字发给运行中的 Isaac Sim。要留心：两者都等于让 agent 在你的机器上执行代码，官方说工具白名单管不住仿真器进程里的 Python，真正的边界是操作系统的沙箱；Python Server 默认只监听本机、认证默认关，不要改成对外监听。
 
 **微实践参考答案**（先自己做，再看）：
 
 - A1：落地时刻几乎不变（这个例子里差在 2 毫秒以内）；钻进地面的深度随步长变小而变小，这个例子里缩小到约 1/7（0.030 → 0.0043 米），而步长缩小了 16.7 倍，所以不是严格的比例。A2：不均匀，是 8, 8, 9 循环。A3：窗口宽 0.06 米，速度 40 米/秒，步长要小于 1.5 毫秒。
 - B1：4 个连杆（base、link1、link2、hand），3 个关节，自由度 2：固定关节不让任何东西动。B3：`elbow` 变成 0.40 后，(90°, −90°) 时手在 (0.25, 0.40)，因为第一节手臂变成了 0.40 米。B4：90 当成弧度就是约 5156°，绕了十四圈多；脚本不检查限位，真实仿真器遇到超出限位的目标会怎样，取决于软件，本章没有测。
 - C：Agent 读源码的答案（commit 06f2d42）：（1）第 218 行 `for _ in range(self.cfg.decimation // steps_per_call)`，循环内第 222 行调用 `sim.step(render=False)`，通常循环 `decimation` 次；（2）终止判定在循环**外**（第 234 行），一个策略步只算一次；（3）同样在循环外，从第 245 行起找出需要重置的子环境并调用 `_reset_idx`，最后一步才计算观测，所以返回的观测是在重置**之后**算的；（4）见 4.4 节表。
+- E（按官方文档和公式推导，作者没有运行）：(a) 官方最小例子里方块中心在 1 米高，高度方向的半尺寸是 0.3 米，所以底面离地 0.7 米，自由落体约 0.378 秒（公式 √(2h/g)，g 取 9.81），不是 2.1 节 1 米的 0.4515 秒；实际读数还会受软接触和步长影响一点。(b) 会陷进去一点点：MuJoCo 的软接触故意允许轻微穿入，不是 bug。(c) 官方文档写“步长太大，模拟会变得不稳定”。
 
 ---
 
-## 12. 参考资料、当前局限、下周关联
+## 13. 参考资料、当前局限、下周关联
 
 **参考资料**（完整列表与核验日期见 [resources.md](../resources.md)）
 
@@ -536,15 +599,18 @@ python3 -I experiments/w03_sim_loop_minimal.py --urdf experiments/assets/two_lin
 - RoboTwin 2.0 官方代码（commit ea8b211）：`envs/_base_task.py`（`take_action`、`_update_render`）、`envs/robot/robot.py`（URDF 加载器）、`scripts/requirements.txt`（依赖）；论文 [arXiv:2506.18088](https://arxiv.org/abs/2506.18088)
 - RoboDojo：[README](https://github.com/RoboDojo-Benchmark/RoboDojo)、[官网安装文档](https://robodojo-benchmark.com/doc/usage/install-and-download/)；XPolicyLab：[README](https://github.com/XPolicyLab/XPolicyLab)、论文 [arXiv:2608.09892](https://arxiv.org/abs/2608.09892)
 - SAPIEN 文档：默认 PhysX 5、PD 关节驱动（第 2 周已核对）
+- MuJoCo：[Overview](https://mujoco.readthedocs.io/en/stable/overview.html)、[Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html)（积分器、软接触、碰撞）、[XML Reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html)（`timestep`、`compiler/angle`）、[Python 绑定](https://mujoco.readthedocs.io/en/stable/python.html)、[GitHub Releases](https://github.com/google-deepmind/mujoco/releases)；[MuJoCo Warp](https://mujoco.readthedocs.io/en/stable/mjwarp/index.html)、[Newton](https://github.com/newton-physics/newton)、[Playground](https://github.com/google-deepmind/mujoco_playground)
+- Blender：[下载页](https://www.blender.org/download/)、手册的[物理总览](https://docs.blender.org/manual/en/latest/physics/introduction.html)与[刚体](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)、[命令行参数](https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html)、[作为 Python 模块使用](https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html)、官方 [Blender Lab MCP](https://www.blender.org/lab/mcp-server/)；第三方：[BlenderProc](https://github.com/DLR-RM/BlenderProc)
+- Agent 的官方入口：Isaac Sim 的 [Agent Skills](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/agent_skills.html)、[Isaac Sim MCP Server](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/isaac_sim_mcp.html)、[Python Server](https://docs.isaacsim.omniverse.nvidia.com/latest/development_tools/python_server.html)、[Standalone Python](https://docs.isaacsim.omniverse.nvidia.com/latest/python_scripting/manual_standalone_python.html)；Isaac Lab 的 [skills/README.md](https://github.com/isaac-sim/IsaacLab/blob/develop/skills/README.md)（`develop` 分支）；RoboTwin 的 [README](https://github.com/RoboTwin-Platform/RoboTwin/blob/ea8b211/README.md)（commit ea8b211）；LeRobot 的 [AGENT_GUIDE.md](https://github.com/huggingface/lerobot/blob/main/AGENT_GUIDE.md)
 
 **当前局限**
 
 - **没有用任何仿真器或基准跑过实验。** 本章关于 Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 的说法，全部来自读文档、读源码和读 README；Isaac Sim 6.2.0 已安装并成功启动，但本章没有用它跑过教程或实验。
 - Isaac Lab 的源码只读了开发分支（对应 Isaac Sim 6.2，commit 06f2d42）。RoboDojo 用的 2.3 版结构应当相近，但行号不同，本章没有读 2.3 的源码。
-- 第 2、3、8 节的数字来自纯 Python 玩具模型，它不是 PhysX，也不是 SAPIEN 或 Isaac Sim；它只说明“时间被切成一步一步”这件事本身会带来什么，不说明任何引擎的具体行为。
+- 第 2、3、9 节的数字来自纯 Python 玩具模型，它不是 PhysX，也不是 SAPIEN 或 Isaac Sim；它只说明“时间被切成一步一步”这件事本身会带来什么，不说明任何引擎的具体行为。
 - 本章没有测试 RoboTwin 或 Isaac Sim 里是否发生过穿透、杯子的真实碰撞体是什么、aloha-agilex 的 URDF 长什么样（资产不在仓库里）。
-- Newton（Isaac Sim 文档列出的另一个物理后端）本章没有读；RoboTwin 的 IsaacLab-Arena 分支、RoboDojo 引用的 IsaacLab-Arena 与 MagicSim 也没有读。
-- 没有覆盖 MuJoCo、Genesis、ManiSkill 等其他仿真器，也没有做任何比较；本章只讲手册路线用到的这几个。
+- Newton（Isaac Sim 文档列出的另一个物理后端）本章只读了 README 里的定位和 MuJoCo Warp 文档里的相关说明，没读它的文档站；RoboTwin 的 IsaacLab-Arena 分支、RoboDojo 引用的 IsaacLab-Arena 与 MagicSim 也没有读。
+- MuJoCo、Blender 和第 8 节只读了官方文档与仓库，没有运行；BlenderProc 等第三方项目没读代码；Genesis、ManiSkill 等其他仿真器没有覆盖。ROS 官方有没有 MCP、官方 skills 在 Windows 加 WSL 的 Claude Code 里能不能被发现，都没有核实；作者也没找到 MuJoCo 的一手使用比例统计，所以不写“最常用”。
 - RoboDojo 的排行榜数字、真机本体的细节没有核对，不引用。XPolicyLab 的论文只读了摘要。
 - Isaac Sim 的许可证条款没有逐条核对；Isaac Lab 的 README 提到 Isaac Sim 含有专有许可的组件。
 - “选型表”和“迁移成本”是读文档和代码后的个人归纳，没有实际迁移过。

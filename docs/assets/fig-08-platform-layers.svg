@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 780" width="940" height="780" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
-<title>四个平台各在哪一层：Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 与 SAPIEN、XPolicyLab 的分层和依赖</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1204 812" width="1204" height="812" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<title>四个平台各在哪一层：Isaac Sim、Isaac Lab、RoboTwin、RoboDojo 与 SAPIEN、XPolicyLab、MuJoCo 的分层和依赖</title>
 <defs>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
 </defs>
-<rect width="940" height="780" fill="#ffffff"/>
+<rect width="1204" height="812" fill="#ffffff"/>
 
 <text x="24" y="36" font-size="14" fill="#0f172a" font-weight="700">从上到下：你想做的事 → 越来越底层的支撑；箭头由下指上：下层托起上层（上层建在下层之上）</text>
 
@@ -79,14 +79,37 @@
 <line x1="730" y1="580" x2="730" y2="560" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="566" y1="476" x2="566" y2="352" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
 
+<rect x="930" y="268" width="250" height="186" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="948" y="296" font-size="15" font-weight="700" fill="#6d28d9">建在 MuJoCo 上的库</text>
+<text x="948" y="320" font-size="13" fill="#475569">MuJoCo Playground、</text>
+<text x="948" y="338" font-size="13" fill="#475569">robosuite、dm_control 等</text>
+<text x="948" y="356" font-size="13" fill="#475569">它们的 README 都写着</text>
+<text x="948" y="374" font-size="13" fill="#475569">用 MuJoCo 做物理</text>
+<text x="948" y="402" font-size="13" fill="#64748b">本章只提一句，不展开</text>
+
+<rect x="930" y="476" width="250" height="186" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="948" y="504" font-size="16" font-weight="700" fill="#6d28d9">MuJoCo（3.16.0）</text>
+<text x="948" y="526" font-size="13" fill="#475569">官方自称：通用物理引擎</text>
+<text x="948" y="544" font-size="13" fill="#475569">但自带 MJCF 模型语言、</text>
+<text x="948" y="562" font-size="13" fill="#475569">查看器、传感器和渲染</text>
+<text x="948" y="584" font-size="13" font-weight="700" fill="#6d28d9">所以这一格跨了两层</text>
+<text x="948" y="612" font-size="13" fill="#475569">不在左边两套栈里：</text>
+<text x="948" y="630" font-size="13" fill="#475569">RoboTwin、RoboDojo</text>
+<text x="948" y="648" font-size="13" fill="#475569">都不建在它上面</text>
+
+<line x1="1055" y1="476" x2="1055" y2="456" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
 <rect x="24" y="686" width="14" height="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
 <text x="46" y="698" font-size="12" fill="#475569">蓝：建在 Isaac 上的这一套</text>
 <rect x="210" y="686" width="14" height="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
 <text x="232" y="698" font-size="12" fill="#475569">绿：建在 SAPIEN 上的这一套</text>
 <rect x="460" y="686" width="14" height="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
 <text x="482" y="698" font-size="12" fill="#475569">黄：连接两边的接口</text>
+<rect x="690" y="686" width="14" height="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="712" y="698" font-size="12" fill="#475569">紫：建在 MuJoCo 上的这一套（和前两套互相独立）</text>
 
 <text x="24" y="728" font-size="12" fill="#64748b">上下位置表示“谁建在谁之上”，不是运行时间的先后；训练、评测的数据流不在这张图里。无箭头的线表示通过接口连接，不是依赖。</text>
 <text x="24" y="748" font-size="12" fill="#64748b">RoboDojo 的 README 还列出 IsaacLab-Arena、RoboTwin 2.0、MagicSim 等依托项目；RoboTwin 仓库另有 IsaacLab-Arena 分支。这些都没有读，图中只画主线。</text>
-<text x="24" y="768" font-size="12" fill="#64748b">依据：各平台官方文档、README 和源码，2026-10-14 核验，非实测；版本变化很快，引用前回到官方页面确认。</text>
+<text x="24" y="768" font-size="12" fill="#64748b">Newton 的 README 称它把 MuJoCo Warp 作为主要后端；Isaac Sim 选 Newton 时底下具体用哪个求解器，本章没有核实，图中不画这条线。</text>
+<text x="24" y="788" font-size="12" fill="#64748b">依据：各平台官方文档、README 和源码，2026-10-14 与 2026-10-15 核验，非实测；版本变化很快，引用前回到官方页面确认。</text>
 </svg>

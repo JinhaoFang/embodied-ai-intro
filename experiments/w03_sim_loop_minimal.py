@@ -1,6 +1,6 @@
 """第 3 周最小实验：仿真循环里的离散时间（落体、穿透、三种时钟）+ URDF 解析与正运动学核对。
 
-用途：为 docs/chapters/week-03.md 第 2、3、6 节提供数字，并生成图 9。
+用途：为 docs/chapters/week-03.md 第 2、3、9 节提供数字，并生成图 9。
 重要边界：这是纯 Python 的玩具模型，不是 PhysX，不是 SAPIEN，也不是 Isaac Sim。它只演示“时间被切成一步一步”
           这件事本身带来的一般现象；任何具体引擎的行为以该引擎文档和实测为准。
 依赖：仅 Python 3 标准库（math、argparse、pathlib、xml.etree.ElementTree），无随机数，结果确定。
