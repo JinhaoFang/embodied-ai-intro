@@ -24,3 +24,5 @@ checkpoints/
 .agents
 # 本地安装的 skill 锁文件（skill 目录本身已忽略）
 skills-lock.json
+# Codex 派发记录
+.codex-runs/
