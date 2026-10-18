@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同一个手的位置，有两组关节角都能到达</title>
+<desc id="d">两连杆平面机械臂的两个逆解。手在 (0.325, 0.391) m。解 1：θ1 = 30.0°，θ2 = 45.0°；解 2：θ1 = 70.7°，θ2 = -45.0°，肘部朝向相反。可到达区域是内半径 L1−L2、外半径 L1+L2 的圆环。</desc>
+<rect width="880" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同一个手的位置，有两组关节角都能到达</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">两连杆 L1 = 0.3 m、L2 = 0.25 m；灰色半圆环是手能到达的范围</text>
+<path d="M143.0,482.0 A297.0,297.0 0 0 1 737.0,482.0 L467.0,482.0 A26.999999999999993,26.999999999999993 0 0 0 413.0,482.0 Z" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<path d="M133.0,482.0 L747.0,482.0 M440.0,492.0 L440.0,175.0" stroke="#8C959F" stroke-width="1"/>
+<polyline points="440.0,482.0 580.3,401.0 615.2,270.6" fill="none" stroke="#0072B2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="440.0,482.0 493.6,329.1 615.2,270.6" fill="none" stroke="#E69F00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="424.0" y="482.0" width="32" height="14" fill="#57606A"/>
+<text x="753.0" y="487.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">x</text>
+<text x="434.0" y="171.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">y</text>
+<circle cx="580.3" cy="401.0" r="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="2.5"/>
+<text x="594.3" y="423.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">肘</text>
+<circle cx="493.6" cy="329.1" r="6" fill="#FFFFFF" stroke="#E69F00" stroke-width="2.5"/>
+<text x="481.6" y="319.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="end">肘</text>
+<circle cx="440.0" cy="482.0" r="7" fill="#FFFFFF" stroke="#1F2328" stroke-width="2.5"/>
+<circle cx="615.2" cy="270.6" r="7" fill="#1F2328"/>
+<text x="627.2" y="260.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">手（末端）(0.325, 0.391) m</text>
+<text x="464.0" y="506.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">基座坐标系原点</text>
+<polyline points="24.0,100.0 56.0,100.0" fill="none" stroke="#0072B2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66.0" y="105.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">解 1（本例给定的关节角）：θ1 = 30.0°，θ2 = 45.0°</text>
+<polyline points="24.0,128.0 56.0,128.0" fill="none" stroke="#E69F00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="66.0" y="133.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">解 2（另一种肘部朝向）：θ1 = 70.7°，θ2 = -45.0°</text>
+<text x="24.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">角度从 x 轴起逆时针为正；θ2 是第二节相对第一节转过的角</text>
+<text x="860" y="535" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · ch02 脚本</text>
+</svg>

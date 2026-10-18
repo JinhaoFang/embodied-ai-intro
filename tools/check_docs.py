@@ -7,12 +7,13 @@
 1. 本地链接与路径：Markdown 链接、反引号里带 / 的仓库路径、.agent-learning.json 的 paths 都必须存在。
    CHANGELOG.md 是历史记录，不检查。.learning/、.agents/、.claude/ 不进 Git，克隆里没有这些目录时跳过对它们的检查。
 2. 小节号引用：“第 N 节”“第 2、3、9 节”“N.M 节”“§N”必须对应章节里真实存在的标题。
-   章节文件里不带“第 N 周”的引用指本章；experiments/wNN_*.py 里的引用指第 NN 周；其他文件只检查带“第 N 周”的引用。
-   同一句里前面出现过“第 N 周”的引用（例如“第 1 周 3.4 节和 7.3、7.4 节”）沿用那一周。
-   同一句里前面有斜体书名（例如 *Modern Robotics* 11.4 节）的引用指外部书籍，跳过。
+   章节文件里不带“第 N 章”的引用指本章；experiments/chNN_*.py 里的引用指第 NN 章；其他文件只检查带“第 N 章”的引用。
+   同一句里前面出现过“第 N 章”的引用（例如“第 1 章 3.4 节和 7.3、7.4 节”）沿用那一章。
+   同一句里前面有斜体书名（例如 *Modern Robotics* 第 8 章、11.4 节）的引用指外部书籍，跳过。
+   “附录 A 第 3 节”指 docs/chapters/appendix-a.md 的第 3 节；附录文件里不带前缀的引用指本附录。
 3. 章节结构（仍是骨架、含“_待写_”的章节跳过）：
    有“自测题”和“参考答案”两节，自测题至少 3 道；
-   从第 MANDATORY_FROM_WEEK 周起，恰好有一个以“必做”开头的小标题；
+   恰好有一个以“必做”开头的小标题；
    正文没有行内证据标注：[S]、[R]、[?]、[R12] 这类方括号来源编号。
 """
 
@@ -22,20 +23,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MANDATORY_FROM_WEEK = 3
 MIN_SELF_TEST = 3
 
 NUM = r"\d+(?:\.\d+)?"
 SEP = r" ?[、和与及] ?"
 REF = re.compile(
-    rf"(?:第 ?(?P<week>\d+) ?周 ?(?:的 ?)?)?"
+    rf"(?:(?:第 ?(?P<ch>\d+) ?章|附录 ?(?P<app>[A-Z])) ?(?:的 ?)?)?"
     rf"(?:第 ?(?P<list1>{NUM}(?:{SEP}{NUM})*) ?节"
     rf"|(?P<list2>\d+\.\d+(?:{SEP}{NUM})*) ?节"
     rf"|§ ?(?P<sec>{NUM}))"
 )
 HEADING = re.compile(r"^#{2,4} (?:[A-Z]\. )?(\d+(?:\.\d+)?)[.\s]")
 ITALIC_TITLE = re.compile(r"(?<!\*)\*(?!\*)[^*\n]+(?<!\*)\*(?!\*)[^。；]*$")
-SENTENCE_BREAK = re.compile(r"[。；]|本章|本周")
+SENTENCE_BREAK = re.compile(r"[。；]|本章")
 INLINE_MARK = re.compile(r"\[(?:S|R|\?)\]|\[R\d+\]")
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 CODE_PATH = re.compile(r"`([^`\s]+/[^`\s]*)`")
@@ -80,44 +80,53 @@ def check_paths(errors):
 
 def chapter_headings():
     result = {}
-    for path in (ROOT / "docs" / "chapters").glob("week-*.md"):
-        week = int(path.stem.split("-")[1])
-        result[week] = {m.group(1) for line in path.read_text(encoding="utf-8").splitlines() if (m := HEADING.match(line))}
+    for path in (ROOT / "docs" / "chapters").glob("*.md"):
+        key = own_chapter(path)
+        if key is None:
+            continue
+        result[key] = {m.group(1) for line in path.read_text(encoding="utf-8").splitlines() if (m := HEADING.match(line))}
     return result
 
 
-def own_week(path):
-    m = re.match(r"docs/chapters/week-(\d+)\.md$", rel(path)) or re.match(r"experiments/w(\d+)_", rel(path))
+def own_chapter(path):
+    a = re.match(r"docs/chapters/appendix-([a-z])\.md$", rel(path))
+    if a:
+        return a.group(1).upper()
+    m = re.match(r"docs/chapters/ch(\d+)\.md$", rel(path)) or re.match(r"experiments/ch(\d+)_", rel(path))
     return int(m.group(1)) if m else None
 
 
 def check_section_refs(errors):
     headings = chapter_headings()
-    files = public_markdown() + sorted((ROOT / "experiments").glob("w*_*.py"))
+    files = public_markdown() + sorted((ROOT / "experiments").glob("ch*_*.py"))
     for path in files:
-        default_week = own_week(path)
+        default_ch = own_chapter(path)
         for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            last_week, last_end = None, 0
+            last_ch, last_end = None, 0
             for m in REF.finditer(line):
                 before = line[:m.start()]
-                if m.group("week"):
-                    week = int(m.group("week"))
-                elif last_week is not None and not SENTENCE_BREAK.search(line[last_end:m.start()]):
-                    week = last_week
+                named = m.group("ch") or m.group("app")
+                if m.group("ch") and ITALIC_TITLE.search(before):
+                    continue
+                if named:
+                    ch = int(m.group("ch")) if m.group("ch") else m.group("app")
+                elif last_ch is not None and not SENTENCE_BREAK.search(line[last_end:m.start()]):
+                    ch = last_ch
                 else:
-                    week = default_week
+                    ch = default_ch
                     if ITALIC_TITLE.search(before):
                         continue
-                if week is None:
+                if ch is None:
                     continue
-                if m.group("week"):
-                    last_week, last_end = week, m.end()
+                if named:
+                    last_ch, last_end = ch, m.end()
                 raw = m.group("list1") or m.group("list2") or m.group("sec")
                 for sec in re.split(SEP, raw):
-                    if week not in headings:
-                        errors.append(f"{rel(path)}:{no}  引用了不存在的第 {week} 周章节")
-                    elif sec not in headings[week]:
-                        errors.append(f"{rel(path)}:{no}  第 {week} 周没有 {sec} 节：{m.group(0)}")
+                    name = f"附录 {ch}" if isinstance(ch, str) else f"第 {ch} 章"
+                    if ch not in headings:
+                        errors.append(f"{rel(path)}:{no}  引用了不存在的{name}")
+                    elif sec not in headings[ch]:
+                        errors.append(f"{rel(path)}:{no}  {name}没有 {sec} 节：{m.group(0)}")
 
 
 def section(lines, title):
@@ -129,12 +138,11 @@ def section(lines, title):
 
 
 def check_chapters(errors):
-    for path in sorted((ROOT / "docs" / "chapters").glob("week-*.md")):
+    for path in sorted((ROOT / "docs" / "chapters").glob("ch[0-9]*.md")):
         text = path.read_text(encoding="utf-8")
         if "_待写_" in text:
             continue
         lines = text.splitlines()
-        week = own_week(path)
         tests = section(lines, "自测题")
         if tests is None:
             errors.append(f"{rel(path)}  缺少“自测题”一节")
@@ -142,10 +150,9 @@ def check_chapters(errors):
             errors.append(f"{rel(path)}  自测题少于 {MIN_SELF_TEST} 道")
         if section(lines, "参考答案") is None:
             errors.append(f"{rel(path)}  缺少“参考答案”一节")
-        if week >= MANDATORY_FROM_WEEK:
-            count = sum(bool(re.match(r"^#{3,4} 必做", l)) for l in lines)
-            if count != 1:
-                errors.append(f"{rel(path)}  应恰好有 1 个以“必做”开头的小标题，现有 {count} 个")
+        count = sum(bool(re.match(r"^#{3,4} 必做", l)) for l in lines)
+        if count != 1:
+            errors.append(f"{rel(path)}  应恰好有 1 个以“必做”开头的小标题，现有 {count} 个")
         for no, line in enumerate(lines, 1):
             for m in INLINE_MARK.finditer(line):
                 errors.append(f"{rel(path)}:{no}  正文里有行内证据标注 {m.group(0)}，核验状态记在 docs/resources.md")

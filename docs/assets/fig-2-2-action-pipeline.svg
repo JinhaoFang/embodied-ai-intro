@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" width="920" height="720" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">从策略的 14 个数到关节转动，中间隔着四门学问</title>
+<desc id="d">纵向流程图。策略给出动作（关节格式 14 个数或末端格式 16 个数）；仅末端格式需要换坐标系并求关节路径，属于运动学与规划；接着把路径排成每 1/250 秒一个目标点，属于轨迹生成；然后在每个物理小步里重复：设关节驱动目标并加重力补偿、PD 驱动算力矩（控制），物理引擎推进一步并检查是否成功（动力学与接触）；最后交回新观测。</desc>
+<rect width="920" height="720" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">从策略的 14 个数到关节转动，中间隔着四门学问</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">左列是 RoboTwin 里依次发生的事，右列是它属于哪门学问；虚线框每个物理小步重复一次</text>
+<rect x="14.0" y="352.0" width="620.0" height="266.0" rx="10" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="28.0" y="376.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">每个物理小步（1/250 秒）重复，直到路径走完或任务成功</text>
+<rect x="24.0" y="92.0" width="600.0" height="62.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="36.0" y="118.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">策略给出一个动作</text>
+<text x="36.0" y="136.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">关节格式 qpos 14 个数；末端格式 ee 16 个数</text>
+<rect x="24.0" y="176.0" width="600.0" height="62.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="36.0" y="202.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">仅末端格式：换坐标系，求关节路径</text>
+<text x="36.0" y="220.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">世界坐标系 → 基座坐标系；逆运动学 + 避开碰撞（plan_path）</text>
+<rect x="24.0" y="260.0" width="600.0" height="62.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="36.0" y="286.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">把路径排上时间表</text>
+<text x="36.0" y="304.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">每 1/250 秒一个关节目标点，附目标速度（关节格式用 TOPP）</text>
+<rect x="34.0" y="392.0" width="580.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="46.0" y="416.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">设关节驱动目标，加上重力补偿</text>
+<text x="46.0" y="434.8" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="13" fill="#57606A" text-anchor="start">set_drive_target；compute_passive_force → set_qf</text>
+<rect x="34.0" y="470.0" width="580.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="46.0" y="494.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">PD 驱动算力矩</text>
+<text x="46.0" y="512.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">力矩 = 刚度 × 角度差 + 阻尼 × 速度差（默认 1000、200）</text>
+<rect x="34.0" y="548.0" width="380.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="46.0" y="572.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">物理引擎推进一步</text>
+<text x="46.0" y="590.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">力矩、重力、接触力 → 新的关节角和物体位置</text>
+<rect x="434.0" y="548.0" width="170.0" height="58.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="446.0" y="572.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">检查是否成功</text>
+<text x="446.0" y="590.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">check_success，读真值</text>
+<rect x="24.0" y="640.0" width="600.0" height="48.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="36.0" y="668.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">交回新观测：相机图像 + 记录的关节值</text>
+<path d="M544.0,154.0 L544.0,174.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M544.0,238.0 L544.0,258.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M544.0,322.0 L544.0,390.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M544.0,450.0 L544.0,468.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M544.0,528.0 L544.0,546.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M224.0,606.0 L224.0,638.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M414.0,577.0 L432.0,577.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="660.0" y="176.0" width="236.0" height="62.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="778.0" y="202.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">运动学</text>
+<text x="778.0" y="220.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">坐标变换 · 逆解 · 规划</text>
+<rect x="660.0" y="260.0" width="236.0" height="62.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="778.0" y="286.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">轨迹生成</text>
+<text x="778.0" y="304.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">每一刻在哪、多快</text>
+<rect x="660.0" y="392.0" width="236.0" height="136.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="778.0" y="455.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">控制</text>
+<text x="778.0" y="473.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">目标 → 力矩</text>
+<rect x="660.0" y="548.0" width="236.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="778.0" y="572.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">动力学与接触</text>
+<text x="778.0" y="590.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">力 → 运动</text>
+<path d="M544.0,176.0 L548.5,167.0 L539.5,167.0 Z" fill="#57606A"/>
+<path d="M544.0,260.0 L548.5,251.0 L539.5,251.0 Z" fill="#57606A"/>
+<path d="M544.0,392.0 L548.5,383.0 L539.5,383.0 Z" fill="#57606A"/>
+<path d="M544.0,470.0 L548.5,461.0 L539.5,461.0 Z" fill="#57606A"/>
+<path d="M544.0,548.0 L548.5,539.0 L539.5,539.0 Z" fill="#57606A"/>
+<path d="M224.0,640.0 L228.5,631.0 L219.5,631.0 Z" fill="#57606A"/>
+<path d="M434.0,577.0 L425.0,572.5 L425.0,581.5 Z" fill="#57606A"/>
+<text x="660.0" y="84.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">属于哪门学问</text>
+<rect x="24" y="703" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="58.0" y="715.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
+<rect x="110.52" y="703" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="144.5" y="715.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
+<rect x="236.82" y="703" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270.8" y="715.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
+<rect x="363.12" y="703" width="26" height="16" rx="4" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="397.1" y="715.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">反复执行</text>
+<text x="900" y="695" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · RoboTwin ea8b211</text>
+</svg>

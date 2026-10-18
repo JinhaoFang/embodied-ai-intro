@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 682" width="878" height="682" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同一个专家、同一套规则，抽样范围一变，成功率就变</title>
+<desc id="d">条件 A 与 B 的俯视散点图：A 的失败在远离机器人的上边缘，B 的失败集中在 x 0.6 以上和左上角条件 A：x 0.40–0.60，y −0.25–0.25：成功 45 / 有效 50 局；条件 B：x 0.25–0.75，y −0.45–0.45：成功 22 / 有效 50 局。</desc>
+<rect width="878" height="682" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同一个专家、同一套规则，抽样范围一变，成功率就变</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">两个条件各 50 局，虚线框是抽样范围；失败都在第一个阶段超时</text>
+<rect x="24.0" y="150" width="395.2" height="380.0" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<clipPath id="cfig-6-3-conditions-a-b0"><rect x="24.0" y="150" width="395.2" height="380.0"/></clipPath>
+<path d="M107.6,499.6 A114.0,114.0 0 0 1 335.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<text x="225.6" y="381.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.3 m</text>
+<path d="M-6.4,499.6 A228.0,228.0 0 0 1 449.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<text x="225.6" y="267.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.6 m</text>
+<path d="M-103.3,499.6 A324.9,324.9 0 0 1 546.5,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<text x="225.6" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.855 m</text>
+<text x="28.0" y="503.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.0</text>
+<text x="28.0" y="427.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.2</text>
+<text x="28.0" y="351.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.4</text>
+<text x="28.0" y="275.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.6</text>
+<text x="28.0" y="199.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.8</text>
+<text x="373.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=-0.4</text>
+<text x="297.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=-0.2</text>
+<text x="221.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=0</text>
+<text x="145.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.2</text>
+<text x="69.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.4</text>
+<rect x="459.2" y="150" width="395.2" height="380.0" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<clipPath id="cfig-6-3-conditions-a-b1"><rect x="459.2" y="150" width="395.2" height="380.0"/></clipPath>
+<path d="M542.8,499.6 A114.0,114.0 0 0 1 770.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<text x="660.8" y="381.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.3 m</text>
+<path d="M428.8,499.6 A228.0,228.0 0 0 1 884.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<text x="660.8" y="267.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.6 m</text>
+<path d="M331.9,499.6 A324.9,324.9 0 0 1 981.7,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<text x="660.8" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.855 m</text>
+<text x="463.2" y="503.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.0</text>
+<text x="463.2" y="427.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.2</text>
+<text x="463.2" y="351.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.4</text>
+<text x="463.2" y="275.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.6</text>
+<text x="463.2" y="199.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.8</text>
+<text x="808.8" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=-0.4</text>
+<text x="732.8" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=-0.2</text>
+<text x="656.8" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=0</text>
+<text x="580.8" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.2</text>
+<text x="504.8" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.4</text>
+<rect x="212.6" y="490.6" width="18" height="18" fill="#57606A"/>
+<rect x="126.6" y="271.6" width="190.0" height="76.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="77.6" y="317.6" width="22" height="22" fill="none" stroke="#009E73" stroke-width="2.5"/>
+<rect x="647.8" y="490.6" width="18" height="18" fill="#57606A"/>
+<rect x="485.8" y="214.6" width="342.0" height="190.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="512.8" y="317.6" width="22" height="22" fill="none" stroke="#009E73" stroke-width="2.5"/>
+<text x="221.6" y="110.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">条件 A：x 0.40–0.60，y −0.25–0.25</text>
+<text x="221.6" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">成功 45 / 有效 50 局</text>
+<text x="221.6" y="483.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">机器人底座</text>
+<circle cx="155.5" cy="337.3" r="5" fill="#0072B2"/>
+<circle cx="268.0" cy="289.5" r="5" fill="#0072B2"/>
+<circle cx="231.1" cy="310.0" r="5" fill="#0072B2"/>
+<circle cx="166.9" cy="298.2" r="5" fill="#0072B2"/>
+<circle cx="311.3" cy="340.4" r="5" fill="#0072B2"/>
+<circle cx="234.5" cy="284.1" r="5" fill="#0072B2"/>
+<circle cx="316.2" cy="289.8" r="5" fill="#0072B2"/>
+<circle cx="179.4" cy="313.8" r="5" fill="#0072B2"/>
+<circle cx="136.9" cy="330.1" r="5" fill="#0072B2"/>
+<path d="M305.9,274.20000000000005 L315.9,284.20000000000005 M305.9,284.20000000000005 L315.9,274.20000000000005" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="213.6" cy="345.7" r="5" fill="#0072B2"/>
+<circle cx="244.0" cy="276.2" r="5" fill="#0072B2"/>
+<circle cx="236.4" cy="331.3" r="5" fill="#0072B2"/>
+<circle cx="274.4" cy="345.3" r="5" fill="#0072B2"/>
+<circle cx="222.4" cy="314.2" r="5" fill="#0072B2"/>
+<circle cx="272.9" cy="329.7" r="5" fill="#0072B2"/>
+<circle cx="229.2" cy="330.9" r="5" fill="#0072B2"/>
+<circle cx="312.4" cy="325.6" r="5" fill="#0072B2"/>
+<circle cx="211.0" cy="283.8" r="5" fill="#0072B2"/>
+<circle cx="281.3" cy="299.0" r="5" fill="#0072B2"/>
+<path d="M148.20000000000002,266.98 L158.20000000000002,276.98 M148.20000000000002,276.98 L158.20000000000002,266.98" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="253.5" cy="338.5" r="5" fill="#0072B2"/>
+<circle cx="181.3" cy="292.9" r="5" fill="#0072B2"/>
+<circle cx="236.4" cy="276.5" r="5" fill="#0072B2"/>
+<circle cx="189.3" cy="284.5" r="5" fill="#0072B2"/>
+<circle cx="204.9" cy="324.4" r="5" fill="#0072B2"/>
+<path d="M150.86,275.72 L160.86,285.72 M150.86,285.72 L160.86,275.72" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="204.5" cy="309.2" r="5" fill="#0072B2"/>
+<circle cx="270.6" cy="344.9" r="5" fill="#0072B2"/>
+<circle cx="237.9" cy="287.2" r="5" fill="#0072B2"/>
+<circle cx="212.5" cy="334.3" r="5" fill="#0072B2"/>
+<circle cx="188.5" cy="294.0" r="5" fill="#0072B2"/>
+<circle cx="233.4" cy="319.1" r="5" fill="#0072B2"/>
+<circle cx="168.8" cy="308.8" r="5" fill="#0072B2"/>
+<circle cx="241.7" cy="308.1" r="5" fill="#0072B2"/>
+<circle cx="310.9" cy="310.4" r="5" fill="#0072B2"/>
+<circle cx="182.8" cy="344.2" r="5" fill="#0072B2"/>
+<path d="M198.74,267.74 L208.74,277.74 M198.74,277.74 L208.74,267.74" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="284.3" cy="317.6" r="5" fill="#0072B2"/>
+<circle cx="130.0" cy="309.6" r="5" fill="#0072B2"/>
+<circle cx="214.0" cy="289.1" r="5" fill="#0072B2"/>
+<circle cx="272.5" cy="282.2" r="5" fill="#0072B2"/>
+<circle cx="135.7" cy="308.5" r="5" fill="#0072B2"/>
+<circle cx="229.2" cy="303.5" r="5" fill="#0072B2"/>
+<circle cx="212.5" cy="327.1" r="5" fill="#0072B2"/>
+<path d="M310.46,270.02000000000004 L320.46,280.02000000000004 M310.46,280.02000000000004 L320.46,270.02000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="160.8" cy="287.9" r="5" fill="#0072B2"/>
+<circle cx="176.0" cy="280.3" r="5" fill="#0072B2"/>
+<circle cx="218.2" cy="286.0" r="5" fill="#0072B2"/>
+<circle cx="235.7" cy="305.0" r="5" fill="#0072B2"/>
+<text x="656.8" y="110.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">条件 B：x 0.25–0.75，y −0.45–0.45</text>
+<text x="656.8" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">成功 22 / 有效 50 局</text>
+<text x="656.8" y="483.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">机器人底座</text>
+<path d="M498.65999999999997,217.96000000000004 L508.65999999999997,227.96000000000004 M498.65999999999997,227.96000000000004 L508.65999999999997,217.96000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="798.9" cy="394.0" r="5" fill="#0072B2"/>
+<path d="M571.24,240.76 L581.24,250.76 M571.24,250.76 L581.24,240.76" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M717.54,272.3 L727.54,282.3 M717.54,282.3 L727.54,272.3" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="620.3" cy="289.5" r="5" fill="#0072B2"/>
+<circle cx="773.5" cy="294.0" r="5" fill="#0072B2"/>
+<circle cx="693.3" cy="322.9" r="5" fill="#0072B2"/>
+<path d="M482.7,262.04 L492.7,272.04 M482.7,272.04 L492.7,262.04" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M636.6,219.10000000000002 L646.6,229.10000000000002 M636.6,229.10000000000002 L646.6,219.10000000000002" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="736.2" cy="320.2" r="5" fill="#0072B2"/>
+<circle cx="818.3" cy="397.8" r="5" fill="#0072B2"/>
+<circle cx="718.7" cy="316.4" r="5" fill="#0072B2"/>
+<circle cx="522.7" cy="332.4" r="5" fill="#0072B2"/>
+<circle cx="636.3" cy="304.7" r="5" fill="#0072B2"/>
+<circle cx="819.8" cy="359.8" r="5" fill="#0072B2"/>
+<circle cx="781.1" cy="342.7" r="5" fill="#0072B2"/>
+<path d="M481.18,302.70000000000005 L491.18,312.70000000000005 M481.18,312.70000000000005 L491.18,302.70000000000005" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M760.48,271.54 L770.48,281.54 M760.48,281.54 L770.48,271.54" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M550.34,229.74000000000004 L560.34,239.74000000000004 M550.34,239.74000000000004 L560.34,229.74000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M512.72,260.14 L522.72,270.14 M512.72,270.14 L522.72,260.14" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M552.62,254.82 L562.62,264.82 M552.62,264.82 L562.62,254.82" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M487.26,332.34000000000003 L497.26,342.34000000000003 M487.26,342.34000000000003 L497.26,332.34000000000003" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="772.7" cy="221.8" r="5" fill="#0072B2"/>
+<path d="M578.08,256.34000000000003 L588.08,266.34000000000003 M578.08,266.34000000000003 L588.08,256.34000000000003" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="646.5" cy="316.8" r="5" fill="#0072B2"/>
+<path d="M506.64,306.5 L516.64,316.5 M506.64,316.5 L516.64,306.5" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="543.6" cy="309.6" r="5" fill="#0072B2"/>
+<circle cx="525.7" cy="337.3" r="5" fill="#0072B2"/>
+<path d="M665.1,228.60000000000002 L675.1,238.60000000000002 M665.1,238.60000000000002 L675.1,228.60000000000002" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M508.15999999999997,291.68 L518.16,301.68 M508.15999999999997,301.68 L518.16,291.68" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M656.36,262.04 L666.36,272.04 M656.36,272.04 L666.36,262.04" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="716.8" cy="362.4" r="5" fill="#0072B2"/>
+<path d="M766.18,266.6 L776.18,276.6 M766.18,276.6 L776.18,266.6" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M731.22,227.08000000000004 L741.22,237.08000000000004 M731.22,237.08000000000004 L741.22,227.08000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M716.78,226.32000000000005 L726.78,236.32000000000005 M716.78,236.32000000000005 L726.78,226.32000000000005" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M581.12,217.58000000000004 L591.12,227.58000000000004 M581.12,227.58000000000004 L591.12,217.58000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="650.7" cy="308.8" r="5" fill="#0072B2"/>
+<circle cx="626.8" cy="280.7" r="5" fill="#0072B2"/>
+<circle cx="756.7" cy="345.3" r="5" fill="#0072B2"/>
+<path d="M503.21999999999997,302.32000000000005 L513.22,312.32000000000005 M503.21999999999997,312.32000000000005 L513.22,302.32000000000005" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M796.96,281.03999999999996 L806.96,291.03999999999996 M796.96,291.03999999999996 L806.96,281.03999999999996" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M574.66,243.8 L584.66,253.8 M574.66,253.8 L584.66,243.8" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M757.44,227.08000000000004 L767.44,237.08000000000004 M757.44,237.08000000000004 L767.44,227.08000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M802.6600000000001,258.24 L812.6600000000001,268.24 M802.6600000000001,268.24 L812.6600000000001,258.24" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="734.3" cy="280.7" r="5" fill="#0072B2"/>
+<path d="M523.36,356.66 L533.36,366.66 M523.36,366.66 L533.36,356.66" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M644.2,379.46000000000004 L654.2,389.46000000000004 M644.2,389.46000000000004 L654.2,379.46000000000004" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M739.2,237.34 L749.2,247.34 M739.2,247.34 L749.2,237.34" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="526.5" cy="364.7" r="5" fill="#0072B2"/>
+<circle cx="582.7" cy="324.4" r="5" fill="#0072B2"/>
+<circle cx="32.0" cy="576.0" r="5" fill="#0072B2"/>
+<text x="46.0" y="581.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功</text>
+<path d="M101.52,571.0 L111.52,581.0 M101.52,581.0 L111.52,571.0" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="120.5" y="581.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">失败：APPROACH_PICK 超时</text>
+<path d="M322.92,571.0 L332.92,581.0 M322.92,581.0 L332.92,571.0" stroke="#E69F00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="341.9" y="581.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">失败：其他阶段或其他关</text>
+<rect x="515.78" y="570.0" width="12" height="12" fill="none" stroke="#009E73" stroke-width="2"/>
+<text x="537.8" y="581.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">放置目标 (0.45, 0.35)</text>
+<path d="M688.18,576.0 L706.18,576.0" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="712.2" y="581.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">抽样范围</text>
+<text x="24.0" y="606.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">俯视图，单位米；机器人朝上方（+x）伸手。</text>
+<text x="24.0" y="622.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">虚线圆弧 0.855 m 是 Franka 标称的法兰最大伸展距离。</text>
+<text x="858" y="657" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">实测 · Isaac Sim 6.2.0 · 各 50 局</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" width="920" height="700" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">四个平台不在同一层：同一行是同类选项，不同行叠起来用</title>
+<desc id="d">依赖分层图，六行：策略、策略接口、任务集与基准、学习框架、仿真器、物理引擎。第一列 Isaac 一套：PhysX 或 Newton、Isaac Sim、Isaac Lab、RoboDojo（固定 Isaac Sim 5.1）。第二列 SAPIEN 一套：PhysX 5、SAPIEN、学习框架层没有独立产品、RoboTwin 2.0。第三列 MuJoCo 一格跨仿真器和物理引擎两行，建在它上面的库本章不展开。XPolicyLab 在两个基准之上连接策略。</desc>
+<rect width="920" height="700" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">四个平台不在同一层：同一行是同类选项，不同行叠起来用</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">上下位置表示“建在谁之上”，不是运行先后；三列是三套各自独立的软件栈</text>
+<rect x="178.0" y="88.0" width="496.0" height="74.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="426.0" y="120.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略模型：你训练或下载的，例如 OpenVLA</text>
+<text x="426.0" y="138.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">不属于任何平台；平台只出题、仿真、评测</text>
+<rect x="178.0" y="176.0" width="496.0" height="74.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="426.0" y="208.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">XPolicyLab</text>
+<text x="426.0" y="226.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">策略作为服务，环境作为客户端；同一套适配器服务两个基准</text>
+<rect x="178.0" y="264.0" width="238.0" height="74.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="297.0" y="287.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">RoboDojo</text>
+<text x="297.0" y="306.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">只评测、不训练</text>
+<text x="297.0" y="323.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">仿真固定在 Isaac Sim 5.1</text>
+<rect x="436.0" y="264.0" width="238.0" height="74.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="555.0" y="287.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">RoboTwin 2.0</text>
+<text x="555.0" y="306.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">50 个双臂任务</text>
+<text x="555.0" y="323.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">示范生成、评测脚本</text>
+<rect x="178.0" y="352.0" width="238.0" height="74.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="297.0" y="375.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">Isaac Lab</text>
+<text x="297.0" y="394.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">并行环境、reset / step</text>
+<text x="297.0" y="411.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">对接训练库</text>
+<rect x="436.0" y="352.0" width="186.0" height="74.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="529.0" y="375.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">（这层没有独立产品）</text>
+<text x="529.0" y="394.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">reset / step 写在</text>
+<text x="529.0" y="411.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">RoboTwin 自己的代码里</text>
+<rect x="178.0" y="440.0" width="238.0" height="74.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="297.0" y="463.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">Isaac Sim</text>
+<text x="297.0" y="482.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">USD 场景、RTX 传感器</text>
+<text x="297.0" y="499.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">导入 URDF / MJCF</text>
+<rect x="436.0" y="440.0" width="238.0" height="74.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="555.0" y="463.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">SAPIEN</text>
+<text x="555.0" y="482.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">RoboTwin 用它</text>
+<text x="555.0" y="499.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">直接读 URDF</text>
+<rect x="178.0" y="528.0" width="238.0" height="74.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="297.0" y="551.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">PhysX 或 Newton</text>
+<text x="297.0" y="570.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">Isaac Sim 文档列出的</text>
+<text x="297.0" y="587.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">两种物理后端</text>
+<rect x="436.0" y="528.0" width="238.0" height="74.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="555.0" y="551.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">PhysX 5</text>
+<text x="555.0" y="570.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">SAPIEN 默认用它</text>
+<text x="555.0" y="587.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">模拟刚体</text>
+<rect x="694.0" y="264.0" width="202.0" height="74.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="795.0" y="287.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">建在 MuJoCo 上的库</text>
+<text x="795.0" y="306.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">Playground、robosuite 等</text>
+<text x="795.0" y="323.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">本章不展开</text>
+<rect x="694.0" y="440.0" width="202.0" height="162.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="795.0" y="489.9" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">MuJoCo</text>
+<text x="795.0" y="508.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">官方自称物理引擎</text>
+<text x="795.0" y="526.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">却自带模型格式、查看器、</text>
+<text x="795.0" y="543.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">传感器和渲染，</text>
+<text x="795.0" y="561.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">所以一格跨两行</text>
+<path d="M297.0,528.0 L297.0,516.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M297.0,440.0 L297.0,428.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M555.0,528.0 L555.0,516.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M555.0,440.0 L555.0,428.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M297.0,352.0 L297.0,340.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M650.0,440.0 L650.0,340.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M795.0,440.0 L795.0,340.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M297.0,264.0 L297.0,250.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M555.0,264.0 L555.0,250.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M426.0,176.0 L426.0,162.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="24.0" y="120.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">策略</text>
+<text x="24.0" y="140.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">被训练、被评测的模型</text>
+<text x="24.0" y="208.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">策略接口</text>
+<text x="24.0" y="228.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">把策略接到基准上</text>
+<text x="24.0" y="296.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">任务集 / 基准</text>
+<text x="24.0" y="316.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">出题、判分</text>
+<text x="24.0" y="384.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">学习框架</text>
+<text x="24.0" y="404.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">并行环境、训练接口</text>
+<text x="24.0" y="472.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">仿真器</text>
+<text x="24.0" y="492.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">场景、传感器、渲染</text>
+<text x="24.0" y="560.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">物理引擎</text>
+<text x="24.0" y="580.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">算力、关节、碰撞</text>
+<text x="297.0" y="84.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">Isaac 一套</text>
+<text x="555.0" y="84.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">SAPIEN 一套</text>
+<text x="795.0" y="84.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">MuJoCo</text>
+<path d="M297.0,514.0 L292.5,523.0 L301.5,523.0 Z" fill="#57606A"/>
+<path d="M297.0,426.0 L292.5,435.0 L301.5,435.0 Z" fill="#57606A"/>
+<path d="M555.0,514.0 L550.5,523.0 L559.5,523.0 Z" fill="#57606A"/>
+<path d="M555.0,426.0 L550.5,435.0 L559.5,435.0 Z" fill="#57606A"/>
+<path d="M297.0,338.0 L292.5,347.0 L301.5,347.0 Z" fill="#57606A"/>
+<path d="M650.0,338.0 L645.5,347.0 L654.5,347.0 Z" fill="#57606A"/>
+<path d="M795.0,338.0 L790.5,347.0 L799.5,347.0 Z" fill="#57606A"/>
+<rect x="24" y="667" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="58.0" y="679.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
+<rect x="110.52" y="667" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="144.5" y="679.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
+<rect x="236.82" y="667" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270.8" y="679.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
+<path d="M363.12,675 L389.12,675" stroke="#57606A" stroke-width="1.5"/>
+<path d="M391.1,675.0 L382.1,670.5 L382.1,679.5 Z" fill="#57606A"/>
+<text x="399.1" y="679.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">建在……之上</text>
+<rect x="504.68" y="667" width="26" height="16" rx="4" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="538.7" y="679.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">接口或说明</text>
+<text x="900" y="675" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码与文档 · 2026-10-14/15 核验</text>
+</svg>

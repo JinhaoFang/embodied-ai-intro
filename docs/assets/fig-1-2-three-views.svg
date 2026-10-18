@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同一样东西，在三把尺子上各有一个位置</title>
+<desc id="d">知识地图，三列。闭环环节：任务与成功条件、感知与观测、策略、控制与执行、物理环境与反馈。任务分支：操作、导航、移动与运动控制、交互与问答。工具生态：仿真器、机器人学习框架、任务集与示范数据与基准、仿真与真机统一评测、现成的策略模型。RoboTwin 2.0 在三列里分别落在任务与成功条件、操作、任务集与示范数据与基准三格。</desc>
+<rect width="920" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同一样东西，在三把尺子上各有一个位置</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">三列不是互斥的分组；加粗的三格是 RoboTwin 2.0 在每把尺子上的位置</text>
+<rect x="24.0" y="88.0" width="276.0" height="430.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="318.0" y="88.0" width="276.0" height="430.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="612.0" y="88.0" width="276.0" height="430.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="40.0" y="158.0" width="244.0" height="56.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="3"/>
+<text x="52.0" y="181.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">任务与成功条件</text>
+<text x="52.0" y="199.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">做什么、怎样算成功</text>
+<rect x="40.0" y="228.0" width="244.0" height="56.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="52.0" y="251.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">感知与观测</text>
+<text x="52.0" y="269.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">传感器给策略看什么</text>
+<rect x="40.0" y="298.0" width="244.0" height="56.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="52.0" y="321.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">策略</text>
+<text x="52.0" y="339.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">观测 → 动作的决策</text>
+<rect x="40.0" y="368.0" width="244.0" height="56.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="52.0" y="391.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">控制与执行</text>
+<text x="52.0" y="409.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">动作 → 关节运动</text>
+<rect x="40.0" y="438.0" width="244.0" height="56.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="52.0" y="461.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">物理环境与反馈</text>
+<text x="52.0" y="479.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">世界变化，产生新观测</text>
+<rect x="334.0" y="158.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="3"/>
+<text x="346.0" y="181.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">操作 Manipulation</text>
+<text x="346.0" y="199.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">抓取、放置；本手册主线</text>
+<rect x="334.0" y="228.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="346.0" y="251.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">导航 Navigation</text>
+<text x="346.0" y="269.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">在空间中到达目标</text>
+<rect x="334.0" y="298.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="346.0" y="321.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">移动与运动控制</text>
+<text x="346.0" y="339.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">行走、平衡、全身控制</text>
+<rect x="334.0" y="368.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="346.0" y="391.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">交互与问答</text>
+<text x="346.0" y="409.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">带语言的探索与问答</text>
+<rect x="628.0" y="158.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="640.0" y="181.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">仿真器</text>
+<text x="640.0" y="199.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：Isaac Sim</text>
+<rect x="628.0" y="228.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="640.0" y="251.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">机器人学习框架</text>
+<text x="640.0" y="269.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：Isaac Lab</text>
+<rect x="628.0" y="298.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="3"/>
+<text x="640.0" y="321.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">任务集 + 示范 + 基准</text>
+<text x="640.0" y="339.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：RoboTwin 2.0</text>
+<rect x="628.0" y="368.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="640.0" y="391.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">仿真 + 真机统一评测</text>
+<text x="640.0" y="409.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：RoboDojo</text>
+<rect x="628.0" y="438.0" width="244.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="640.0" y="461.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">现成的策略模型</text>
+<text x="640.0" y="479.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：OpenVLA</text>
+<text x="162.0" y="118.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">闭环环节</text>
+<text x="162.0" y="140.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">系统怎么运转</text>
+<rect x="175.4" y="142.0" width="98.6" height="22" rx="11" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="224.7" y="157.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">RoboTwin 2.0</text>
+<text x="456.0" y="118.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">任务分支</text>
+<text x="456.0" y="140.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">解决什么问题</text>
+<rect x="469.4" y="142.0" width="98.6" height="22" rx="11" fill="#EFF0F2" stroke="#8C959F" stroke-width="1.5"/>
+<text x="518.7" y="157.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">RoboTwin 2.0</text>
+<text x="750.0" y="118.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">工具生态</text>
+<text x="750.0" y="140.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">用什么实现</text>
+<rect x="763.4" y="282.0" width="98.6" height="22" rx="11" fill="#EFF0F2" stroke="#8C959F" stroke-width="1.5"/>
+<text x="812.7" y="297.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">RoboTwin 2.0</text>
+<rect x="24" y="527" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="58.0" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
+<rect x="110.52" y="527" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="144.5" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
+<rect x="236.82" y="527" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270.8" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
+<rect x="363.12" y="527" width="26" height="16" rx="4" fill="#FFFFFF" stroke="#57606A" stroke-width="3"/>
+<text x="397.1" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">RoboTwin 2.0 所在格</text>
+<text x="900" y="535" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · 平台归类依据官方文档</text>
+</svg>

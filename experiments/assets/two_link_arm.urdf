@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
-第 3 周教学用 URDF：与第 2 周 4.1 节同一只两节手臂（L1 = 0.30 m，L2 = 0.25 m），只在 xy 平面内转动。
-用途：配合 experiments/w03_sim_loop_minimal.py 的 urdf 解析选项与正运动学核对；不是任何真实机器人，与 aloha-agilex 无关。
+第 3 章教学用 URDF：与第 2 章 4.1 节同一只两节手臂（L1 = 0.30 m，L2 = 0.25 m），只在 xy 平面内转动。
+用途：配合 experiments/ch03_sim_loop_minimal.py 的 urdf 解析选项与正运动学核对；不是任何真实机器人，与 aloha-agilex 无关。
 单位：长度米，质量千克，角度弧度（URDF 规范）。质量、惯量、力矩和速度上限都是教学占位值，没有对照任何真实部件。
 结构：base → shoulder(转动) → link1 → elbow(转动) → link2 → wrist_fixed(固定) → hand，共 2 个自由度。
 -->

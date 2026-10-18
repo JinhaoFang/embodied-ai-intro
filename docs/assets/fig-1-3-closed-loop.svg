@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 548" width="920" height="548" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">策略在环境外；成功由环境按事先写好的规则判定</title>
+<desc id="d">闭环数据流图。策略读观测和语言指令，输出 14 个目标关节角。环境内部：控制器把目标变成力矩，物理与仿真器推进一小步，传感器拍照、读关节角，得到新的观测交回策略。成功判定读仿真真值，按任务设计时写定的成功条件检查，告诉评测脚本是否成功、是否结束；评测脚本统计成功率。</desc>
+<rect width="920" height="548" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">策略在环境外；成功由环境按事先写好的规则判定</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">以 RoboTwin「把空杯放到杯垫上」为例；灰底大框是一次 step(动作) 的内部</text>
+<rect x="204.0" y="168.0" width="552.0" height="258.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<text x="218.0" y="192.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">环境：一次 step(动作) 的内部</text>
+<rect x="24.0" y="222.0" width="150.0" height="64.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="99.0" y="249.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略</text>
+<text x="99.0" y="267.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">观测 + 指令 → 动作</text>
+<rect x="578.0" y="92.0" width="160.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
+<text x="658.0" y="115.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">任务与成功规则</text>
+<text x="658.0" y="133.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">指令 + 成功条件</text>
+<rect x="222.0" y="222.0" width="130.0" height="64.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="287.0" y="249.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">控制器</text>
+<text x="287.0" y="267.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">目标角 → 力矩</text>
+<rect x="400.0" y="222.0" width="160.0" height="64.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="480.0" y="249.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">物理 / 仿真器</text>
+<text x="480.0" y="267.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">真实状态推进一小步</text>
+<rect x="608.0" y="222.0" width="130.0" height="64.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="673.0" y="249.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">成功判定</text>
+<text x="673.0" y="267.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">读真值，按规则查</text>
+<rect x="222.0" y="340.0" width="130.0" height="64.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="287.0" y="367.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">传感器与观测</text>
+<text x="287.0" y="385.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">相机图像 + 关节角</text>
+<rect x="778.0" y="222.0" width="118.0" height="64.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="837.0" y="249.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">评测：成功率</text>
+<text x="837.0" y="267.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">评测脚本统计</text>
+<path d="M174.0,254.0 L220.0,254.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M352.0,254.0 L398.0,254.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M560.0,254.0 L606.0,254.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M738.0,254.0 L776.0,254.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M480.0,286.0 L480.0,372.0 L354.0,372.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M222.0,372.0 L99.0,372.0 L99.0,288.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M673.0,148.0 L673.0,220.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<path d="M578.0,120.0 L99.0,120.0 L99.0,220.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M222.0,254.0 L213.0,249.5 L213.0,258.5 Z" fill="#57606A"/>
+<text x="198.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">动作</text>
+<path d="M400.0,254.0 L391.0,249.5 L391.0,258.5 Z" fill="#57606A"/>
+<text x="376.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">力矩</text>
+<path d="M608.0,254.0 L599.0,249.5 L599.0,258.5 Z" fill="#57606A"/>
+<text x="584.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">真值</text>
+<path d="M778.0,254.0 L769.0,249.5 L769.0,258.5 Z" fill="#57606A"/>
+<text x="758.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">成败</text>
+<path d="M352.0,372.0 L361.0,376.5 L361.0,367.5 Z" fill="#57606A"/>
+<text x="468.0" y="362.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">拍照、读关节角</text>
+<path d="M99.0,286.0 L94.5,295.0 L103.5,295.0 Z" fill="#57606A"/>
+<text x="166.5" y="363.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">新观测</text>
+<path d="M673.0,222.0 L677.5,213.0 L668.5,213.0 Z" fill="#57606A"/>
+<text x="681.0" y="182.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">成功条件（设计时写定）</text>
+<path d="M99.0,222.0 L103.5,213.0 L94.5,213.0 Z" fill="#57606A"/>
+<text x="338.5" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">语言指令</text>
+<text x="218.0" y="458.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">一个动作在环境内部被拆成很多个物理小步（RoboTwin 默认每步 1/250 秒），</text>
+<text x="218.0" y="478.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">每走一小步，控制器、物理和成功判定都各做一次。</text>
+<rect x="24" y="515" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="58.0" y="527.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
+<rect x="110.52" y="515" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="144.5" y="527.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
+<rect x="236.82" y="515" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270.8" y="527.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
+<path d="M363.12,523 L389.12,523" stroke="#57606A" stroke-width="1.5"/>
+<path d="M391.1,523.0 L382.1,518.5 L382.1,527.5 Z" fill="#57606A"/>
+<text x="399.1" y="527.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">运行时的数据</text>
+<path d="M504.68,523 L530.6800000000001,523" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M532.7,523.0 L523.7,518.5 L523.7,527.5 Z" fill="#57606A"/>
+<text x="540.7" y="527.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">事先写定的规则</text>
+<text x="900" y="523" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · RoboTwin ea8b211</text>
+</svg>

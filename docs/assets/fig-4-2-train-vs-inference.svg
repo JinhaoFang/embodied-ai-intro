@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="920" height="620" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">采集、训练、推理是三个分开的阶段，只靠文件交接</title>
+<desc id="d">三个面板。采集：专家脚本读杯子和杯垫的真实位置，给仿真环境发动作，只留成功的局，存成一局局示范。示范切成样本、划分后成为训练集。训练循环：从训练集取一批样本，策略网络预测动作，和标签比算损失，反向传播更新参数，再取下一批，循环里没有环境。训练得到的参数文件交给推理。推理循环：仿真环境或真机执行动作，产生新的观测，同一个策略网络给出下一个动作，参数不再更新；成功判定按规则检查，统计成功率。</desc>
+<rect width="920" height="620" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">采集、训练、推理是三个分开的阶段，只靠文件交接</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">训练循环里没有环境；推理循环里不更新参数；两个循环靠不同的东西反馈</text>
+<rect x="24.0" y="88.0" width="280.0" height="452.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="324.0" y="88.0" width="280.0" height="452.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="624.0" y="88.0" width="280.0" height="452.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="338.0" y="150.0" width="252.0" height="376.0" rx="10" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="638.0" y="150.0" width="252.0" height="266.0" rx="10" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="48.0" y="162.0" width="232.0" height="58.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="164.0" y="186.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">专家脚本</text>
+<text x="164.0" y="204.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">读杯子、杯垫的真实位置</text>
+<rect x="48.0" y="302.0" width="232.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="164.0" y="326.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">仿真环境</text>
+<text x="164.0" y="344.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">执行动作、判定成功</text>
+<rect x="48.0" y="442.0" width="232.0" height="58.0" rx="8" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="164.0" y="466.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">示范：一局局轨迹</text>
+<text x="164.0" y="484.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">按时间存观测和动作</text>
+<path d="M118.0,220.0 L118.0,300.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M210.0,302.0 L210.0,222.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M164.0,360.0 L164.0,440.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="348.0" y="442.0" width="232.0" height="58.0" rx="8" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="464.0" y="466.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">从训练集取一批样本</text>
+<text x="464.0" y="484.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">（观测，动作标签）</text>
+<rect x="348.0" y="346.0" width="232.0" height="58.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="464.0" y="370.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略网络</text>
+<text x="464.0" y="388.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">由观测预测动作</text>
+<rect x="348.0" y="254.0" width="232.0" height="58.0" rx="8" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="464.0" y="278.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">损失</text>
+<text x="464.0" y="296.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">预测的动作 vs 动作标签</text>
+<rect x="348.0" y="162.0" width="232.0" height="58.0" rx="8" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="464.0" y="186.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">更新参数</text>
+<text x="464.0" y="204.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">反向传播 + 优化器</text>
+<path d="M464.0,442.0 L464.0,406.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M464.0,346.0 L464.0,314.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M464.0,254.0 L464.0,222.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M348.0,191.0 L344.0,191.0 L344.0,471.0 L346.0,471.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="648.0" y="162.0" width="232.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="764.0" y="186.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">仿真环境（或真机）</text>
+<text x="764.0" y="204.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">执行动作，世界变了</text>
+<rect x="648.0" y="254.0" width="232.0" height="58.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="764.0" y="278.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">新的观测</text>
+<text x="764.0" y="296.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">相机图像 + 关节值</text>
+<rect x="648.0" y="346.0" width="232.0" height="58.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="764.0" y="370.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略（同一个网络）</text>
+<text x="764.0" y="388.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">由观测给出动作</text>
+<rect x="648.0" y="456.0" width="232.0" height="58.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="764.0" y="480.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">成功判定</text>
+<text x="764.0" y="498.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">按规则检查 → 成功率</text>
+<path d="M764.0,220.0 L764.0,252.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M764.0,312.0 L764.0,344.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M880.0,375.0 L884.0,375.0 L884.0,191.0 L882.0,191.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M678.0,220.0 L678.0,454.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M280.0,471.0 L346.0,471.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<path d="M580.0,375.0 L646.0,375.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<text x="164.0" y="116.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">① 采集示范</text>
+<text x="164.0" y="138.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">专家在仿真里做题，做一次</text>
+<text x="464.0" y="116.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">② 训练循环</text>
+<text x="464.0" y="138.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">离线：只读数据，没有环境</text>
+<text x="764.0" y="116.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="middle" font-weight="700">③ 推理循环</text>
+<text x="764.0" y="138.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">闭环：参数不再更新</text>
+<path d="M118.0,302.0 L122.5,293.0 L113.5,293.0 Z" fill="#57606A"/>
+<text x="110.0" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">动作</text>
+<path d="M210.0,220.0 L205.5,229.0 L214.5,229.0 Z" fill="#57606A"/>
+<text x="218.0" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">真值</text>
+<path d="M164.0,442.0 L168.5,433.0 L159.5,433.0 Z" fill="#57606A"/>
+<text x="172.0" y="406.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">只留成功的局</text>
+<path d="M464.0,404.0 L459.5,413.0 L468.5,413.0 Z" fill="#57606A"/>
+<path d="M464.0,312.0 L459.5,321.0 L468.5,321.0 Z" fill="#57606A"/>
+<path d="M464.0,220.0 L459.5,229.0 L468.5,229.0 Z" fill="#57606A"/>
+<path d="M348.0,471.0 L339.0,466.5 L339.0,475.5 Z" fill="#57606A"/>
+<path d="M764.0,254.0 L768.5,245.0 L759.5,245.0 Z" fill="#57606A"/>
+<path d="M764.0,346.0 L768.5,337.0 L759.5,337.0 Z" fill="#57606A"/>
+<path d="M880.0,191.0 L889.0,195.5 L889.0,186.5 Z" fill="#57606A"/>
+<text x="876.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">动作</text>
+<path d="M678.0,456.0 L682.5,447.0 L673.5,447.0 Z" fill="#57606A"/>
+<path d="M348.0,471.0 L339.0,466.5 L339.0,475.5 Z" fill="#57606A"/>
+<text x="314.0" y="441.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">切样本</text>
+<text x="314.0" y="458.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">再划分</text>
+<path d="M648.0,375.0 L639.0,370.5 L639.0,379.5 Z" fill="#57606A"/>
+<text x="614.0" y="345.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">参数</text>
+<text x="614.0" y="362.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">文件</text>
+<rect x="24" y="587" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="58.0" y="599.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
+<rect x="110.52" y="587" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
+<text x="144.5" y="599.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
+<rect x="236.82" y="587" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270.8" y="599.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
+<rect x="363.12" y="587" width="26" height="16" rx="4" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="397.1" y="599.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">数据与训练</text>
+<path d="M489.42,595 L515.4200000000001,595" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M517.4,595.0 L508.4,590.5 L508.4,599.5 Z" fill="#57606A"/>
+<text x="525.4" y="599.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">一次性交接</text>
+<text x="900" y="595" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · LeRobot、RoboTwin</text>
+</svg>

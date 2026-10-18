@@ -1,2 +1,3 @@
 #!/bin/sh
-exec python3 -I "$(git rev-parse --show-toplevel)/tools/check_docs.py"
+root="$(git rev-parse --show-toplevel)"
+python3 -I "$root/tools/check_docs.py" && python3 -I "$root/tools/check_figures.py"
