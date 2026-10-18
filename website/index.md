@@ -1,5 +1,5 @@
 ---
-title: 具身智能入门
+title: 沿着一个闭环，六章入门
 description: 写给有 Python 与 AI 基础的读者：沿着一个闭环，六章入门具身智能。
 hide:
   - navigation
