@@ -2,7 +2,9 @@
 
 > 写给已经会 Python、懂一些 AI，但还没建立机器人与仿真系统认知的读者。入门篇共六章，沿着一个“看 → 想 → 动 → 世界变了 → 再看”的闭环展开，每章打开其中一块。
 >
-> **状态：入门篇草稿 v0.1（2026-10-18），作者逐章审阅后发布。** 各章顶部写着自己的状态，修订记录见 [CHANGELOG](CHANGELOG.md)。
+> **在线阅读：<https://jinhaofang.github.io/embodied-ai-intro/>**（有章节导航、中文搜索、深色模式）
+>
+> 状态：入门篇草稿 v0.1（2026-10-18）。各章顶部写着自己的状态，修订记录见 [CHANGELOG](CHANGELOG.md)。
 
 ![课程地图：策略输出动作，控制器把它变成力矩，物理与仿真器推进世界，传感器交回观测，构成闭环；成功判定读真值、按任务规则判分，评测汇总成功率；示范经训练得到策略的参数。每个框标出讲它的章](docs/assets/fig-0-course-map.svg)
 
@@ -44,14 +46,21 @@
 | [`docs/experiments/`](docs/experiments/) | 公开的实验记录：命令、日志、结果 |
 | [`experiments/`](experiments/) | 各章脚本和数据（`chNN_*.py`、`data/`） |
 | [`figures/`](figures/) | 结构图的源文件；`python3 figures/build.py` 重画全书的图 |
-| [`tools/`](tools/) | 文档与配图检查、SVG 渲染、读网页原文的小工具 |
+| [`tools/`](tools/) | 文档与配图检查、SVG 渲染、读网页原文、整理站点源文件的小工具 |
+| [`website/`](website/) 与 `zensical.toml` | 站点专用的首页、样式、脚本和配置；推送到 main 后由 GitHub Actions 构建并发布 |
 | [`docs/agents/`](docs/agents/) | 写给维护者和 Agent 的协作规则，包括[配图规范](docs/agents/figures.md) |
 
 ## 与 Agent 协作写这份手册
 
 这份手册由学习者与 coding agent 一起写成：Agent 负责检索、核验、排课、画图和经授权的实验；学习者负责理解、判断和最终审阅。仓库兼容 `learn` skill 的“已有仓库模式”，路径映射在 [`.agent-learning.json`](.agent-learning.json)，协作规则见 [`AGENTS.md`](AGENTS.md) 和 [`docs/agents/`](docs/agents/)。个人学习记录放在被 Git 忽略的 `.learning/`，不随手册发布。
 
-## 许可与发布前待办
+## 本地预览站点
 
-- 尚未指定许可证；作者选定后补上 `LICENSE`。
-- 第三方素材的再分发许可待作者确认：图 1.4、图 4.4 与 `experiments/data/ch04_*.csv` 取自 `lerobot/robotwin_unified` 数据集；图 5.2、图 5.4、图 5.5 是 Isaac Sim 的界面与资产渲染截图。
+```bash
+pip install zensical==0.0.71        # 需要 Python 3.11 以上，建议装在独立的虚拟环境里
+python3 tools/build_site.py --serve # 浏览器打开 http://localhost:8000
+```
+
+## 许可
+
+正文与原创配图采用 [CC BY 4.0](LICENSE-docs)，代码采用 [MIT](LICENSE)。数据集截图、Isaac Sim 截图和改写自 NVIDIA 示例的脚本各依原有条款，见 [THIRD_PARTY.md](THIRD_PARTY.md)。

@@ -26,3 +26,6 @@ checkpoints/
 skills-lock.json
 # Codex 派发记录
 .codex-runs/
+
+# 站点构建产物（由 tools/build_site.py 与 zensical 生成）
+build/

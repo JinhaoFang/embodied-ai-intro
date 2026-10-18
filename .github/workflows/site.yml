@@ -1,0 +1,53 @@
+# 推送到 main 时：先跑文档与配图检查，再用 tools/build_site.py 整理站点源文件、zensical 生成网站，部署到 GitHub Pages。
+# 拉取请求只做检查和构建，不部署。zensical 版本固定，升级时改这里并在本地预览确认。
+name: 站点
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 检查文档与配图
+        run: |
+          python3 -I tools/check_docs.py
+          python3 -I tools/check_figures.py
+      - name: 构建站点
+        run: |
+          pip install zensical==0.0.71
+          python3 tools/build_site.py --build
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: build/site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
