@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 566" width="972" height="566" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="972" height="566" fill="#ffffff"/>
+<text x="258.0" y="32" text-anchor="middle" font-size="16" fill="#0f172a">条件 A：x 0.40–0.60，y −0.25–0.25</text>
+<rect x="50.0" y="60" width="416.0" height="400.0" fill="#f8fafc" stroke="#cbd5e1"/>
+<clipPath id="c0"><rect x="50.0" y="60" width="416.0" height="400.0"/></clipPath><g clip-path="url(#c0)">
+<path d="M138.0,428.0 A120.0,120.0 0 0 1 378.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<path d="M18.0,428.0 A240.0,240.0 0 0 1 498.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<path d="M-84.0,428.0 A342.0,342.0 0 0 1 600.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+</g>
+<text x="262.0" y="304.0" font-size="11" fill="#94a3b8">0.3 m</text>
+<text x="262.0" y="184.0" font-size="11" fill="#94a3b8">0.6 m</text>
+<text x="262.0" y="82.0" font-size="11" fill="#94a3b8">0.855 m</text>
+<text x="54.0" y="432.0" font-size="11" fill="#94a3b8">x=0.0</text>
+<text x="54.0" y="352.0" font-size="11" fill="#94a3b8">x=0.2</text>
+<text x="54.0" y="272.0" font-size="11" fill="#94a3b8">x=0.4</text>
+<text x="54.0" y="192.00000000000003" font-size="11" fill="#94a3b8">x=0.6</text>
+<text x="54.0" y="112.0" font-size="11" fill="#94a3b8">x=0.8</text>
+<text x="418.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=-0.4</text>
+<text x="338.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=-0.2</text>
+<text x="258.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=0</text>
+<text x="178.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=+0.2</text>
+<text x="98.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=+0.4</text>
+<rect x="249.0" y="419.0" width="18" height="18" fill="#334155"/>
+<text x="258.0" y="458.0" text-anchor="middle" font-size="12" fill="#334155">机器人底座</text>
+<rect x="158.0" y="188.00000000000003" width="200.0" height="79.99999999999997" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="107.00000000000001" y="237.0" width="22" height="22" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="188.4" cy="257.2" r="5" fill="#2563eb"/>
+<circle cx="306.8" cy="206.8" r="5" fill="#2563eb"/>
+<circle cx="268.0" cy="228.4" r="5" fill="#2563eb"/>
+<circle cx="200.4" cy="216.0" r="5" fill="#2563eb"/>
+<circle cx="352.4" cy="260.4" r="5" fill="#2563eb"/>
+<circle cx="271.6" cy="201.2" r="5" fill="#2563eb"/>
+<circle cx="357.6" cy="207.2" r="5" fill="#2563eb"/>
+<circle cx="213.6" cy="232.4" r="5" fill="#2563eb"/>
+<circle cx="168.8" cy="249.6" r="5" fill="#2563eb"/>
+<path d="M347.0,191.0 L357.0,201.0 M347.0,201.0 L357.0,191.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="249.6" cy="266.0" r="5" fill="#2563eb"/>
+<circle cx="281.6" cy="192.8" r="5" fill="#2563eb"/>
+<circle cx="273.6" cy="250.8" r="5" fill="#2563eb"/>
+<circle cx="313.6" cy="265.6" r="5" fill="#2563eb"/>
+<circle cx="258.8" cy="232.8" r="5" fill="#2563eb"/>
+<circle cx="312.0" cy="249.2" r="5" fill="#2563eb"/>
+<circle cx="266.0" cy="250.4" r="5" fill="#2563eb"/>
+<circle cx="353.6" cy="244.8" r="5" fill="#2563eb"/>
+<circle cx="246.8" cy="200.8" r="5" fill="#2563eb"/>
+<circle cx="320.8" cy="216.8" r="5" fill="#2563eb"/>
+<path d="M181.0,183.4 L191.0,193.4 M181.0,193.4 L191.0,183.4" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="291.6" cy="258.4" r="5" fill="#2563eb"/>
+<circle cx="215.6" cy="210.4" r="5" fill="#2563eb"/>
+<circle cx="273.6" cy="193.2" r="5" fill="#2563eb"/>
+<circle cx="224.0" cy="201.6" r="5" fill="#2563eb"/>
+<circle cx="240.4" cy="243.6" r="5" fill="#2563eb"/>
+<path d="M183.8,192.6 L193.8,202.6 M183.8,202.6 L193.8,192.6" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="240.0" cy="227.6" r="5" fill="#2563eb"/>
+<circle cx="309.6" cy="265.2" r="5" fill="#2563eb"/>
+<circle cx="275.2" cy="204.4" r="5" fill="#2563eb"/>
+<circle cx="248.4" cy="254.0" r="5" fill="#2563eb"/>
+<circle cx="223.2" cy="211.6" r="5" fill="#2563eb"/>
+<circle cx="270.4" cy="238.0" r="5" fill="#2563eb"/>
+<circle cx="202.4" cy="227.2" r="5" fill="#2563eb"/>
+<circle cx="279.2" cy="226.4" r="5" fill="#2563eb"/>
+<circle cx="352.0" cy="228.8" r="5" fill="#2563eb"/>
+<circle cx="217.2" cy="264.4" r="5" fill="#2563eb"/>
+<path d="M234.2,184.2 L244.2,194.2 M234.2,194.2 L244.2,184.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="324.0" cy="236.4" r="5" fill="#2563eb"/>
+<circle cx="161.6" cy="228.0" r="5" fill="#2563eb"/>
+<circle cx="250.0" cy="206.4" r="5" fill="#2563eb"/>
+<circle cx="311.6" cy="199.2" r="5" fill="#2563eb"/>
+<circle cx="167.6" cy="226.8" r="5" fill="#2563eb"/>
+<circle cx="266.0" cy="221.6" r="5" fill="#2563eb"/>
+<circle cx="248.4" cy="246.4" r="5" fill="#2563eb"/>
+<path d="M351.8,186.6 L361.8,196.6 M351.8,196.6 L361.8,186.6" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="194.0" cy="205.2" r="5" fill="#2563eb"/>
+<circle cx="210.0" cy="197.2" r="5" fill="#2563eb"/>
+<circle cx="254.4" cy="203.2" r="5" fill="#2563eb"/>
+<circle cx="272.8" cy="223.2" r="5" fill="#2563eb"/>
+<text x="258.0" y="52" text-anchor="middle" font-size="13" fill="#475569">成功 45 / 有效 50 局</text>
+<text x="714.0" y="32" text-anchor="middle" font-size="16" fill="#0f172a">条件 B：x 0.25–0.75，y −0.45–0.45</text>
+<rect x="506.0" y="60" width="416.0" height="400.0" fill="#f8fafc" stroke="#cbd5e1"/>
+<clipPath id="c1"><rect x="506.0" y="60" width="416.0" height="400.0"/></clipPath><g clip-path="url(#c1)">
+<path d="M594.0,428.0 A120.0,120.0 0 0 1 834.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<path d="M474.0,428.0 A240.0,240.0 0 0 1 954.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<path d="M372.0,428.0 A342.0,342.0 0 0 1 1056.0,428.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+</g>
+<text x="718.0" y="304.0" font-size="11" fill="#94a3b8">0.3 m</text>
+<text x="718.0" y="184.0" font-size="11" fill="#94a3b8">0.6 m</text>
+<text x="718.0" y="82.0" font-size="11" fill="#94a3b8">0.855 m</text>
+<text x="510.0" y="432.0" font-size="11" fill="#94a3b8">x=0.0</text>
+<text x="510.0" y="352.0" font-size="11" fill="#94a3b8">x=0.2</text>
+<text x="510.0" y="272.0" font-size="11" fill="#94a3b8">x=0.4</text>
+<text x="510.0" y="192.00000000000003" font-size="11" fill="#94a3b8">x=0.6</text>
+<text x="510.0" y="112.0" font-size="11" fill="#94a3b8">x=0.8</text>
+<text x="874.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=-0.4</text>
+<text x="794.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=-0.2</text>
+<text x="714.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=0</text>
+<text x="634.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=+0.2</text>
+<text x="554.0" y="476.0" text-anchor="middle" font-size="11" fill="#94a3b8">y=+0.4</text>
+<rect x="705.0" y="419.0" width="18" height="18" fill="#334155"/>
+<text x="714.0" y="458.0" text-anchor="middle" font-size="12" fill="#334155">机器人底座</text>
+<rect x="534.0" y="128.0" width="360.0" height="200.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="563.0" y="237.0" width="22" height="22" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M547.8,131.8 L557.8,141.8 M547.8,141.8 L557.8,131.8" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="863.6" cy="316.8" r="5" fill="#2563eb"/>
+<path d="M624.2,155.8 L634.2,165.8 M624.2,165.8 L634.2,155.8" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M778.2,189.0 L788.2,199.0 M778.2,199.0 L788.2,189.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="675.6" cy="206.8" r="5" fill="#2563eb"/>
+<circle cx="836.8" cy="211.6" r="5" fill="#2563eb"/>
+<circle cx="752.4" cy="242.0" r="5" fill="#2563eb"/>
+<path d="M531.0,178.2 L541.0,188.2 M531.0,188.2 L541.0,178.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M693.0,133.0 L703.0,143.0 M693.0,143.0 L703.0,133.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="797.6" cy="239.2" r="5" fill="#2563eb"/>
+<circle cx="884.0" cy="320.8" r="5" fill="#2563eb"/>
+<circle cx="779.2" cy="235.2" r="5" fill="#2563eb"/>
+<circle cx="572.8" cy="252.0" r="5" fill="#2563eb"/>
+<circle cx="692.4" cy="222.8" r="5" fill="#2563eb"/>
+<circle cx="885.6" cy="280.8" r="5" fill="#2563eb"/>
+<circle cx="844.8" cy="262.8" r="5" fill="#2563eb"/>
+<path d="M529.4,221.0 L539.4,231.0 M529.4,231.0 L539.4,221.0" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M823.4,188.2 L833.4,198.2 M823.4,198.2 L833.4,188.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M602.2,144.2 L612.2,154.2 M602.2,154.2 L612.2,144.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M562.6,176.2 L572.6,186.2 M562.6,186.2 L572.6,176.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M604.6,170.6 L614.6,180.6 M604.6,180.6 L614.6,170.6" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M535.8,252.2 L545.8,262.2 M535.8,262.2 L545.8,252.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="836.0" cy="135.6" r="5" fill="#2563eb"/>
+<path d="M631.4,172.2 L641.4,182.2 M631.4,182.2 L641.4,172.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="703.2" cy="235.6" r="5" fill="#2563eb"/>
+<path d="M556.2,225.0 L566.2,235.0 M556.2,235.0 L566.2,225.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="594.8" cy="228.0" r="5" fill="#2563eb"/>
+<circle cx="576.0" cy="257.2" r="5" fill="#2563eb"/>
+<path d="M723.0,143.0 L733.0,153.0 M723.0,153.0 L733.0,143.0" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M557.8,209.4 L567.8,219.4 M557.8,219.4 L567.8,209.4" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M713.8,178.2 L723.8,188.2 M713.8,188.2 L723.8,178.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="777.2" cy="283.6" r="5" fill="#2563eb"/>
+<path d="M829.4,183.0 L839.4,193.0 M829.4,193.0 L839.4,183.0" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M792.6,141.4 L802.6,151.4 M792.6,151.4 L802.6,141.4" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M777.4,140.6 L787.4,150.6 M777.4,150.6 L787.4,140.6" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M634.6,131.4 L644.6,141.4 M634.6,141.4 L644.6,131.4" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="707.6" cy="227.2" r="5" fill="#2563eb"/>
+<circle cx="682.4" cy="197.6" r="5" fill="#2563eb"/>
+<circle cx="819.2" cy="265.6" r="5" fill="#2563eb"/>
+<path d="M552.6,220.6 L562.6,230.6 M552.6,230.6 L562.6,220.6" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M861.8,198.2 L871.8,208.2 M861.8,208.2 L871.8,198.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M627.8,159.0 L637.8,169.0 M627.8,169.0 L637.8,159.0" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M820.2,141.4 L830.2,151.4 M820.2,151.4 L830.2,141.4" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M867.8,174.2 L877.8,184.2 M867.8,184.2 L877.8,174.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="795.6" cy="197.6" r="5" fill="#2563eb"/>
+<path d="M573.8,277.8 L583.8,287.8 M573.8,287.8 L583.8,277.8" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M701.0,301.8 L711.0,311.8 M701.0,311.8 L711.0,301.8" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M801.0,152.2 L811.0,162.2 M801.0,162.2 L811.0,152.2" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="576.8" cy="286.0" r="5" fill="#2563eb"/>
+<circle cx="636.0" cy="243.6" r="5" fill="#2563eb"/>
+<text x="714.0" y="52" text-anchor="middle" font-size="13" fill="#475569">成功 22 / 有效 50 局</text>
+<circle cx="56" cy="490.0" r="5" fill="#2563eb"/>
+<text x="70" y="494.0" font-size="13" fill="#334155">成功</text>
+<path d="M121,485.0 L131,495.0 M121,495.0 L131,485.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="140" y="494.0" font-size="13" fill="#334155">失败：APPROACH_PICK 超时</text>
+<path d="M335.0,485.0 L345.0,495.0 M335.0,495.0 L345.0,485.0" stroke="#d97706" stroke-width="2.5"/>
+<text x="354.0" y="494.0" font-size="13" fill="#334155">失败：其他阶段或其他关</text>
+<rect x="521.0" y="484.0" width="12" height="12" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="541.0" y="494.0" font-size="13" fill="#334155">放置目标 (0.45, 0.35)</text>
+<line x1="714.5" y1="490.0" x2="730.5" y2="490.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="734.5" y="494.0" font-size="13" fill="#334155">抽样范围</text>
+<text x="50" y="520.0" font-size="12" fill="#64748b">俯视图，单位米。机器人朝上方（+x）伸手。</text>
+<text x="50" y="538.0" font-size="12" fill="#64748b">虚线圆弧半径 0.3 m、0.6 m 与 0.855 m（Franka 官方标称的法兰最大伸展距离）。</text>
+</svg>

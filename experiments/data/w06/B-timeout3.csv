@@ -1,0 +1,29 @@
+index,x,y,result,gate,phase,reason,done_step,settle_step,final_x,final_y,final_z,seconds
+0,0.728,0.403,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0310 m, orientation error 0.0148 rad).",,,,,,43
+1,0.668,0.212,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0674 m, orientation error 0.3413 rad).",,,,,,47
+2,0.585,-0.173,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0751 m, orientation error 0.9703 rad).",,,,,,46
+3,0.612,0.445,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0268 m, orientation error 0.0343 rad).",,,,,,44
+4,0.725,0.040,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0510 m, orientation error 0.0868 rad).",,,,,,48
+5,0.505,0.449,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0704 m, orientation error 0.5077 rad).",,,,,,45
+6,0.587,-0.286,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0712 m, orientation error 0.6384 rad).",,,,,,44
+7,0.697,0.267,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0359 m, orientation error 0.0431 rad).",,,,,,43
+8,0.617,0.366,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0640 m, orientation error 0.2438 rad).",,,,,,45
+9,0.631,0.261,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0704 m, orientation error 0.4685 rad).",,,,,,46
+10,0.427,0.433,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0749 m, orientation error 0.9763 rad).",,,,,,45
+11,0.627,0.194,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0653 m, orientation error 0.4919 rad).",,,,,,46
+12,0.495,0.382,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0747 m, orientation error 0.8688 rad).",,,,,,42
+13,0.700,-0.035,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0677 m, orientation error 0.3470 rad).",,,,,,43
+14,0.534,0.378,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0724 m, orientation error 0.6566 rad).",,,,,,44
+15,0.612,-0.012,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0746 m, orientation error 0.9379 rad).",,,,,,45
+16,0.600,-0.301,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0639 m, orientation error 0.3967 rad).",,,,,,43
+17,0.704,-0.209,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0460 m, orientation error 0.0616 rad).",,,,,,43
+18,0.706,-0.171,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0504 m, orientation error 0.0860 rad).",,,,,,46
+19,0.729,0.186,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0309 m, orientation error 0.0370 rad).",,,,,,45
+20,0.506,0.391,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0668 m, orientation error 0.6022 rad).",,,,,,44
+21,0.562,-0.382,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0630 m, orientation error 0.3445 rad).",,,,,,44
+22,0.660,0.203,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0696 m, orientation error 0.4188 rad).",,,,,,44
+23,0.704,-0.278,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0267 m, orientation error 0.0334 rad).",,,,,,41
+24,0.622,-0.397,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0434 m, orientation error 0.0541 rad).",,,,,,43
+25,0.363,0.338,SUCCESS,,,,627,657,0.447,0.344,0.025,41
+26,0.303,0.020,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.3009 m, orientation error 1.5324 rad).",,,,,,50
+27,0.677,-0.230,FAIL,controller,APPROACH_PICK,"APPROACH_PICK timed out after 15.000 s (position error 0.0559 m, orientation error 0.1362 rad).",,,,,,41

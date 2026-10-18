@@ -31,6 +31,7 @@
 #   --settle-xy M         关 3 的水平距离阈值（米），默认 0.05，与原示例相同
 #   --capture DIR         在 reset、每次阶段切换和结束时把视口画面存成 PNG（Windows 路径）
 #   --hold                有窗口时，判分结束后不关窗口，便于在场景树和属性面板里检查；关掉窗口才退出
+#   --timeout-scale K     把控制器 8 个阶段的超时都乘以 K（第 6 周消融用），默认 1，与原示例相同
 # 退出码 0 表示三道检查全部通过；非 0 时最后一行 RESULT 给出是哪一道关拦下的。
 # 开局时打印方块和目标各自挂了哪些物理属性（USD 的 applied schemas）。
 # 每一行记录以 "[w05]" 开头，便于从 Isaac Sim 的大量启动日志里筛选。
@@ -50,6 +51,7 @@ parser.add_argument("--settle-xy", type=float, default=0.05)
 parser.add_argument("--test", action="store_true")
 parser.add_argument("--headless", action="store_true")
 parser.add_argument("--hold", action="store_true")
+parser.add_argument("--timeout-scale", type=float, default=1.0)
 args, _ = parser.parse_known_args()
 
 from isaacsim import SimulationApp
@@ -93,7 +95,7 @@ class GateFailure(RuntimeError):
         self.gate = gate
 
 
-def make_controller(scenario: ManipulationScenario) -> PickPlaceController:
+def make_controller(scenario: ManipulationScenario, timeouts=None) -> PickPlaceController:
     gripper = scenario.robot_config.gripper
     gripper_args = {
         "robot_joint_space": scenario.joint_space,
@@ -122,6 +124,7 @@ def make_controller(scenario: ManipulationScenario) -> PickPlaceController:
         controller_to_grasp_orientation=scenario.robot_config.tool.controller_to_grasp_orientation,
         grasp_orientation=scenario.robot_config.grasp_orientation,
         approach_height=0.20,
+        phase_timeouts=timeouts,
     )
 
 
@@ -195,7 +198,8 @@ def fmt(v) -> str:
 def run() -> None:
     pick = tuple(args.pick)
     place = tuple(args.place)
-    log(f"config pick={fmt(pick)} place={fmt(place)} nudge={args.nudge} physics_dt={DT:.6f} settle_xy={args.settle_xy}")
+    log(f"config pick={fmt(pick)} place={fmt(place)} nudge={args.nudge} physics_dt={DT:.6f} settle_xy={args.settle_xy}"
+        + (f" timeout_scale={args.timeout_scale}" if args.timeout_scale != 1.0 else ""))
 
     SimulationManager.setup_simulation(dt=DT, device="cpu")
     scenario = ManipulationScenario("franka", robot_prim_path=_ROBOT_PATH)
@@ -209,6 +213,10 @@ def run() -> None:
     for path in (_CUBE_PATH, _TARGET_PATH):
         log(f"schemas {path}: {list(stage.GetPrimAtPath(path).GetAppliedSchemas())}")
     controller = make_controller(scenario)
+    if args.timeout_scale != 1.0:
+        controller = make_controller(
+            scenario, {phase: seconds * args.timeout_scale for phase, seconds in controller.phase_timeouts.items()}
+        )
     goal = make_goal(pick, place)
     stiffness, damping = scenario.articulation.get_dof_gains()
     log(f"joints={scenario.joint_space}")
