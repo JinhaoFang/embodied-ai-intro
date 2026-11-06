@@ -16,21 +16,21 @@
 <text x="657.0" y="131.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
 <rect x="24.0" y="204.0" width="146.0" height="60.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="3"/>
 <text x="97.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略</text>
-<text x="97.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、4 章</text>
+<text x="97.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、4、5 章</text>
 <rect x="206.0" y="204.0" width="146.0" height="60.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
 <text x="279.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">控制器</text>
-<text x="279.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2 章</text>
+<text x="279.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2、5 章</text>
 <rect x="388.0" y="204.0" width="176.0" height="60.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
 <text x="476.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">物理 / 仿真器</text>
-<text x="476.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2、3 章</text>
+<text x="476.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2、3、5 章</text>
 <rect x="614.0" y="204.0" width="116.0" height="60.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
 <text x="672.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">成功判定</text>
 <text x="672.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
 <rect x="206.0" y="300.0" width="146.0" height="50.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
 <text x="279.0" y="320.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">传感器与观测</text>
-<text x="279.0" y="338.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1 章</text>
+<text x="279.0" y="338.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
 <rect x="766.0" y="204.0" width="134.0" height="60.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
-<text x="833.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">评测：成功率</text>
+<text x="833.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">评测与能力边界</text>
 <text x="833.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、6 章</text>
 <path d="M170.0,234.0 L204.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M352.0,234.0 L386.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>

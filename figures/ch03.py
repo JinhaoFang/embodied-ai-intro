@@ -1,7 +1,7 @@
 """
-第 3 章的结构图：图 3.3 四个平台各在哪一层（依赖分层：上下位置表示“建在谁之上”，不是运行先后）。
-依据：各平台官方文档、README 与源码（2026-10-14、10-15 核验，见 docs/resources.md R6–R9、R13、R16、R17、R21、R22）。
-版本号变化快，图里只保留 RoboDojo 固定的 Isaac Sim 5.1（它决定了能不能用最新版），其余版本写在正文表格里。
+第 3 章的结构图：图 3.3 工具的职责层次与示例组合（依赖分层，不是运行先后）。
+依据：既有平台资料（2026-10-14/15）与 MuJoCo、Newton 官方文档（2026-11-06），见 docs/resources.md。
+左列保留原 RoboDojo / Isaac Sim 5.1 组合，不把 Newton 的其他工作流画进这条固定依赖；Newton 的位置在图底说明。
 数据图 3.2 由 experiments/ch03_sim_loop_minimal.py 生成。
 """
 
@@ -15,13 +15,14 @@ from figstyle import Figure  # noqa: E402
 def platform_layers():
     W, H = 920, 700
     f = Figure("fig-3-3-platform-layers", W, H,
-               title="四个平台不在同一层：同一行是同类选项，不同行叠起来用",
-               subtitle="上下位置表示“建在谁之上”，不是运行先后；三列是三套各自独立的软件栈",
-               evidence="源码与文档 · 2026-10-14/15 核验",
+               title="先分清工具的层次，再看具体组合",
+               subtitle="上下位置表示依赖，不是运行先后；三列是示例组合，Newton 的位置见图底",
+               evidence="文档归纳 · 2026-10-14/15、11-06 核验",
                alt=("依赖分层图，六行：策略、策略接口、任务集与基准、学习框架、仿真器、物理引擎。"
-                    "第一列 Isaac 一套：PhysX 或 Newton、Isaac Sim、Isaac Lab、RoboDojo（固定 Isaac Sim 5.1）。"
-                    "第二列 SAPIEN 一套：PhysX 5、SAPIEN、学习框架层没有独立产品、RoboTwin 2.0。"
-                    "第三列 MuJoCo 一格跨仿真器和物理引擎两行，建在它上面的库本章不展开。"
+                    "第一列是原 RoboDojo 路径：PhysX、Isaac Sim 5.1、Isaac Lab、RoboDojo。"
+                    "第二列是 SAPIEN 路径：PhysX 5、SAPIEN、RoboTwin 2.0。"
+                    "第三列 MuJoCo 一格跨仿真器和物理引擎两行，上方由任务与学习库组织。"
+                    "图底说明 Newton 是可独立使用的物理引擎，基于 Warp，可经求解器使用 MuJoCo Warp。"
                     "XPolicyLab 在两个基准之上连接策略。"))
     rows = [("策略", "被训练、被评测的模型"), ("策略接口", "把策略接到基准上"), ("任务集 / 基准", "出题、判分"),
             ("学习框架", "并行环境、训练接口"), ("仿真器", "场景、传感器、渲染"), ("物理引擎", "算力、关节、碰撞")]
@@ -43,9 +44,9 @@ def platform_layers():
     f.box(c2, ry[3], cw - 52, rh, "（这层没有独立产品）", sub="reset / step 写在\nRoboTwin 自己的代码里", role="neutral", bold=False)
     f.box(c1, ry[4], cw, rh, "Isaac Sim", sub="USD 场景、RTX 传感器\n导入 URDF / MJCF", role="env")
     f.box(c2, ry[4], cw, rh, "SAPIEN", sub="RoboTwin 用它\n直接读 URDF", role="env")
-    f.box(c1, ry[5], cw, rh, "PhysX 或 Newton", sub="Isaac Sim 文档列出的\n两种物理后端", role="env")
+    f.box(c1, ry[5], cw, rh, "PhysX", sub="RoboDojo 所用的\nIsaac Sim 5.1 路径", role="env")
     f.box(c2, ry[5], cw, rh, "PhysX 5", sub="SAPIEN 默认用它\n模拟刚体", role="env")
-    f.box(c3, ry[2], 202, rh, "建在 MuJoCo 上的库", sub="Playground、robosuite 等\n本章不展开", role="neutral", bold=False)
+    f.box(c3, ry[2], 202, rh, "任务与学习库", sub="Playground、robosuite 等\n在物理之上组织环境", role="neutral", bold=False)
     f.box(c3, ry[4], 202, ry[5] + rh - ry[4], "MuJoCo",
           sub="官方自称物理引擎\n却自带模型格式、查看器、\n传感器和渲染，\n所以一格跨两行", role="env")
     for cx in (c1 + cw / 2, c2 + cw / 2):
@@ -57,6 +58,7 @@ def platform_layers():
     for cx in (c1 + cw / 2, c2 + cw / 2):
         f.arrow([(cx, ry[2]), (cx, ry[1] + rh)], head=False)
     f.arrow([(c1 + (c2 + cw - c1) / 2, ry[1]), (c1 + (c2 + cw - c1) / 2, ry[0] + rh)], head=False)
+    f.text(24, 634, "Newton：可独立使用的物理引擎，基于 Warp，可经求解器使用 MuJoCo Warp。", 13, "#57606A")
     f.legend([("role", "policy", "策略"), ("role", "env", "环境与物理"), ("role", "truth", "真值与判分"),
               ("line", "data", "建在……之上"), ("role", "neutral", "接口或说明")], y=H - 22)
     return f

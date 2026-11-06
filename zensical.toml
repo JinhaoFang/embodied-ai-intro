@@ -4,7 +4,7 @@
 [project]
 site_name = "具身智能入门"
 site_url = "https://jinhaofang.github.io/embodied-ai-intro/"
-site_description = "写给有 Python 与 AI 基础的读者：沿着一个闭环，六章入门具身智能。"
+site_description = "写给有 Python 与 AI 基础的读者：先建立领域全景，再沿六章理解原理、系统与能力证据。"
 site_author = "JinhaoFang"
 copyright = "正文 <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/LICENSE-docs\">CC BY 4.0</a> · 代码 <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/LICENSE\">MIT</a> · <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/THIRD_PARTY.md\">第三方素材</a>各依原有条款"
 repo_url = "https://github.com/JinhaoFang/embodied-ai-intro"
@@ -20,9 +20,11 @@ nav = [
     { "第 2 章　动作怎样变成物理运动" = "chapters/ch02.md" },
     { "第 3 章　仿真工具链" = "chapters/ch03.md" },
     { "第 4 章　从专家示范到学习策略" = "chapters/ch04.md" },
-    { "第 5 章　从任务到评测" = "chapters/ch05.md" },
-    { "第 6 章　只改一处，量出成功率" = "chapters/ch06.md" },
+    { "第 5 章　机器人系统怎样协同，又会在哪里失败" = "chapters/ch05.md" },
+    { "第 6 章　怎样判断机器人学会了，又能泛化到哪里" = "chapters/ch06.md" },
     { "附录 A　装软件之前" = "chapters/appendix-a.md" },
+    { "附录 B　Franka 抓取放置" = "chapters/appendix-b.md" },
+    { "附录 C　位置扫描与实验设计" = "chapters/appendix-c.md" },
   ] },
   { "配套" = [
     { "知识地图" = "knowledge-map.md" },

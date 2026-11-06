@@ -21,12 +21,12 @@ ENV = (C1 - 18, 156, C3 + BW + 18 - (C1 - 18), BOT + BH + 16 - 156)
 COMPONENTS = {
     "train": dict(xy=(C0, TOP, BW, TH), label="示范 → 训练", role="data", chapters=[4]),
     "task": dict(xy=(C3, TOP, BW, TH), label="任务与成功规则", role="neutral", chapters=[1, 5]),
-    "policy": dict(xy=(C0, MID, BW, MH), label="策略", role="policy", chapters=[1, 4]),
-    "control": dict(xy=(C1, MID, BW, MH), label="控制器", role="env", chapters=[2]),
-    "physics": dict(xy=(C2, MID, BW + 30, MH), label="物理 / 仿真器", role="env", chapters=[2, 3]),
+    "policy": dict(xy=(C0, MID, BW, MH), label="策略", role="policy", chapters=[1, 4, 5]),
+    "control": dict(xy=(C1, MID, BW, MH), label="控制器", role="env", chapters=[2, 5]),
+    "physics": dict(xy=(C2, MID, BW + 30, MH), label="物理 / 仿真器", role="env", chapters=[2, 3, 5]),
     "judge": dict(xy=(C3 + 30, MID, BW - 30, MH), label="成功判定", role="truth", chapters=[1, 5]),
-    "sense": dict(xy=(C1, BOT, BW, BH), label="传感器与观测", role="env", chapters=[1]),
-    "eval": dict(xy=(C4, MID, BW - 12, MH), label="评测：成功率", role="truth", chapters=[1, 6]),
+    "sense": dict(xy=(C1, BOT, BW, BH), label="传感器与观测", role="env", chapters=[1, 5]),
+    "eval": dict(xy=(C4, MID, BW - 12, MH), label="评测与能力边界", role="truth", chapters=[1, 6]),
 }
 ENV_CHAPTERS = [1, 3, 5]
 
@@ -41,20 +41,20 @@ CHAPTERS = {
             span="第 1–7 节"),
     3: dict(title="第 3 章看清“环境”由哪几层软件搭起来",
             subtitle="章首路线图 · 本章加粗，已学实线，后续点线",
-            steps=[(2, "仿真器每一步"), (3, "URDF 与 USD"), (4, "平台分几层"), (5, "对照与选型"), (7, "必做：动手看")],
-            span="第 2–7 节"),
+            steps=[(1, "职责总览"), (4, "软件分层"), (2, "物理推进"), (3, "场景描述"), (6, "按需选型"), (7, "实践检查")],
+            span="第 1–7 节"),
     4: dict(title="第 4 章回答策略从哪里来：示范 → 训练集 → 策略",
             subtitle="章首路线图 · 本章加粗，已学实线，后续点线",
             steps=[(1, "四样东西"), (2, "示范到训练集"), (3, "训练与推理"), (4, "误差累积"), (5, "ACT 与扩散"), (6, "模型与训练法")],
             span="第 1–6 节"),
-    5: dict(title="第 5 章把一局从开局到判分完整走一遍",
+    5: dict(title="第 5 章把各部分接回系统：信息、动作和判分怎样协同",
             subtitle="章首路线图 · 本章加粗，已学实线，后续点线",
-            steps=[(1, "先跑起来"), (2, "一局的一生"), (3, "三道关"), (4, "专家看见什么"), (5, "reset 与 step"), (6, "复现")],
+            steps=[(1, "系统分工"), (2, "执行链路"), (3, "完成与成功"), (4, "信息与反馈"), (5, "失败定位"), (6, "回到地图")],
             span="第 1–6 节"),
-    6: dict(title="第 6 章从一局走到很多局：成功率怎样量、怎样读",
+    6: dict(title="第 6 章把表现放回条件：一次成功支持多大的能力结论",
             subtitle="章首路线图 · 本章加粗，已学实线，后续点线",
-            steps=[(1, "重跑不是样本"), (2, "先写设计"), (3, "结果"), (4, "读成功率"), (5, "消融"), (7, "研究方向")],
-            span="第 1–7 节"),
+            steps=[(1, "能力主张"), (2, "证据层次"), (3, "测试条件"), (4, "成功率边界"), (5, "失败机制"), (6, "改进方法")],
+            span="第 1–6 节"),
 }
 
 
@@ -74,13 +74,13 @@ def draw(ch=None):
     cfg = CHAPTERS.get(ch) if ch else None
     overview = ch is None or cfg.get("overview", False)
     if ch is None:
-        title = "入门篇六章：沿着一个闭环，每章打开其中一块"
-        subtitle = "课程地图 · 框里写着讲它的章；第 1 章把整圈走一遍"
+        title = "入门篇六章：先看全景，再展开原理、系统与证据"
+        subtitle = "闭环表示运行系统视角；领域全景另见知识地图"
         h = H - 120
         name = "fig-0-course-map"
         alt = ("课程地图。策略输出动作给控制器，控制器把力矩交给物理与仿真器，传感器把读数和画面变成观测送回策略，"
                "构成闭环；成功判定读真值，按任务规则判分，评测汇总成功率；示范经训练得到策略的参数。"
-               "每个框标出讲它的章：控制器第 2 章，仿真器第 2、3 章，示范与训练第 4 章，任务与判分第 5 章，评测第 6 章。")
+               "每个框标出对应章节：第 2 章展开运动，第 3 章展开仿真，第 4 章展开学习，第 5 章接回系统，第 6 章解释能力边界。")
     else:
         title, subtitle = cfg["title"], cfg["subtitle"]
         h = H

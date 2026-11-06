@@ -12,7 +12,7 @@
 
 ### 1.2 固定不变的条件
 
-与第 5 章复现卡相同：Isaac Sim 6.2.0 官方 Windows 安装包；改写脚本 [`experiments/ch05_pick_place_variants.py`](../../experiments/ch05_pick_place_variants.py) 加 `--headless --test`；物理在 CPU 上算，步长 1/60 秒；放置目标 (0.45, 0.35, 0.025)；方块边长 5 cm、高度 0.025 m、朝向不变；控制器与三道关的阈值不变。每局都是一个新启动的 Isaac Sim 进程，从头开始跑。
+与附录 B 的复现卡相同：Isaac Sim 6.2.0 官方 Windows 安装包；改写脚本 [`experiments/ch05_pick_place_variants.py`](../../experiments/ch05_pick_place_variants.py) 加 `--headless --test`；物理在 CPU 上算，步长 1/60 秒；放置目标 (0.45, 0.35, 0.025)；方块边长 5 cm、高度 0.025 m、朝向不变；控制器与三道关的阈值不变。每局都是一个新启动的 Isaac Sim 进程，从头开始跑。
 
 ### 1.3 唯一的改动：方块初始位置
 

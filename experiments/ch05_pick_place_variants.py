@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# 第 5 章必做与可选练习用的抓取放置变体脚本（手册仓库改写版）。
+# 附录 B 实践用的抓取放置变体脚本（手册仓库改写版）。
 #
 # 来源：Isaac Sim 6.2.0 自带的
 #   standalone_examples/api/isaacsim.robot_motion.examples/manipulation/pick_place.py
@@ -31,7 +31,7 @@
 #   --settle-xy M         关 3 的水平距离阈值（米），默认 0.05，与原示例相同
 #   --capture DIR         在 reset、每次阶段切换和结束时把视口画面存成 PNG（Windows 路径）
 #   --hold                有窗口时，判分结束后不关窗口，便于在场景树和属性面板里检查；关掉窗口才退出
-#   --timeout-scale K     把控制器 8 个阶段的超时都乘以 K（第 6 章消融用），默认 1，与原示例相同
+#   --timeout-scale K     把控制器 8 个阶段的超时都乘以 K（附录 C 消融用），默认 1，与原示例相同
 # 退出码 0 表示三道检查全部通过；非 0 时最后一行 RESULT 给出是哪一道关拦下的。
 # 开局时打印方块和目标各自挂了哪些物理属性（USD 的 applied schemas）。
 # 每一行记录以 "[w05]" 开头，便于从 Isaac Sim 的大量启动日志里筛选。前缀沿用改名前的编号（原文件名 w05_pick_place_variants.py），

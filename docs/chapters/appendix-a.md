@@ -2,9 +2,9 @@
 
 > 状态：草稿（2026-10-18），内容原为第 3 章第 7、8 节，移到这里是因为它们是随时要回来查的参考资料，而且变化最快。学习者尚未审阅。
 
-第 3 章讲清了四个平台各管哪一层。真正动手装之前，还要回答三个实际问题：装哪个版本？我的机器够不够？要不要让 agent 替我操作？这份附录按这个顺序回答。**这里的版本号和硬件数字变化很快，使用前都要回到官方页面确认。**
+第 3 章按职责讲清了物理引擎、仿真器、学习框架与基准的分工。真正动手装之前，还要回答三个实际问题：装哪个版本？我的机器够不够？要不要让 agent 替我操作？这份附录按这个顺序回答。**这里的版本号和硬件数字变化很快，使用前都要回到官方页面确认。**
 
-## 1. 版本地图（2026-10-14 起核对；MuJoCo、Blender 为 2026-10-15）
+## 1. 版本地图（MuJoCo、Newton 于 2026-11-06 复查；其余沿用原核对日期）
 
 平台版本变化很快：**这一节所有数字，使用前都要回到官方页面确认。**
 
@@ -14,7 +14,8 @@
 | Isaac Lab | 最新正式标签 v3.0.0-EA（2026-09-16，对应 Isaac Sim 6.1）；开发主线对应 Isaac Sim 6.2；v2.3.X 对应 Isaac Sim 4.5–5.1 | 选 Isaac Lab 版本就是选 Isaac Sim 版本 |
 | RoboDojo | Isaac Sim 5.1 + Isaac Lab 2.3，Python 3.11 | 要用 RoboDojo，就不要装最新的 Isaac Sim 6.x |
 | RoboTwin 2.0 | 主分支 commit ea8b211（2026-09-24）；依赖 `sapien==3.0.0b1`、`torch==2.4.1` | 第 1、2 章读过的代码至今没有变化 |
-| MuJoCo | 3.16.0（2026-10-14 发布），近几个月约每 1–5 周一版 | `pip install mujoco` 要求 Python 3.10 以上 |
+| MuJoCo | 3.17.0（2026-10-22 发布，2026-11-06 查官方 Releases） | C/C++ 与 Python 物理接口；GPU 实现另查 MJX、MuJoCo Warp 的配套要求 |
+| Newton | v1.7.0（2026-10-14 发布，2026-11-06 查官方 Releases） | 可独立使用；安装按其对应版本指南，不套用 Isaac Sim 的整套要求；`latest` 文档可能描述开发版 |
 | Blender | 5.2.2 LTS（2026-09-15） | `pip install bpy`（5.2.2）只支持 Python 3.13；官方 MCP 要求 Blender 5.1 以上 |
 
 **由此得出一条实用规则**：先决定要跑哪个基准，再倒推 Isaac Sim 和 Isaac Lab 的版本；不要先装最新版。Python 版本也不同（Isaac Lab 3.0 标 3.12，RoboDojo 标 3.11），要用各自独立的虚拟环境。
@@ -54,7 +55,8 @@ cat /etc/os-release
 |---|---|---|---|---|
 | Isaac Sim 6.2 | standalone Python 脚本，可无头运行 | `python.bat`（Linux 是 `python.sh`）运行脚本；`isaac-sim.sh --no-window` 无窗口启动 | 官方 MCP，只查文档 | 官方 Agent Skills（`v6.2.0` 标签下 44 个技能）、`AGENTS.md` |
 | Isaac Lab（`develop` 分支） | Python 里的 `train`、`play` 函数 | `uv run isaaclab train` | 没找到 | 17 个面向用户的 skills |
-| MuJoCo | `pip install mujoco` | `python -m mujoco.viewer`、`render` 等 | 官方没找到 | 没找到 |
+| MuJoCo | `mujoco` Python 接口，加载模型、推进物理 | 官方查看器与渲染入口 | 官方没找到（2026-10-15 检索） | 未更新检索 |
+| Newton | Python API，可独立加载模型并驱动仿真 | 官方示例入口见 Newton README | 未核对 | 未核对 |
 | Blender 5.2 | `bpy`（`pip install bpy`，只支持 Python 3.13） | `blender -b -P 脚本` | 官方：Blender Lab 的 MCP | 未查 |
 | RoboTwin | Python 项目 | `scripts/eval_policy.sh`（加 `--dry-run` 只检查计划、不启动） | 没找到 | 没找到 |
 | LeRobot | Python 库 | 21 个 `lerobot-*` 命令 | 没找到 | `AGENT_GUIDE.md` |
@@ -67,4 +69,4 @@ cat /etc/os-release
 
 ## 4. 参考资料
 
-完整列表与核验日期见 [resources.md](../resources.md) 的 R6–R9、R13、R16–R25。
+完整列表与核验日期见 [resources.md](../resources.md) 的平台条目；MuJoCo 与 Newton 的更新依据分别见官方 [MuJoCo Releases](https://github.com/google-deepmind/mujoco/releases)、[Newton Releases](https://github.com/newton-physics/newton/releases)和 [Newton 安装指南](https://newton-physics.github.io/newton/latest/guide/installation.html)。
