@@ -1,8 +1,8 @@
 # 图片登记表
 
-每张图一行。规范见 [`docs/agents/figures.md`](../agents/figures.md)：先写清这张图回答什么问题，再画；文字或小表更清楚时不画。SVG 一律由代码生成（`python3 figures/build.py` 重画全部），样式来自 `tools/figstyle.py`；PNG 是真实截图，截取方法写在下表，便于复现。`tools/check_figures.py` 会检查每个 `fig-*` 文件都在本表登记。
+每张图一行。规范见 [`docs/agents/figures.md`](../agents/figures.md)：先写清这张图回答什么问题，再画；文字或小表更清楚时不画。SVG 结构、几何与数据图由代码生成，样式来自 `tools/figstyle.py`；PNG 包括真实截图与生成式示意，来源与处理方法分别注明。`tools/check_figures.py` 会检查每个 `fig-*` 文件都在本表登记。
 
-生成式图片须事先获得学习者明确授权（逐张或常设授权），生图服务的地址与密钥只放在仓库根目录 `.env`（已忽略）。至今没有任何一张图是生成式的。
+生成式图片须事先获得学习者明确授权（逐张或常设授权），生图服务的地址与密钥只放在仓库根目录 `.env`（已忽略）。2026-11-06 学习者明确要求后续引入生图辅助理解、记忆和阅读兴趣；图 7.2 是本轮首幅生成式场景示意，按教学用途标注，不能充当实验结果。
 
 ## 课程地图与章首路线图
 
@@ -15,6 +15,7 @@
 | 图 4.1 [`fig-4-1-roadmap.svg`](fig-4-1-roadmap.svg) | 第 4 章回答策略从哪里来：示范 → 训练集 → 策略 | 同上 | 第 4 章开头 | 同上 |
 | 图 5.1 [`fig-5-1-roadmap.svg`](fig-5-1-roadmap.svg) | 第 5 章把各部分接回系统：信息、动作和判分怎样协同 | 同上 | 第 5 章开头 | 同上 |
 | 图 6.1 [`fig-6-1-roadmap.svg`](fig-6-1-roadmap.svg) | 第 6 章把表现放回条件：一次成功支持多大的能力结论 | 同上 | 第 6 章开头 | 同上 |
+| 图 7.1 [`fig-7-1-roadmap.svg`](fig-7-1-roadmap.svg) | 第 7 章把任务展开为能力，再定位后续各章 | `figures/roadmap.py` | 第 7 章开头 | 2026-11-06；沿用原闭环位置，更新第二阶段章节归属；已渲染目检，待学习者审阅 |
 
 ## 各章的图
 
@@ -31,6 +32,7 @@
 | 图 2.5 [`fig-2-5-pid-vs-pd.svg`](fig-2-5-pid-vs-pd.svg) | 有重力时：PD 差一点，PID 冲过头后到位，重力补偿又快又稳 | 数据图 | 同上 | 计算；同一模型，Ki = 2 | 第 2 章 10.5 节 | 原图 7 的 v2；学习者未审阅 |
 | 图 3.2 [`fig-3-2-tunneling.svg`](fig-3-2-tunneling.svg) | 步长太大时，两步之间小球已经整个穿过了薄板 | 数据图（点按计算绘制） | `experiments/ch03_sim_loop_minimal.py --tunnel --out` | 计算；纯 Python 玩具模型，不是 PhysX、SAPIEN 或 Isaac Sim；场景仿照 Isaac Sim 文档 Z=80 的例子 | 第 3 章 2.4 节 | 原图 9 的 v2；薄板按比例绘制；学习者未审阅 |
 | 图 3.3 [`fig-3-3-platform-layers.svg`](fig-3-3-platform-layers.svg) | 先分清工具的层次，再看具体组合 | 分层与架构图（依赖，不是时序） | `figures/ch03.py` | 原平台源码与文档，以及 R22、R48–R50 的 MuJoCo / Newton 官方资料 | 第 3 章 4.2 节 | 2026-11-06：补 Newton 的独立引擎位置，左列固定 RoboDojo 5.1 路径改为 PhysX，避免暗示旧版本支持 Newton；第三列说明上层任务与学习库。已重建、通过一致性检查，并按约 800 px 宽渲染目检；学习者未审阅新增内容 |
+| 图 3.4 [`fig-3-4-mesh-convex-hull.svg`](fig-3-4-mesh-convex-hull.svg) | 一个凸包会把圆环的孔也包进去 | 物体与几何对照（新增用途：让网格与凸包可被直接识别） | `figures/ch03_shapes.py`，同一程序化圆环的表面和解析凸包 | 计算；原理参考 R16 圆环教程；凸包体积另用 SciPy 独立核对，非引擎实测 | 第 3 章 4.8 节，2.5 节引导查阅 | 2026-11-06；约 800 px 宽渲染目检，几何与文字符合；代码原创，待审阅 |
 | 图 4.2 [`fig-4-2-train-vs-inference.svg`](fig-4-2-train-vs-inference.svg) | 采集、训练、推理是三个分开的阶段，只靠文件交接 | 时间展开对照（三个面板各自成环，面板间是一次性交接） | `figures/ch04.py` | 源码：训练与推理依据 LeRobot（R30），采集依据 RoboTwin（R8） | 第 4 章 3.2 节 | 原图 10 的 v2（2026-10-18）：交接箭头改为水平对齐；学习者 2026-10-16 确认过 v1.1 的内容 |
 | 图 4.3 [`fig-4-3-how-actions-feed-back.svg`](fig-4-3-how-actions-feed-back.svg) | 没有记忆的策略，上一步的影响经过世界传回来 | 时间展开对照 | `figures/ch04.py` | 归纳；训练与推理循环依据 LeRobot（R30） | 第 4 章 3.3 节 | 原图 11 的 v2（2026-10-18）：训练一行加“与预测无关”的 ✕ 虚线；学习者 2026-10-16 确认过 v1 的内容 |
 | 图 4.4 [`fig-4-4-frame0-ten-episodes.png`](fig-4-4-frame0-ten-episodes.png) | 10 局示范开局时，头部相机拍到的画面 | 截图拼图（不标答案，供必做练习作答） | 用 ffmpeg 从 `lerobot/robotwin_unified`（revision 1287871）的 `videos/observation.images.cam_high/chunk-000/file-112.mp4` 按 `meta/episodes` 的 `from_timestamp` 各截第一帧，缩放到 320×240 后 5×2 拼接、左上角标局号 | 真实数据截图；Agent 逐张目检，杯子在右侧的 6 局用右手、左侧的 4 局用左手，与脚本 `--part start` 一致 | 第 4 章第 8 节 | 原图 12。许可同图 1.4，**公开发布前请学习者确认** |
@@ -40,7 +42,9 @@
 | 图 5.5 [`fig-5-5-nudge-three-outcomes.png`](fig-5-5-nudge-three-outcomes.png) | 同一个开环的专家，方块被挪开 2、4、8 cm，结局完全不同 | 仿真截图拼图（1×3） | 同上脚本分别加 `--nudge 0 0.02`、`0.04`、`0.08` 与 `--capture`，取抬起开始、失败瞬间、合爪开始三张 | 真实仿真截图 | 附录 B 第 9 节（改动结果与接触过程） | 原图 15。许可同图 5.4 |
 | 图 6.2 [`fig-6-2-pilot-grid.svg`](fig-6-2-pilot-grid.svg) | 成功的区域不是“离得近就行” | 数据图（俯视散点，按真实坐标） | `experiments/ch06_position_sweep.py figure`，读 `experiments/data/ch06/pilot-grid.csv`；完整参数见 `figures/build.py` | 实测：Isaac Sim 6.2.0，49 局；0.855 m 圆弧依据 R47 | 附录 C 2.3 节 | 原图 17 的 v2（2026-10-18，换共享样式与结果编码）；学习者未审阅 |
 | 图 6.3 [`fig-6-3-conditions-a-b.svg`](fig-6-3-conditions-a-b.svg) | 同一个专家、同一套规则，抽样范围一变，成功率就变 | 数据图（两个面板，虚线框为抽样范围） | 同上，读 `A.csv`、`B.csv` | 实测：各 50 局 | 附录 C 3.1 节 | 原图 18 的 v2；学习者未审阅 |
+| 图 7.2 [`fig-7-2-deliver-cup-scene.png`](fig-7-2-deliver-cup-scene.png) | 一句送杯子的指令，跨过了找物、移动、抓取与放置 | 生成式场景示意 | 提示词 `figures/prompts/ch07-deliver-cup.txt`；生成一幅后以 Pillow 缩放为 1400×788 PNG | 生成式示意，非实验实测；机器人、房间与任务为教学设定 | 第 7 章第 1 节 | 学习者 2026-11-06 明确授权引入生图；Agent 已目检杯子、机器人、椅子、门口与目标杯垫；没有套用真实硬件名称或性能，待审阅 |
+| 图 7.3 [`fig-7-3-capability-tree.svg`](fig-7-3-capability-tree.svg) | 同一个任务需要多种能力，学习方法是另一个观察视角 | 知识地图（职责拆分，无时序箭头） | `figures/ch07.py` | 归纳；R1、R2、R3 及第二阶段课程安排 | 第 7 章第 6 节 | 2026-11-06；约 800 px 宽渲染目检；学习入口单列，不冒充互斥学科划分，待审阅 |
 
-所有 SVG 在 2026-10-18 由 Agent 用系统 librsvg 按原尺寸渲染目检过，并通过 `tools/check_figures.py --rebuild`。
+入门篇原有 SVG 在 2026-10-18 由 Agent 用系统 librsvg 按原尺寸渲染目检过，并通过 `tools/check_figures.py --rebuild`。本轮新增图 3.4、7.1、7.3 的代码图和图 7.2 的生成式场景均已分别目检，验证状态见各行。
 
 2026-11-06：七张课程与章首路线图已由源文件重建，通过重建一致性检查，并由 Agent 用 librsvg 按约 800 px 宽渲染目检。结构和步骤文字与修订正文一致；学习者尚未审阅。其余图未改来源或数据。

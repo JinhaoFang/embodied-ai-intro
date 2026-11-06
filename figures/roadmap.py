@@ -1,5 +1,5 @@
 """
-章首路线图：全书六章共用一张闭环地图，组件位置和颜色固定不变，每章只改变强调对象和下方的步骤条。
+章首路线图：各阶段沿用同一闭环布局；第二阶段更新课程归属标签，组件位置固定。
 COMPONENTS 定义位置与归属章节（改位置等于让读者重学一遍，非必要不改）；CHAPTERS 定义每章的标题、强调对象和步骤。
 状态规则：本章出现在组件的章节列表里 → 本章（加粗 + 角标）；列表里最早的章节早于本章 → 已学；否则 → 后续（点线）。
 输出 fig-0-course-map.svg（README 用）与 fig-N-1-roadmap.svg（各章开头）。
@@ -30,6 +30,17 @@ COMPONENTS = {
 }
 ENV_CHAPTERS = [1, 3, 5]
 
+STAGE2 = {
+    "train": dict(label="数据与训练", chapters=[11, 12, 13], chapter_label="第 11–13 章"),
+    "task": dict(chapters=[9, 14]),
+    "policy": dict(label="策略与决策", chapters=[9, 11, 12, 13], chapter_label="第 9、11–13 章"),
+    "control": dict(chapters=[10]),
+    "physics": dict(chapters=[3, 10]),
+    "judge": dict(chapters=[6, 14]),
+    "sense": dict(chapters=[8]),
+    "eval": dict(chapters=[6, 14]),
+}
+
 CHAPTERS = {
     1: dict(title="第 1 章先把整个闭环走一遍，后面五章各打开其中一块",
             subtitle="章首路线图 · 组件位置全书固定；框里写着讲它的章",
@@ -55,6 +66,10 @@ CHAPTERS = {
             subtitle="章首路线图 · 本章加粗，已学实线，后续点线",
             steps=[(1, "能力主张"), (2, "证据层次"), (3, "测试条件"), (4, "成功率边界"), (5, "失败机制"), (6, "改进方法")],
             span="第 1–6 节"),
+    7: dict(title="第 7 章把任务展开为能力，再定位后续各章",
+            subtitle="第二阶段导览 · 沿用原来的闭环位置，框内数字对应后续章节",
+            steps=[(1, "一条指令"), (2, "当前情况"), (3, "下一步"), (4, "执行与确认"), (5, "能力来源"), (6, "回到知识树")],
+            span="第 1–6 节", overview=True, stage=2),
 }
 
 
@@ -73,6 +88,8 @@ def chapter_text(chapters):
 def draw(ch=None):
     cfg = CHAPTERS.get(ch) if ch else None
     overview = ch is None or cfg.get("overview", False)
+    components = ({key: {**value, **STAGE2[key]} for key, value in COMPONENTS.items()}
+                  if cfg and cfg.get("stage") == 2 else COMPONENTS)
     if ch is None:
         title = "入门篇六章：先看全景，再展开原理、系统与证据"
         subtitle = "闭环表示运行系统视角；领域全景另见知识地图"
@@ -85,7 +102,7 @@ def draw(ch=None):
         title, subtitle = cfg["title"], cfg["subtitle"]
         h = H
         name = f"fig-{ch}-1-roadmap"
-        focus = [COMPONENTS[k]["label"] for k in COMPONENTS if ch in COMPONENTS[k]["chapters"]]
+        focus = [components[k]["label"] for k in components if ch in components[k]["chapters"]]
         alt = (f"第 {ch} 章章首路线图。全书固定的闭环地图：策略、控制器、物理与仿真器、传感器与观测、成功判定、评测、"
                f"任务规则、示范与训练。" + ("本章把整圈走一遍。" if overview else f"本章强调：{'、'.join(focus)}。")
                + "下方步骤条列出本章各节：" + "、".join(f"第 {n} 节{t}" for n, t in cfg["steps"]) + "。")
@@ -97,35 +114,35 @@ def draw(ch=None):
     if env_state == "focus":
         f.badge(x + w - 10, y + hh, "本章", "#1F2328")
 
-    for key, c in COMPONENTS.items():
+    for key, c in components.items():
         bx, by, bw, bh = c["xy"]
         st = state(c["chapters"], ch or 0, overview)
-        f.box(bx, by, bw, bh, c["label"], sub=chapter_text(c["chapters"]), role=c["role"], state=st)
+        f.box(bx, by, bw, bh, c["label"], sub=c.get("chapter_label", chapter_text(c["chapters"])), role=c["role"], state=st)
 
     def mid_r(k):
-        x0, y0, w0, h0 = COMPONENTS[k]["xy"]
+        x0, y0, w0, h0 = components[k]["xy"]
         return x0 + w0, y0 + h0 / 2
 
     def mid_l(k):
-        x0, y0, w0, h0 = COMPONENTS[k]["xy"]
+        x0, y0, w0, h0 = components[k]["xy"]
         return x0, y0 + h0 / 2
 
-    px, py, pw, ph = COMPONENTS["policy"]["xy"]
+    px, py, pw, ph = components["policy"]["xy"]
     f.arrow([mid_r("policy"), mid_l("control")], "动作")
     f.arrow([mid_r("control"), mid_l("physics")], "力矩")
     f.arrow([mid_r("physics"), mid_l("judge")], "真值")
-    jx, jy, jw, jh = COMPONENTS["judge"]["xy"]
+    jx, jy, jw, jh = components["judge"]["xy"]
     f.arrow([mid_r("judge"), mid_l("eval")], "成败")
-    phx, phy, phw, phh = COMPONENTS["physics"]["xy"]
-    sx, sy, sw, sh = COMPONENTS["sense"]["xy"]
+    phx, phy, phw, phh = components["physics"]["xy"]
+    sx, sy, sw, sh = components["sense"]["xy"]
     f.arrow([(phx + phw / 2, phy + phh), (phx + phw / 2, sy + sh / 2), (sx + sw, sy + sh / 2)], "读数、画面",
             label_at=(phx + phw / 2 - 30, sy + sh / 2 - 8))
     f.arrow([(sx, sy + sh / 2), (px + pw / 2, sy + sh / 2), (px + pw / 2, py + ph)], "观测",
             label_at=(px + pw / 2 + 36, sy + sh / 2 - 8))
-    tx, ty, tw, th = COMPONENTS["task"]["xy"]
+    tx, ty, tw, th = components["task"]["xy"]
     f.arrow([(jx + jw / 2, ty + th), (jx + jw / 2, jy)], "规则", kind="rule", label_at=(jx + jw / 2 - 8, (ty + th + jy) / 2 + 14),
             anchor="end")
-    rx, ry, rw, rh = COMPONENTS["train"]["xy"]
+    rx, ry, rw, rh = components["train"]["xy"]
     f.arrow([(rx + rw / 2, ry + rh), (rx + rw / 2, py)], "参数", kind="rule", label_at=(rx + rw / 2 + 8, (ry + rh + py) / 2 + 14),
             anchor="start")
 

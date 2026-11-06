@@ -4,7 +4,7 @@
 [project]
 site_name = "具身智能入门"
 site_url = "https://jinhaofang.github.io/embodied-ai-intro/"
-site_description = "写给有 Python 与 AI 基础的读者：先建立领域全景，再沿六章理解原理、系统与能力证据。"
+site_description = "写给有 Python 与 AI 基础的读者：先建立领域全景，再逐层理解机器人原理、系统与核心能力。"
 site_author = "JinhaoFang"
 copyright = "正文 <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/LICENSE-docs\">CC BY 4.0</a> · 代码 <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/LICENSE\">MIT</a> · <a href=\"https://github.com/JinhaoFang/embodied-ai-intro/blob/main/THIRD_PARTY.md\">第三方素材</a>各依原有条款"
 repo_url = "https://github.com/JinhaoFang/embodied-ai-intro"
@@ -26,11 +26,14 @@ nav = [
     { "附录 B　Franka 抓取放置" = "chapters/appendix-b.md" },
     { "附录 C　位置扫描与实验设计" = "chapters/appendix-c.md" },
   ] },
+  { "核心能力篇" = [
+    { "第 7 章　从一句指令，展开机器人的能力树" = "chapters/ch07.md" },
+  ] },
   { "配套" = [
     { "知识地图" = "knowledge-map.md" },
     { "术语表" = "glossary.md" },
     { "资料索引" = "resources.md" },
-    { "入门篇路线" = "roadmap.md" },
+    { "学习路线" = "roadmap.md" },
     { "实验记录" = [
       { "概览" = "experiments/README.md" },
       { "第 5 章运行记录" = "experiments/ch05-pick-place-runs.md" },

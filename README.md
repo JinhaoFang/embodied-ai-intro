@@ -6,7 +6,7 @@
 >
 > 状态：教学结构修订草稿（2026-11-06），待学习者审阅。修订记录见 [CHANGELOG](CHANGELOG.md)。
 
-**阅读起点：[知识地图](docs/knowledge-map.md)第 0 节 → [入门篇路线](docs/roadmap.md) → 六章。** 每次进入细节前，先明确它解决什么问题、与其他部分怎样连接。
+**阅读起点：[知识地图](docs/knowledge-map.md)第 0 节 → [学习路线](docs/roadmap.md)中的入门篇 → 六章。** 每次进入细节前，先明确它解决什么问题、与其他部分怎样连接。
 
 ![课程地图：策略、控制器、物理与传感器构成运行闭环，任务规则、示范训练和结果评测连接其上；框内标明各章展开的位置](docs/assets/fig-0-course-map.svg)
 
@@ -23,7 +23,13 @@
 | [第 5 章 机器人系统怎样协同，又会在哪里失败](docs/chapters/ch05.md) | 信息、动作、反馈与判分怎样协同？ | 沿系统提出失败假设；分析情形并迁移到新任务（25 分钟，零安装） |
 | [第 6 章 怎样判断机器人学会了，又能泛化到哪里](docs/chapters/ch06.md) | 预测、闭环与新条件的证据分别说明多少？ | 限定能力结论的范围；补证据并提出评测问题（25 分钟，零安装） |
 
-配套材料：[知识地图](docs/knowledge-map.md)、[术语表](docs/glossary.md)、[资料索引](docs/resources.md)、[入门篇路线](docs/roadmap.md)。
+配套材料：[知识地图](docs/knowledge-map.md)、[术语表](docs/glossary.md)、[资料索引](docs/resources.md)、[学习路线](docs/roadmap.md)。
+
+## 第二阶段：核心能力与方法
+
+[第 7 章 从一句指令，展开机器人的能力树](docs/chapters/ch07.md)以移动机器人送杯子的任务，介绍感知、状态估计、规划、控制与能力来源之间的关系。
+
+后续第 8–14 章依次展开感知与状态估计、任务规划、运动与控制、模仿学习、强化学习及机器人基础模型，最后比较操作、导航与运动。具体问题、前置和产物见[学习路线](docs/roadmap.md)；这些后续课文仍在规划中。本页的课程地图与六章目录对应入门篇。
 
 ## 怎么读
 
@@ -52,7 +58,7 @@
 
 | 位置 | 内容 |
 |---|---|
-| [docs/chapters/](docs/chapters/) | 六章与三份附录 |
+| [docs/chapters/](docs/chapters/) | 入门篇六章、核心能力篇已写章节与三份附录 |
 | [docs/assets/](docs/assets/) | 配图与[登记表](docs/assets/FIGURES.md) |
 | [docs/experiments/](docs/experiments/) | 可核对的实验报告 |
 | [experiments/](experiments/) | 脚本、配置与数据 |
