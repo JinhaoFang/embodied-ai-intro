@@ -19,7 +19,7 @@
 #            网格或照搬旧位置的结果加 --fixed，只报通过比例，不报区间
 #   figure   画俯视图：每个 --panel 一个面板，标出机器人底座、放置目标、抽样矩形和每局结果（SVG，样式来自 tools/figstyle.py）
 #            python3 ch06_position_sweep.py figure out.svg --panel a.csv 标题 [x0 x1 y0 y1] [--panel b.csv 标题 ...]
-#                [--title 结论句 --subtitle 读法 --evidence 证据标签]；图 6.2、6.3 的完整参数见 figures/build.py
+#                [--title 结论句 --subtitle 读法 --evidence 证据标签]；图 6.3、6.4 的完整参数见 figures/build.py
 # 位置：--seed S --n N 在矩形 --x、--y 内均匀抽样（坐标取到毫米）；或 --grid NX NY 取等距网格；
 #       或 --from 旧结果.csv [--where-phase 阶段名]：照搬旧结果里的位置（可只取在该阶段失败的局），用于消融重跑。
 # --extra 之后的参数原样传给第 5 章脚本，例如 --extra --timeout-scale 3。

@@ -6,12 +6,12 @@
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">成功的区域不是“离得近就行”</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">预实验 49 个位置；离底座太近和中段一圈都失败</text>
 <rect x="24.0" y="150" width="395.2" height="380.0" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<clipPath id="cfig-6-2-pilot-grid0"><rect x="24.0" y="150" width="395.2" height="380.0"/></clipPath>
-<path d="M107.6,499.6 A114.0,114.0 0 0 1 335.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-2-pilot-grid0)"/>
+<clipPath id="cfig-6-3-pilot-grid0"><rect x="24.0" y="150" width="395.2" height="380.0"/></clipPath>
+<path d="M107.6,499.6 A114.0,114.0 0 0 1 335.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-pilot-grid0)"/>
 <text x="225.6" y="381.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.3 m</text>
-<path d="M-6.4,499.6 A228.0,228.0 0 0 1 449.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-2-pilot-grid0)"/>
+<path d="M-6.4,499.6 A228.0,228.0 0 0 1 449.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-pilot-grid0)"/>
 <text x="225.6" y="267.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.6 m</text>
-<path d="M-103.3,499.6 A324.9,324.9 0 0 1 546.5,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-2-pilot-grid0)"/>
+<path d="M-103.3,499.6 A324.9,324.9 0 0 1 546.5,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-pilot-grid0)"/>
 <text x="225.6" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.855 m</text>
 <text x="28.0" y="503.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.0</text>
 <text x="28.0" y="427.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.2</text>

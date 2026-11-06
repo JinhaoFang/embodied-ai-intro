@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">扩散策略从随机动作出发反复去噪，每次落在某一种做法上，不会取平均</title>
+<desc id="d">左面板：三个小图依次表示一串动作，从完全随机，经过若干步去噪，到平滑、像示范的动作序列。右面板：从起点到终点绕过中间的障碍，示范里左绕和右绕两种都有；对两种做法取平均得到直直撞向障碍的路线，朱红虚线；扩散策略每次生成落在左绕或右绕其中一条。</desc>
+<rect width="920" height="520" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">扩散策略从随机动作出发反复去噪，每次落在某一种做法上，不会取平均</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">左：同一串动作在去噪过程中的三个阶段；右：以绕过障碍为例，两种示范都对时取平均与去噪生成的区别</text>
+<rect x="24.0" y="134.0" width="128.0" height="120.0" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+<polyline points="34.0,211.6 41.2,228.9 48.4,178.9 55.6,236.8 62.8,190.4 70.0,207.4 77.2,238.2 84.4,193.3 91.6,240.3 98.8,200.6 106.0,237.0 113.2,234.9 120.4,201.5 127.6,161.3 134.8,231.6 142.0,221.7" fill="none" stroke="#57606A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M154.0,194.0 L174.0,194.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="178.0" y="134.0" width="128.0" height="120.0" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+<polyline points="188.0,221.6 195.2,228.0 202.4,202.1 209.6,233.3 216.8,200.5 224.0,214.1 231.2,221.0 238.4,197.2 245.6,220.4 252.8,195.1 260.0,210.1 267.2,201.7 274.4,185.7 281.6,158.3 288.8,195.2 296.0,191.3" fill="none" stroke="#57606A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308.0,194.0 L328.0,194.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="332.0" y="134.0" width="128.0" height="120.0" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+<polyline points="342.0,236.0 349.2,234.9 356.4,231.9 363.6,227.3 370.8,221.3 378.0,214.2 385.2,206.4 392.4,198.2 399.6,189.8 406.8,181.6 414.0,173.8 421.2,166.7 428.4,160.7 435.6,156.1 442.8,153.1 450.0,152.0" fill="none" stroke="#0072B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="650.0" y="238.0" width="76.0" height="76.0" rx="6" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+<path d="M688,408 C 560,368 560,180 688,140" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round"/>
+<path d="M688,408 C 816,368 816,180 688,140" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round"/>
+<path d="M688.0,408.0 L688.0,316.0" fill="none" stroke="#D55E00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M688,408 L688,140" fill="none" stroke="#D55E00" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="24.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">① 从随机动作出发，每一步都参考当前观测去噪</text>
+<text x="88.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">纯随机</text>
+<path d="M176.0,194.0 L167.0,189.5 L167.0,198.5 Z" fill="#57606A"/>
+<text x="242.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">去噪若干步</text>
+<path d="M330.0,194.0 L321.0,189.5 L321.0,198.5 Z" fill="#57606A"/>
+<text x="396.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">去噪完成</text>
+<text x="24.0" y="316.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">每个小图是接下来一串动作的取值，横向是预测的先后</text>
+<text x="24.0" y="340.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">训练时：给示范里真实的动作序列加噪，让网络猜出加了什么噪声</text>
+<text x="24.0" y="362.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">使用时：去噪 K 次后执行前几步，再看新画面重新生成</text>
+<text x="24.0" y="384.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">论文真机用 10 步去噪，在一块 RTX 3080 上约 0.1 秒</text>
+<text x="484.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">② 两种做法都对时，取平均与去噪生成不同</text>
+<text x="688.0" y="298.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">障碍</text>
+<path d="M681.0,257.0 L695.0,271.0 M681.0,271.0 L695.0,257.0" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="688.0" cy="408.0" r="7" fill="#1F2328"/>
+<circle cx="688.0" cy="140.0" r="7" fill="#FFFFFF" stroke="#1F2328" stroke-width="2.5"/>
+<text x="702.0" y="413.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">起点</text>
+<text x="702.0" y="145.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">终点</text>
+<text x="560.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#0072B2" text-anchor="end" font-weight="700">示范：左绕</text>
+<text x="816.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#0072B2" text-anchor="start" font-weight="700">示范：右绕</text>
+<text x="688.0" y="342.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#D55E00" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">取平均：直直撞向障碍</text>
+<text x="484.0" y="438.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">扩散策略每次从不同的随机起点去噪，会落在左绕或右绕其中一条</text>
+<text x="484.0" y="460.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">论文用推 T 形积木做这个对比：两种绕法都学会，每局只坚持一种</text>
+<text x="900" y="495" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · 依据扩散策略论文第 2、4.1 节，示意非实测</text>
+</svg>

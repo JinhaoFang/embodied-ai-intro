@@ -1,7 +1,7 @@
 """
 第 2 章的结构图：图 2.2 一个动作的完整旅程（系统架构 + 执行顺序，右列是学科归属）。
 依据：RoboTwin 2.0 官方代码 commit ea8b211 的 take_action（_base_task.py）、robot.py、planner.py，见 docs/resources.md。
-数据图 2.3–2.5 由 experiments/ch02_minimal_principles.py 生成。
+数据图 2.6–2.8、2.11 由 experiments/ch02_minimal_principles.py 生成，补充概念图在 figures/ch02_extra.py。
 """
 
 import sys

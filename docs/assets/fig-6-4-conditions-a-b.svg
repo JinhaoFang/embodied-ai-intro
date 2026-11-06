@@ -6,12 +6,12 @@
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同一个专家、同一套规则，抽样范围一变，成功率就变</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">两个条件各 50 局，虚线框是抽样范围；失败都在第一个阶段超时</text>
 <rect x="24.0" y="150" width="395.2" height="380.0" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<clipPath id="cfig-6-3-conditions-a-b0"><rect x="24.0" y="150" width="395.2" height="380.0"/></clipPath>
-<path d="M107.6,499.6 A114.0,114.0 0 0 1 335.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<clipPath id="cfig-6-4-conditions-a-b0"><rect x="24.0" y="150" width="395.2" height="380.0"/></clipPath>
+<path d="M107.6,499.6 A114.0,114.0 0 0 1 335.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b0)"/>
 <text x="225.6" y="381.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.3 m</text>
-<path d="M-6.4,499.6 A228.0,228.0 0 0 1 449.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<path d="M-6.4,499.6 A228.0,228.0 0 0 1 449.6,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b0)"/>
 <text x="225.6" y="267.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.6 m</text>
-<path d="M-103.3,499.6 A324.9,324.9 0 0 1 546.5,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b0)"/>
+<path d="M-103.3,499.6 A324.9,324.9 0 0 1 546.5,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b0)"/>
 <text x="225.6" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.855 m</text>
 <text x="28.0" y="503.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.0</text>
 <text x="28.0" y="427.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.2</text>
@@ -24,12 +24,12 @@
 <text x="145.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.2</text>
 <text x="69.6" y="548.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="middle">y=+0.4</text>
 <rect x="459.2" y="150" width="395.2" height="380.0" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<clipPath id="cfig-6-3-conditions-a-b1"><rect x="459.2" y="150" width="395.2" height="380.0"/></clipPath>
-<path d="M542.8,499.6 A114.0,114.0 0 0 1 770.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<clipPath id="cfig-6-4-conditions-a-b1"><rect x="459.2" y="150" width="395.2" height="380.0"/></clipPath>
+<path d="M542.8,499.6 A114.0,114.0 0 0 1 770.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b1)"/>
 <text x="660.8" y="381.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.3 m</text>
-<path d="M428.8,499.6 A228.0,228.0 0 0 1 884.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<path d="M428.8,499.6 A228.0,228.0 0 0 1 884.8,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b1)"/>
 <text x="660.8" y="267.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.6 m</text>
-<path d="M331.9,499.6 A324.9,324.9 0 0 1 981.7,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-3-conditions-a-b1)"/>
+<path d="M331.9,499.6 A324.9,324.9 0 0 1 981.7,499.6" fill="none" stroke="#8C959F" stroke-width="1" stroke-dasharray="3 5" clip-path="url(#cfig-6-4-conditions-a-b1)"/>
 <text x="660.8" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">0.855 m</text>
 <text x="463.2" y="503.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.0</text>
 <text x="463.2" y="427.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#8C959F" text-anchor="start">x=0.2</text>

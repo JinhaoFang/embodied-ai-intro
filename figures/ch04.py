@@ -1,5 +1,5 @@
 """
-第 4 章的结构图：图 4.2 采集、训练、推理三个阶段；图 4.3 上一步的动作怎样影响下一步的输入（三行时间展开对照）。
+第 4 章的结构图：图 4.3 采集、训练、推理三个阶段；图 4.4 上一步的动作怎样影响下一步的输入（三行时间展开对照）。
 依据：训练与推理循环来自 LeRobot 官方代码（commit 8975047，lerobot_train.py、lerobot_eval.py），采集来自 RoboTwin 官方代码
 （commit ea8b211，collect_data.py），见 docs/resources.md R8、R30。
 """
@@ -13,7 +13,7 @@ from figstyle import Figure  # noqa: E402
 
 def train_vs_inference():
     W, H = 920, 620
-    f = Figure("fig-4-2-train-vs-inference", W, H,
+    f = Figure("fig-4-3-train-vs-inference", W, H,
                title="采集、训练、推理是三个分开的阶段，只靠文件交接",
                subtitle="训练循环里没有环境；推理循环里不更新参数；两个循环靠不同的东西反馈",
                evidence="源码 · LeRobot、RoboTwin",
@@ -75,7 +75,7 @@ def train_vs_inference():
 
 def feedback_rows():
     W, H = 920, 560
-    f = Figure("fig-4-3-how-actions-feed-back", W, H,
+    f = Figure("fig-4-4-how-actions-feed-back", W, H,
                title="没有记忆的策略，上一步的影响经过世界传回来",
                subtitle="三行都按时间从左到右展开；粗线标出上一步的输出怎样进入下一步的输入",
                evidence="归纳 · 依据 LeRobot 源码",

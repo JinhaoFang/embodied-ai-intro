@@ -1,12 +1,12 @@
 """第 2 章最小原理实验：两连杆平面机械臂的正/逆运动学 + 单关节 PD / PID 控制数值仿真。
 
-用途：为 docs/chapters/ch02.md 第 4、5、10 节提供数字，并生成图 2.3、图 2.4、图 2.5。
+用途：为 docs/chapters/ch02.md 第 4、5、10 节提供数字，并生成图 2.6、图 2.7、图 2.8、图 2.11。
 依赖：仅 Python 3 标准库（math、csv、argparse、pathlib），无随机数，结果确定。
 运行：python3 experiments/ch02_minimal_principles.py --out docs/assets
       其他用法：--fk 90 -90（给关节角求手的位置）、--ik 0.25 0.3（给位置求关节角）、
       --kp 20（换比例增益重跑四种情形）、--ki 5（换积分增益重跑 PID 对比）
 输出：终端打印正/逆运动学结果、四种 PD 情形的 3 秒末值、PID 对比在 1/3/5/10 秒的角度；在 --out 目录写
-      fig-2-3-two-link-ik.svg、fig-2-4-pd-response.svg、fig-2-5-pid-vs-pd.svg，以及 ch02-pd-response.csv（若给 --csv）。
+      fig-2-6-two-link-ik.svg、fig-2-7-trajectory-vs-step.svg、fig-2-8-pd-response.svg、fig-2-11-pid-vs-pd.svg，以及 ch02-pd-response.csv（若给 --csv）。
       画图用 tools/figstyle.py 的共享样式（只在 --out 时导入）；python3 figures/build.py 会调用本脚本重画全部图。
 
 模型来源：
@@ -18,7 +18,9 @@
 - Kp=5；临界阻尼 Kd 由 ζ = (b+Kd) / (2√(Kp M)) = 1 求得。四种情形：
   A 只有 P（Kd=0），水平面 g=0；B PD 临界阻尼，水平面；C PD 临界阻尼，竖直面 g=9.81；
   D 情形 C 再加重力补偿（前馈力矩 m g r cos θ）。
-- PID 对比（图 2.5）：竖直面、同样的 Kp 与临界阻尼 Kd，比较 C（PD）、E（PID，Ki=2，无重力补偿）、D（PD + 重力补偿），
+- 时间表对比（图 2.7）：水平面 g = 0，同样的 Kp 与临界阻尼 Kd，目标一次跳到 45°，或在 1.5 s 内按三次平滑函数（3u²−2u³）升到 45°，
+  控制律 τ = Kp(θd − θ) + Kd(θd' − θ')，比较关节角与力矩，仿真 3 s。
+- PID 对比（图 2.11）：竖直面、同样的 Kp 与临界阻尼 Kd，比较 C（PD）、E（PID，Ki=2，无重力补偿）、D（PD + 重力补偿），
   仿真 10 s。PID 式见 Modern Robotics 式 (11.23)；稳定条件 Ki < (b+Kd)Kp/M 见 11.4.1 节。
 - 积分：半隐式欧拉，步长 1e-4 s；PD 四种情形仿真 3 s。
 """
@@ -37,6 +39,7 @@ KD_CRIT = 2.0 * math.sqrt(KP * M) - B
 KI = 2.0
 THETA_D = math.pi / 4
 DT, T_END, T_END_PID = 1e-4, 3.0, 10.0
+T_RAMP = 1.5
 
 
 def fk(t1, t2):
@@ -97,7 +100,7 @@ def svg_two_link(out):
     t1, t2 = math.radians(THETA1_DEG), math.radians(THETA2_DEG)
     x, y = fk(t1, t2)
     sols = ik(x, y)
-    f = fs.Figure("fig-2-3-two-link-ik", 880, 560, title="同一个手的位置，有两组关节角都能到达",
+    f = fs.Figure("fig-2-6-two-link-ik", 880, 560, title="同一个手的位置，有两组关节角都能到达",
                   subtitle=f"两连杆 L1 = {L1} m、L2 = {L2} m；灰色半圆环是手能到达的范围",
                   evidence="计算 · ch02 脚本",
                   alt=(f"两连杆平面机械臂的两个逆解。手在 ({x:.3f}, {y:.3f}) m。解 1：θ1 = {math.degrees(sols[0][1]):.1f}°，"
@@ -143,7 +146,7 @@ def svg_two_link(out):
 
 def svg_pd(out, results):
     fs = figstyle()
-    f = fs.Figure("fig-2-4-pd-response", 880, 540, title="只有 PD 时，重力让关节永远差一点；加上重力补偿就到位",
+    f = fs.Figure("fig-2-8-pd-response", 880, 540, title="只有 PD 时，重力让关节永远差一点；加上重力补偿就到位",
                   subtitle="单关节从 0°（手臂水平）转到 45°，四种设置各仿真 3 秒",
                   evidence=EVIDENCE,
                   alt=("四条关节角随时间变化的曲线。A 只有 P 时来回摆动，3 秒时 "
@@ -171,6 +174,72 @@ def svg_pd(out, results):
     return f.save(out)
 
 
+def simulate_target(ramp):
+    theta, omega = 0.0, 0.0
+    samples = [(0.0, theta, 0.0, 0.0)]
+    every = int(round(0.01 / DT))
+    n = int(round(T_END / DT))
+    for i in range(1, n + 1):
+        t = i * DT
+        if ramp and t < T_RAMP:
+            u = t / T_RAMP
+            target = THETA_D * (3 * u * u - 2 * u ** 3)
+            target_rate = THETA_D * (6 * u - 6 * u * u) / T_RAMP
+        else:
+            target = THETA_D
+            target_rate = 0.0
+        tau = KP * (target - theta) + KD_CRIT * (target_rate - omega)
+        acc = (tau - B * omega) / M
+        omega += acc * DT
+        theta += omega * DT
+        if i % every == 0:
+            samples.append((t, theta, target, tau))
+    first = (0.0, 0.0, THETA_D if not ramp else 0.0, KP * THETA_D if not ramp else 0.0)
+    samples[0] = first
+    return samples
+
+
+def svg_trajectory(out, step, ramp):
+    fs = figstyle()
+    peak_step = max(abs(tau) for _, _, _, tau in step)
+    peak_ramp = max(abs(tau) for _, _, _, tau in ramp)
+    overshoot = max(math.degrees(th) for _, th, _, _ in ramp) - 45.0
+    f = fs.Figure("fig-2-7-trajectory-vs-step", 920, 530,
+                  title="目标一步到位，力矩一开始就冲到最大；排成时间表后，力矩小而平稳",
+                  subtitle=f"单关节 0°→45°，水平面，同样的 Kp = {KP:g} 与临界阻尼 Kd；时间表是 {T_RAMP:g} 秒内平滑上升",
+                  evidence=EVIDENCE,
+                  alt=(f"左图：关节角随时间变化。目标一步跳到 45° 时关节从 0° 追上去；目标按时间表平滑上升时关节紧跟目标。"
+                       f"右图：力矩随时间变化。目标一步到位时力矩在 0 秒就达到 {peak_step:.2f} N·m 的最大值；排成时间表后力矩绝对值最大只有 {peak_ramp:.2f} N·m，"
+                       f"到位慢一些，末端略超调 {overshoot:.1f}°。"))
+    colors = {"step": fs.SERIES[1], "ramp": fs.SERIES[0]}
+    f.text(24, 104, "① 目标与关节角", 15, bold=True)
+    P = f.axes(84, 124, 330, 250, (0, T_END), (0, 50), range(0, 4), range(0, 51, 10),
+               lambda v: f"{v} s", lambda v: f"{v}°", "时间", "角度")
+    f.polyline([P(tt, math.degrees(tg)) for tt, _, tg, _ in step], colors["step"], 1.4, "4 4")
+    f.polyline([P(tt, math.degrees(tg)) for tt, _, tg, _ in ramp], colors["ramp"], 1.4, "4 4")
+    f.polyline([P(tt, math.degrees(th)) for tt, th, _, _ in step], colors["step"], 3)
+    f.polyline([P(tt, math.degrees(th)) for tt, th, _, _ in ramp], colors["ramp"], 3)
+    f.text(84, 448, "虚线是目标，实线是关节实际的角度", 12, fs.INK_2)
+    f.text(504, 104, "② 力矩", 15, bold=True)
+    Q = f.axes(560, 124, 330, 250, (0, T_END), (-1.5, 4.5), range(0, 4), [-1, 0, 1, 2, 3, 4],
+               lambda v: f"{v} s", lambda v: f"{v}", "时间", "力矩（N·m）")
+    zx0, zy = Q(0, 0)
+    zx1, _ = Q(T_END, 0)
+    f.back.append(f'<path d="M{zx0:.1f},{zy:.1f} L{zx1:.1f},{zy:.1f}" stroke="{fs.INK_3}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+    f.polyline([Q(tt, tau) for tt, _, _, tau in step], colors["step"], 3)
+    f.polyline([Q(tt, tau) for tt, _, _, tau in ramp], colors["ramp"], 3)
+    sx, sy = Q(0, peak_step)
+    f.dot(sx, sy, 5, colors["step"])
+    f.text(sx + 12, sy + 4, f"绝对值最大 {peak_step:.2f}", 13, fs.INK)
+    rt, rv = max(((tt, tau) for tt, _, _, tau in ramp), key=lambda x: abs(x[1]))
+    rx, ry = Q(rt, rv)
+    f.dot(rx, ry, 5, colors["ramp"])
+    f.text(rx - 10, ry + 20, f"绝对值最大 {peak_ramp:.2f}", 13, fs.INK, "end")
+    f.series_key(84, 478, colors["step"], "目标一步到位：误差一开始最大，P 项给出最大力矩")
+    f.series_key(84, 502, colors["ramp"], f"排成 {T_RAMP:g} 秒的时间表：误差小、力矩小，到位慢一些，末端略超调 {overshoot:.1f}°")
+    return f.save(out)
+
+
 PID_CASES = [
     ("C", "PD，无重力补偿", 0.0, False, 1, ""),
     ("E", "PID（Ki = {ki:g}），无重力补偿", None, False, 4, ""),
@@ -180,7 +249,7 @@ PID_CASES = [
 
 def svg_pid(out, results):
     fs = figstyle()
-    f = fs.Figure("fig-2-5-pid-vs-pd", 880, 540, title="有重力时：PD 差一点，PID 冲过头后到位，重力补偿又快又稳",
+    f = fs.Figure("fig-2-11-pid-vs-pd", 880, 540, title="有重力时：PD 差一点，PID 冲过头后到位，重力补偿又快又稳",
                   subtitle="竖直面单关节，同样的 Kp 与临界阻尼 Kd，仿真 10 秒",
                   evidence=EVIDENCE,
                   alt=("三条关节角曲线。C 只有 PD 时停在约 36°；E 加积分项后最终到 45°，但先冲过头到约 49°，到位更慢；"
@@ -255,6 +324,9 @@ def main():
         ths = [th for _, th in s]
         print(f"case {code} ({label}): final={math.degrees(ths[-1]):.2f} deg, max={math.degrees(max(ths)):.2f} deg")
 
+    tr_step, tr_ramp = simulate_target(False), simulate_target(True)
+    print(f"trajectory: 一步到位 力矩绝对值最大={max(abs(x[3]) for x in tr_step):.3f} N·m；{T_RAMP:g} s 时间表 力矩绝对值最大={max(abs(x[3]) for x in tr_ramp):.3f} N·m；"
+          f"3 s 末角度 {math.degrees(tr_step[-1][1]):.2f}° / {math.degrees(tr_ramp[-1][1]):.2f}°")
     pid = run_pid()
     for code, label, _, _, _, _ in PID_CASES:
         ser = pid[code]
@@ -265,7 +337,7 @@ def main():
 
     if args.out:
         out = Path(args.out)
-        for path in (svg_two_link(out), svg_pd(out, results), svg_pid(out, pid)):
+        for path in (svg_two_link(out), svg_trajectory(out, tr_step, tr_ramp), svg_pd(out, results), svg_pid(out, pid)):
             print(f"wrote {path}")
     if args.csv:
         with open(args.csv, "w", newline="") as f:

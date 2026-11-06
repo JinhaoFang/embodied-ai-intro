@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">两种留出方式：随机留出 20% 的帧，或整整两局</title>
+<desc id="d">两个并排的面板，每个面板有 10 行，每行代表一局示范、由许多帧组成。左面板随机挑出约 20% 的帧作验证，散布在每一局里；右面板把第 15958、15959 两局整局作验证。左面板验证误差 0.0040，右面板 0.0370。</desc>
+<rect width="920" height="500" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">两种留出方式：随机留出 20% 的帧，或整整两局</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">10 局示范共 1741 帧；每一行是一局，格子是帧；用同一个“抄最近邻”的笨策略算验证误差</text>
+<rect x="70.0" y="142.0" width="307.9" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="167.0" width="289.0" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="192.0" width="294.1" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="217.0" width="302.7" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="242.0" width="297.6" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="267.0" width="319.9" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="292.0" width="311.3" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="317.0" width="297.6" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="342.0" width="283.8" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="70.0" y="367.0" width="290.7" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="142.0" width="307.9" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="167.0" width="289.0" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="192.0" width="294.1" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="217.0" width="302.7" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="242.0" width="297.6" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="267.0" width="319.9" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="292.0" width="311.3" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="317.0" width="297.6" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="342.0" width="283.8" height="20.0" rx="2" fill="#D0D7DE"/>
+<rect x="518.0" y="367.0" width="290.7" height="20.0" rx="2" fill="#D0D7DE"/>
+<text x="24.0" y="112.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">① 按帧随机切</text>
+<text x="24.0" y="130.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">每局里随机挑出一些帧做验证</text>
+<text x="62.0" y="157.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15950</text>
+<rect x="78.6" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="109.6" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="130.2" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="133.6" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="150.8" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="154.3" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="157.7" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="178.4" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="192.1" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="216.2" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="223.1" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="236.8" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="240.3" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="247.2" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="250.6" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="255.8" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="262.6" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="267.8" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="274.7" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="279.8" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="298.8" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="303.9" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="328.0" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="331.4" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="336.6" y="142.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="348.6" y="142.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="182.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15951</text>
+<rect x="70.0" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="85.5" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="88.9" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="94.1" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="99.2" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="102.7" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="113.0" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="126.8" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="135.4" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="138.8" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="142.2" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="147.4" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="154.3" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="176.6" y="167.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="181.8" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="190.4" y="167.0" width="5.2" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="224.8" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="233.4" y="167.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="238.6" y="167.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="243.7" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="250.6" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="269.5" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="281.6" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="297.0" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="303.9" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="334.9" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="340.0" y="167.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="346.9" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="350.4" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="353.8" y="167.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15952</text>
+<rect x="80.3" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="83.8" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="102.7" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="106.1" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="109.6" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="128.5" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="131.9" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="147.4" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="152.6" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="162.9" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="176.6" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="185.2" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="190.4" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="209.3" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="221.4" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="228.2" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="231.7" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="235.1" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="240.3" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="252.3" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="267.8" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="276.4" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="290.2" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="293.6" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="300.5" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="303.9" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="329.7" y="192.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="352.1" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="357.2" y="192.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="232.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15953</text>
+<rect x="71.7" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="107.8" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="113.0" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="116.4" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="119.9" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="130.2" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="154.3" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="166.3" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="174.9" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="181.8" y="217.0" width="5.2" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="195.6" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="207.6" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="216.2" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="223.1" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="233.4" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="255.8" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="264.4" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="269.5" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="288.4" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="309.1" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="333.2" y="217.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="336.6" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="346.9" y="217.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="257.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15954</text>
+<rect x="71.7" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="75.2" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="80.3" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="90.6" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="94.1" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="111.3" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="128.5" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="135.4" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="142.2" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="152.6" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="159.4" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="162.9" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="166.3" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="176.6" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="193.8" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="200.7" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="212.8" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="216.2" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="223.1" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="233.4" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="238.6" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="248.9" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="257.5" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="260.9" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="269.5" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="274.7" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="285.0" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="298.8" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="309.1" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="317.7" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="321.1" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="328.0" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="331.4" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="341.8" y="242.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="350.4" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="364.1" y="242.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="282.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15955</text>
+<rect x="70.0" y="267.0" width="5.2" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="82.0" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="87.2" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="118.2" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="121.6" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="128.5" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="138.8" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="149.1" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="152.6" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="166.3" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="174.9" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="178.4" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="183.5" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="197.3" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="207.6" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="211.0" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="214.5" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="230.0" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="242.0" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="259.2" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="264.4" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="267.8" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="286.7" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="295.3" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="307.4" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="321.1" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="341.8" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="348.6" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="365.8" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="371.0" y="267.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="377.9" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="383.0" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="388.2" y="267.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="307.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15956</text>
+<rect x="73.4" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="83.8" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="114.7" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="149.1" y="292.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="166.3" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="176.6" y="292.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="181.8" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="193.8" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="219.6" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="231.7" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="236.8" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="242.0" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="245.4" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="260.9" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="271.2" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="276.4" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="298.8" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="305.6" y="292.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="316.0" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="333.2" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="340.0" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="350.4" y="292.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="371.0" y="292.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15957</text>
+<rect x="78.6" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="92.4" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="116.4" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="121.6" y="317.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="142.2" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="156.0" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="164.6" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="185.2" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="190.4" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="193.8" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="200.7" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="226.5" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="235.1" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="240.3" y="317.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="247.2" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="252.3" y="317.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="257.5" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="260.9" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="276.4" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="302.2" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="309.1" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="322.8" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="341.8" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="352.1" y="317.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="357.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15958</text>
+<rect x="80.3" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="83.8" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="92.4" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="95.8" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="101.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="107.8" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="118.2" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="131.9" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="135.4" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="140.5" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="154.3" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="162.9" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="168.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="181.8" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="187.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="192.1" y="342.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="209.3" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="212.8" y="342.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="223.1" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="230.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="235.1" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="238.6" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="245.4" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="250.6" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="255.8" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="273.0" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="279.8" y="342.0" width="5.2" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="324.6" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="329.7" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="333.2" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="341.8" y="342.0" width="5.2" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="350.4" y="342.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="62.0" y="382.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15959</text>
+<rect x="80.3" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="85.5" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="92.4" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="125.0" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="147.4" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="156.0" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="168.0" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="207.6" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="223.1" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="226.5" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="238.6" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="242.0" y="367.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="247.2" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="254.0" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="260.9" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="267.8" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="274.7" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="297.0" y="367.0" width="3.4" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="316.0" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="324.6" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<rect x="345.2" y="367.0" width="1.7" height="20.0" rx="0" fill="#0072B2"/>
+<text x="472.0" y="112.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">② 按局切</text>
+<text x="472.0" y="130.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">整局留出：第 15958、15959 局</text>
+<text x="510.0" y="157.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15950</text>
+<text x="510.0" y="182.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15951</text>
+<text x="510.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15952</text>
+<text x="510.0" y="232.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15953</text>
+<text x="510.0" y="257.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15954</text>
+<text x="510.0" y="282.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15955</text>
+<text x="510.0" y="307.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15956</text>
+<text x="510.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15957</text>
+<text x="510.0" y="357.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15958</text>
+<rect x="518.0" y="342.0" width="283.8" height="20.0" rx="2" fill="#0072B2"/>
+<text x="510.0" y="382.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">15959</text>
+<rect x="518.0" y="367.0" width="290.7" height="20.0" rx="2" fill="#0072B2"/>
+<text x="24.0" y="426.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="20" fill="#1F2328" text-anchor="start" font-weight="700">验证误差 0.0040</text>
+<text x="472.0" y="426.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="20" fill="#1F2328" text-anchor="start" font-weight="700">验证误差 0.0370</text>
+<text x="24.0" y="448.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">训练 1392 帧，验证 349 帧</text>
+<text x="472.0" y="448.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">训练 1407 帧，验证 334 帧</text>
+<rect x="24.0" y="465.0" width="26.0" height="14.0" rx="3" fill="#D0D7DE"/>
+<text x="56.0" y="477.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">训练</text>
+<rect x="104.0" y="465.0" width="26.0" height="14.0" rx="3" fill="#0072B2"/>
+<text x="136.0" y="477.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">验证</text>
+<text x="900" y="475" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · ch04 脚本，离线，种子 0</text>
+</svg>

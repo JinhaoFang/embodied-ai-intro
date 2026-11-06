@@ -14,10 +14,13 @@ sys.path.insert(0, str(ROOT / "figures"))
 
 import ch01  # noqa: E402
 import ch02  # noqa: E402
+import ch02_extra  # noqa: E402
 import ch03  # noqa: E402
 import ch03_shapes  # noqa: E402
 import ch04  # noqa: E402
+import ch04_extra  # noqa: E402
 import ch05  # noqa: E402
+import ch06  # noqa: E402
 import ch07  # noqa: E402
 import roadmap  # noqa: E402
 
@@ -29,13 +32,13 @@ def scripts(out):
     runs = [
         [py, "-I", str(ROOT / "experiments" / "ch02_minimal_principles.py"), "--out", str(out)],
         [py, "-I", str(ROOT / "experiments" / "ch03_sim_loop_minimal.py"), "--tunnel", "--out", str(out)],
-        [py, "-I", str(ROOT / "experiments" / "ch06_position_sweep.py"), "figure", str(out / "fig-6-2-pilot-grid.svg"),
+        [py, "-I", str(ROOT / "experiments" / "ch06_position_sweep.py"), "figure", str(out / "fig-6-3-pilot-grid.svg"),
          "--panel", str(DATA / "pilot-grid.csv"), "预实验：7×7 网格",
          "--title", "成功的区域不是“离得近就行”",
          "--subtitle", "预实验 49 个位置；离底座太近和中段一圈都失败",
          "--evidence", "实测 · Isaac Sim 6.2.0 · 49 局",
          "--alt", "预实验网格的俯视散点图：离底座太近和 x 0.55–0.65 一圈大片失败，更远的两个角反而成功"],
-        [py, "-I", str(ROOT / "experiments" / "ch06_position_sweep.py"), "figure", str(out / "fig-6-3-conditions-a-b.svg"),
+        [py, "-I", str(ROOT / "experiments" / "ch06_position_sweep.py"), "figure", str(out / "fig-6-4-conditions-a-b.svg"),
          "--panel", str(DATA / "A.csv"), "条件 A：x 0.40–0.60，y −0.25–0.25", "0.40", "0.60", "-0.25", "0.25",
          "--panel", str(DATA / "B.csv"), "条件 B：x 0.25–0.75，y −0.45–0.45", "0.25", "0.75", "-0.45", "0.45",
          "--title", "同一个专家、同一套规则，抽样范围一变，成功率就变",
@@ -53,7 +56,7 @@ def scripts(out):
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "assets"
     out.mkdir(parents=True, exist_ok=True)
-    for mod in (roadmap, ch01, ch02, ch03, ch03_shapes, ch04, ch05, ch07):
+    for mod in (roadmap, ch01, ch02, ch02_extra, ch03, ch03_shapes, ch04, ch04_extra, ch05, ch06, ch07):
         mod.build(out)
     scripts(out)
     print(f"已重画到 {out}")

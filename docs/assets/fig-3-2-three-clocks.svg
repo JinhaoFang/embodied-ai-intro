@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 412" width="920" height="412" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">物理步、渲染帧、策略步各按自己的节奏走，不必对齐</title>
+<desc id="d">三行时间轴，横轴 0 到 0.2 秒。第一行物理步，每 0.01 秒一步，共 20 步。第二行渲染帧，每 1/30 秒一帧，相邻两帧之间的物理步数依次是 3、3、4、3、3、4，不均匀。第三行策略步，每 10 个物理步即每 0.1 秒做一次决策。</desc>
+<rect width="920" height="412" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">物理步、渲染帧、策略步各按自己的节奏走，不必对齐</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">示意：物理 100 步/秒，渲染 30 帧/秒，每 10 个物理步做一次策略决策；横轴是 0.2 秒</text>
+<polyline points="170.0,150.0 860.0,150.0" fill="none" stroke="#D0D7DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="170.0,232.0 860.0,232.0" fill="none" stroke="#D0D7DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="170.0,314.0 860.0,314.0" fill="none" stroke="#D0D7DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="170.0,106.0 170.0,330.0" fill="none" stroke="#8C959F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="515.0,106.0 515.0,330.0" fill="none" stroke="#8C959F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="860.0,106.0 860.0,330.0" fill="none" stroke="#8C959F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="170.0,138.0 170.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="204.5,138.0 204.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="239.0,138.0 239.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="273.5,138.0 273.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="308.0,138.0 308.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="342.5,138.0 342.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="377.0,138.0 377.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="411.5,138.0 411.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="446.0,138.0 446.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="480.5,138.0 480.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="515.0,138.0 515.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="549.5,138.0 549.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="584.0,138.0 584.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="618.5,138.0 618.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="653.0,138.0 653.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="687.5,138.0 687.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="722.0,138.0 722.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="756.5,138.0 756.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="791.0,138.0 791.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="825.5,138.0 825.5,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="860.0,138.0 860.0,162.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24.0" y="152.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">物理步</text>
+<text x="24.0" y="172.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">100 步/秒</text>
+<text x="24.0" y="234.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">渲染帧</text>
+<text x="24.0" y="254.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">30 帧/秒</text>
+<text x="24.0" y="316.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">策略步</text>
+<text x="24.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">10 次/秒</text>
+<circle cx="170.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="285.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="400.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="515.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="630.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="745.0" cy="232.0" r="7" fill="#57606A"/>
+<circle cx="860.0" cy="232.0" r="7" fill="#57606A"/>
+<text x="227.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">3 步</text>
+<text x="342.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">3 步</text>
+<text x="457.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">4 步</text>
+<text x="572.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">3 步</text>
+<text x="687.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">3 步</text>
+<text x="802.5" y="214.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">4 步</text>
+<circle cx="170.0" cy="314.0" r="8" fill="#0072B2"/>
+<circle cx="515.0" cy="314.0" r="8" fill="#0072B2"/>
+<circle cx="860.0" cy="314.0" r="8" fill="#0072B2"/>
+<text x="342.5" y="296.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">决策 → 动作</text>
+<text x="687.5" y="296.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">决策 → 动作</text>
+<text x="180.0" y="112.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">每帧含的物理步数：3、3、4、3、3、4（不均匀）</text>
+<text x="170.0" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0</text>
+<text x="342.5" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0.05</text>
+<text x="515.0" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0.1</text>
+<text x="687.5" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0.15</text>
+<text x="860.0" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0.2</text>
+<text x="162.0" y="352.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">秒</text>
+<text x="900" y="387" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · ch03 脚本 --clocks；Isaac Sim、Isaac Lab 文档的例子</text>
+</svg>

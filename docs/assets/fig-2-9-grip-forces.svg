@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">夹住杯子靠指尖压力产生摩擦，摩擦力托得住重力，杯子才会跟着手上去</title>
+<desc id="d">夹爪两个指尖从左右两侧压住杯壁，杯子受到向内的压力 N；压力带来向上的摩擦力 f；杯子自身的重力 mg 向下。杯子能被提起来的条件是两侧摩擦力之和不小于重力，而每侧摩擦力不超过 μN。</desc>
+<rect width="920" height="450" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">夹住杯子靠指尖压力产生摩擦，摩擦力托得住重力，杯子才会跟着手上去</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">正视图，夹爪从两侧夹住杯子；只画杯子受到的力</text>
+<path d="M357.0,108 L373.0,284 L547.0,284 L563.0,108 Z" fill="#FCF2DB" stroke="#E69F00" stroke-width="2.6" stroke-linejoin="round"/>
+<ellipse cx="460" cy="108" rx="103.0" ry="10" fill="#FFFFFF" stroke="#E69F00" stroke-width="2.2"/>
+<rect x="323.0" y="150" width="40" height="96" rx="6" fill="#DBF1EB" stroke="#009E73" stroke-width="2.2"/>
+<rect x="557.0" y="150" width="40" height="96" rx="6" fill="#DBF1EB" stroke="#009E73" stroke-width="2.2"/>
+<polyline points="367.0,198.0 419.0,198.0" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="391.0,248.0 391.0,158.0" fill="none" stroke="#009E73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="553.0,198.0 501.0,198.0" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="529.0,248.0 529.0,158.0" fill="none" stroke="#009E73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="460.0,178.0 460.0,262.0" fill="none" stroke="#D55E00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="343.0" y="268.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">指尖</text>
+<text x="577.0" y="268.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">指尖</text>
+<path d="M421.0,198.0 L412.0,193.5 L412.0,202.5 Z" fill="#0072B2"/>
+<text x="395.0" y="188.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#0072B2" text-anchor="middle" font-weight="700">N</text>
+<path d="M391.0,156.0 L386.5,165.0 L395.5,165.0 Z" fill="#009E73"/>
+<text x="377.0" y="168.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#009E73" text-anchor="middle" font-weight="700">f</text>
+<path d="M499.0,198.0 L508.0,202.5 L508.0,193.5 Z" fill="#0072B2"/>
+<text x="525.0" y="188.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#0072B2" text-anchor="middle" font-weight="700">N</text>
+<path d="M529.0,156.0 L524.5,165.0 L533.5,165.0 Z" fill="#009E73"/>
+<text x="543.0" y="168.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#009E73" text-anchor="middle" font-weight="700">f</text>
+<path d="M460.0,264.0 L464.5,255.0 L455.5,255.0 Z" fill="#D55E00"/>
+<text x="472.0" y="260.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#D55E00" text-anchor="start" font-weight="700">mg</text>
+<text x="24.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">N：指尖压在杯壁上的力，向内　　f：摩擦力，向上　　mg：杯子的重力，向下</text>
+<text x="24.0" y="368.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">能提起来：两侧摩擦力之和托得住重力，2f ≥ mg；每侧 f 最大是 μN（μ 是摩擦系数）</text>
+<text x="24.0" y="396.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">压力 N 从哪来：夹爪的目标是“合拢到 0”，杯子挡着，目标与实际之间一直有差距，PD 驱动就一直在出力（第 5 节）</text>
+<text x="24.0" y="418.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">摩擦系数和软硬都是仿真里的近似值，所以一夹一放的结果对这些设置很敏感（第 7.3 节）</text>
+<text x="900" y="425" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · 库仑摩擦的一阶模型</text>
+</svg>

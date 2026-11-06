@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">成功是四条规则同时成立：水平靠近、高度一致、两只夹爪都张开</title>
+<desc id="d">三个面板。第一个：以杯垫参考点为圆心、半径 3.5 厘米的圆，杯子参考点落在圆内才满足水平距离；第二个：杯垫参考点上下各 1.5 厘米的带，杯子参考点的高度要落在带内；第三个：左右两只夹爪都要张开，右夹爪还攥着杯子就不算成功。</desc>
+<rect width="920" height="460" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">成功是四条规则同时成立：水平靠近、高度一致、两只夹爪都张开</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">check_success 的阈值：水平距离 &lt; 3.5 cm，高度差 &lt; 1.5 cm；圆与带宽按比例画，圆内外的点是示例位置</text>
+<rect x="24.0" y="96.0" width="280.0" height="296.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="320.0" y="96.0" width="280.0" height="296.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<rect x="616.0" y="96.0" width="280.0" height="296.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+<circle cx="164.0" cy="246" r="49.0" fill="#FCF2DB" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polyline points="164.0,246.0 213.0,246.0" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="344" y="245.0" width="232" height="42.0" fill="#FCF2DB" stroke="#E69F00" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="344.0,266.0 576.0,266.0" fill="none" stroke="#1F2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="661.0" y="204" width="8" height="64" rx="2" fill="#57606A"/>
+<rect x="715.0" y="204" width="8" height="64" rx="2" fill="#57606A"/>
+<polyline points="655.0,190.0 729.0,190.0" fill="none" stroke="#57606A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="692.0,190.0 692.0,164.0" fill="none" stroke="#57606A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="799.0" y="204" width="8" height="64" rx="2" fill="#57606A"/>
+<rect x="825.0" y="204" width="8" height="64" rx="2" fill="#57606A"/>
+<polyline points="793.0,190.0 839.0,190.0" fill="none" stroke="#57606A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="816.0,190.0 816.0,164.0" fill="none" stroke="#57606A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="809.0" y="218" width="14.0" height="44" fill="#FCF2DB" stroke="#E69F00" stroke-width="2"/>
+<text x="38.0" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">① 水平距离 &lt; 3.5 cm</text>
+<text x="334.0" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">② 高度差 &lt; 1.5 cm</text>
+<text x="630.0" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">③④ 左、右夹爪都张开</text>
+<text x="188.5" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">3.5 cm</text>
+<circle cx="164.0" cy="246.0" r="5" fill="#1F2328"/>
+<text x="164.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">杯垫参考点在圆心</text>
+<circle cx="189.2" cy="229.2" r="7" fill="#0072B2"/>
+<path d="M221.39999999999998,260.0 L235.39999999999998,274.0 M221.39999999999998,274.0 L235.39999999999998,260.0" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="48.0" cy="344.0" r="6" fill="#0072B2"/>
+<text x="64.0" y="349.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：约 2.2 cm，满足</text>
+<path d="M42,362 L54,374 M42,374 L54,362" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="64.0" y="373.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：约 4.8 cm，不满足</text>
+<text x="38.0" y="154.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">俯视，杯子参考点要落在圆里</text>
+<text x="572.0" y="305.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">杯垫参考点的高度</text>
+<text x="350.0" y="237.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">±1.5 cm</text>
+<circle cx="404.0" cy="254.8" r="7" fill="#0072B2"/>
+<path d="M527,203.0 L541,217.0 M527,217.0 L541,203.0" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="344.0" cy="344.0" r="6" fill="#0072B2"/>
+<text x="360.0" y="349.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：高出约 0.8 cm，满足</text>
+<path d="M338,362 L350,374 M338,374 L350,362" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="360.0" y="373.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">例：高出 4 cm，不满足</text>
+<text x="334.0" y="154.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">侧视，杯子参考点的高度要落在带里</text>
+<circle cx="692.0" cy="302.0" r="8" fill="#0072B2"/>
+<text x="692.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">左夹爪张开</text>
+<path d="M808,294 L824,310 M808,310 L824,294" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="816.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">右夹爪还攥着杯子</text>
+<text x="630.0" y="154.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">两只都要张开，缺一不可</text>
+<text x="24.0" y="424.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">四条同时满足才算成功。杯子已经在杯垫上、夹爪还攥着，也不算成功。</text>
+<text x="900" y="435" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · RoboTwin ea8b211，place_empty_cup</text>
+</svg>

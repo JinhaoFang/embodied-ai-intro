@@ -1,15 +1,15 @@
 """第 3 章最小实验：仿真循环里的离散时间（落体、穿透、三种时钟）+ URDF 解析与正运动学核对。
 
-用途：为 docs/chapters/ch03.md 第 2、3、7 节提供数字，并生成图 3.2。
+用途：为 docs/chapters/ch03.md 第 2、3、7 节提供数字，并生成图 3.3。
 重要边界：这是纯 Python 的玩具模型，不是 PhysX，不是 SAPIEN，也不是 Isaac Sim。它只演示“时间被切成一步一步”
           这件事本身带来的一般现象；任何具体引擎的行为以该引擎文档和实测为准。
 依赖：仅 Python 3 标准库（math、argparse、pathlib、xml.etree.ElementTree），无随机数，结果确定。
 运行：python3 -I experiments/ch03_sim_loop_minimal.py                    （全部演示，不写文件）
-      python3 -I experiments/ch03_sim_loop_minimal.py --tunnel --out docs/assets   （同时生成 fig-3-2-tunneling.svg；
+      python3 -I experiments/ch03_sim_loop_minimal.py --tunnel --out docs/assets   （同时生成 fig-3-3-tunneling.svg；
       画图用 tools/figstyle.py 的共享样式，python3 figures/build.py 会调用这一条重画）
       其他用法：--drop、--tunnel、--clocks、--units 单独运行一节；
       --urdf experiments/assets/two_link_arm.urdf --q shoulder=90 elbow=-90   （解析 URDF，关节值用度，给出末端位置）
-输出：终端打印各节结果；--out 目录写 fig-3-2-tunneling.svg。
+输出：终端打印各节结果；--out 目录写 fig-3-3-tunneling.svg。
 
 模型与来源：
 - 落体：半隐式欧拉（先更新速度，再用新速度更新位置），重力 9.81 m/s²，从 1 m 高处自由下落，“触地”定义为某一步结束时高度 <= 0。
@@ -227,7 +227,7 @@ def svg_tunneling(out):
     lo = PLATE_Z - PLATE_T / 2 - BALL_H / 2
     hi = PLATE_Z + PLATE_T / 2 + BALL_H / 2
     v = math.sqrt(2 * G * (FALL_FROM - PLATE_Z))
-    f = fs.Figure("fig-3-2-tunneling", w, h, title="步长太大时，两步之间小球已经整个穿过了薄板",
+    f = fs.Figure("fig-3-3-tunneling", w, h, title="步长太大时，两步之间小球已经整个穿过了薄板",
                   subtitle="每个点是仿真器在一步结束时“看到”的小球高度；小球从左（高）向右（低）落下",
                   evidence="计算 · ch03 玩具模型，不是物理引擎",
                   alt=(f"两行散点。步长 1/60 秒时单步位移约 {v / 60:.2f} m，上一步在板上方、下一步已在板下方，没有一步落进检测窗口，"

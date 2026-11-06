@@ -71,7 +71,7 @@
 | 第 15950 局中，每一帧的 `action` 都等于下一帧的 `observation.state`（最大差值 0）。原因：RoboTwin 记录的关节值是驱动目标（见 R8） | 读取数据集 parquet 文件逐帧比较 | 2026-10-14 |
 | 第 15950 局的夹爪与关节时间线（第 1 章 3.7 节） | 同上，结合从头部相机视频截取的 6 个关键帧 | 2026-10-14 |
 | 第 15950 局右臂各关节在第 30→70、90→140 帧的变化量（第 2 章第 8 节必做第 2 关，答案在第 12 节） | 同上，读取 `observation.state` 第 8–14 维 | 2026-10-14 |
-| 两连杆正/逆运动学数值、单关节 PD 四种情形与 PID 对比（第 2 章第 4、5、10 节，图 2.3–2.5） | 运行 [`experiments/ch02_minimal_principles.py`](../experiments/ch02_minimal_principles.py)（仅 Python 标准库，无随机数） | 2026-10-14 |
+| 两连杆正/逆运动学数值、单关节 PD 四种情形与 PID 对比（第 2 章第 4、5、10 节，图 2.6–2.8、2.11） | 运行 [`experiments/ch02_minimal_principles.py`](../experiments/ch02_minimal_principles.py)（仅 Python 标准库，无随机数） | 2026-10-14 |
 | 在 Windows 11 上安装并首次启动 Isaac Sim 6.2.0 完整应用（官方 Windows 包，MD5 与下载页一致）：启动日志显示版本 6.2.0、“Isaac Sim Full App is loaded”、识别到显卡和驱动、0 条错误和 9 条无害警告；首次启动约 13.5 分钟（含着色器与扩展预热）；日志显示着色器缓存默认在 `%LOCALAPPDATA%\ov\cache\shaders`、上限 4000 MB，扩展数据在 `%LOCALAPPDATA%\ov\data`；官方兼容性检查器由学习者运行，**检查器面板上的逐项判定没有留下日志，Agent 未看到** | 学习者运行并确认；Agent 读取 Kit 启动日志核对 | 2026-10-15 |
 | 第 15950–15959 局（“把空杯放到杯垫上”）：10 局共 1741 帧，每局“动作[t] = 状态[t+1]”全部成立；第 0、1 帧关节值完全相同，第 1 帧的动作分成两种（6 局开始合拢右夹爪、4 局开始合拢左夹爪），之后 6 局用右手、4 局用左手；只用关节值、照抄最近一帧的策略，按帧随机切的验证误差 0.0040（种子 0；种子 1、2 为 0.0038、0.0035），留出两整局（均为左手局）为 0.0370，未把相邻帧泄漏与左右手组成两种因素分开（第 4 章第 2、7 节） | 从数据集 revision 1287871 的 `data/chunk-000/file-004.parquet` 导出为 [`experiments/data/ch04_place_empty_cup_15950-15959.csv`](../experiments/data/ch04_place_empty_cup_15950-15959.csv)，运行 [`experiments/ch04_demo_to_samples.py`](../experiments/ch04_demo_to_samples.py)（仅 Python 标准库，随机切分固定种子） | 2026-10-15 |
 | 数据集中任务描述同时含 “cup” 和 “coaster” 的局共 550 局、94,378 帧（第 4 章 2.1 节） | 读取数据集 `meta/episodes` 元数据统计 | 2026-10-15 |

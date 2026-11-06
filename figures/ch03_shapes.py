@@ -1,4 +1,4 @@
-"""图 3.4：同一圆环的外观、三角网格与单凸包。
+"""图 3.6：同一圆环的外观、三角网格与单凸包。
 
 程序化几何的透视示意，不是引擎运行截图。凸包取圆环外半圈曲面，加上下端面，
 封闭原有孔洞；仅用标准库生成。语义依据 Isaac Sim Fundamentals 的 Torus 例子。
@@ -83,7 +83,7 @@ def draw_object(f, vertices, faces, cx, cy, wire=False):
 
 
 def mesh_and_hull():
-    f = Figure('fig-3-4-mesh-convex-hull', 920, 440,
+    f = Figure('fig-3-6-mesh-convex-hull', 920, 440,
                title='一个凸包会把圆环的孔也包进去',
                subtitle='同一对象、同一视角：外观像什么，与碰撞时按什么形状计算，可以不同',
                evidence='计算 · 程序化圆环及其凸包，非引擎实测',
