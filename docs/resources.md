@@ -27,6 +27,9 @@
 | R42 | W. Pumacay 等, *THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation*, [arXiv:2402.08191](https://arxiv.org/abs/2402.08191)（v2） | 第 6 章与附录 C：14 个扰动因素（§III-B）：被操作物体与接收物体各自的颜色、纹理、大小，灯光颜色、桌面颜色、桌面纹理、干扰物、背景纹理、相机位姿，物体摩擦与质量；单因素相对下降 30–50%、叠加至少 75%（摘要，§V-A 确认为相对变化）；测试时分布不同于训练时（§III）；物体位置变化不计入 14 个因素（表 I 脚注） | 2026-10-16 读 v2 |
 | R43 | W. Zhao, J. Peña Queralta, T. Westerlund, *Sim-to-Real Transfer in Deep Reinforcement Learning for Robotics: a Survey*, IEEE SSCI 2020, [arXiv:2009.13303](https://arxiv.org/abs/2009.13303)（v2） | 第 6 章 6.3 节：虚实差距来自感知与执行的不匹配，以及仿真没覆盖的情况（§I、§II-B） | 2026-10-16 读 v2 HTML |
 | R44 | X. Li 等, *Evaluating Real-World Robot Manipulation Policies in Simulation*（SIMPLER）, [arXiv:2405.05941](https://arxiv.org/abs/2405.05941)（v1） | 第 6 章 6.3 节与附录 C：用相对表现检验仿真评测能否反映真机评测：两边成功率的 Pearson 相关与排名逆序指标 MMRV（§III-B）；所测任务上相关性强（§VI-B） | 2026-10-16 读 v1 HTML |
+| R51 | R. E. Kalman, *A New Approach to Linear Filtering and Prediction Problems*, Journal of Basic Engineering 82(1), 1960，[DOI 10.1115/1.3662552](https://doi.org/10.1115/1.3662552) | 第 7 章 3.4 节：卡尔曼估计的增益与方差更新 | 2026-11-06 经 Crossref 记录核对标题、期刊、年份与作者；未读原文，公式写法取自教材通行的一维形式 |
+| R52 | S. Thrun, W. Burgard, D. Fox, *Probabilistic Robotics*, MIT Press, 2005 | 第 7 章参考资料：机器人状态估计的教材 | 2026-11-06 经 Open Library 记录核对标题、年份、出版社与第一作者；未读正文 |
+| R53 | P. E. Hart, N. J. Nilsson, B. Raphael, *A Formal Basis for the Heuristic Determination of Minimum Cost Paths*, IEEE Transactions on Systems Science and Cybernetics 4(2), 1968，[DOI 10.1109/TSSC.1968.300136](https://doi.org/10.1109/TSSC.1968.300136) | 第 7 章参考资料：A* 搜索 | 2026-11-06 经 Crossref 记录核对标题、期刊、年份与作者；未读原文 |
 
 ## 平台与基准
 
@@ -78,6 +81,7 @@
 | 落体步长对比、薄板穿透（逐步检测与扫掠检测）、三种时钟的物理步数、单位陷阱、教学 URDF 的解析与正运动学（第 3 章第 2、3、7 节，图 3.2）；玩具模型，不是任何物理引擎 | 运行 [`experiments/ch03_sim_loop_minimal.py`](../experiments/ch03_sim_loop_minimal.py) 与 [`two_link_arm.urdf`](../experiments/assets/two_link_arm.urdf)（仅 Python 标准库，无随机数）；URDF 的正运动学与第 2 章脚本在 (30°, 45°) 上结果一致 | 2026-10-14 |
 | Isaac Sim 6.2.0 Franka 抓取放置：默认运行两次逐字相同；5 种改动各被哪一关拦下；循环 547 圈时仿真器时钟 9.167 秒（每圈一个物理步）（第 5 章） | 运行 [`experiments/ch05_pick_place_variants.py`](../experiments/ch05_pick_place_variants.py)，记录见 [`docs/experiments/ch05-pick-place-runs.md`](experiments/ch05-pick-place-runs.md) | 2026-10-16 |
 | Isaac Sim 6.2.0 Franka 抓取放置，只改方块初始位置：预实验 7×7 网格 20/49 成功；条件 A（x 0.40–0.60、y −0.25–0.25，种子 1）45/50；条件 B（x 0.25–0.75、y −0.45–0.45，种子 2）22/50；5 局重跑逐字相同；放宽时限的消融（第 6 章） | 运行 [`experiments/ch06_position_sweep.py`](../experiments/ch06_position_sweep.py) 调用第 5 章改写脚本；记录见 [`docs/experiments/ch06-position-sweep.md`](experiments/ch06-position-sweep.md) | 2026-10-16 |
+| 第 7 章能力台架（二维玩具世界）：8 种配置 × 3 种场景 × 200 局；全部具备 197–200/200，路径只规划一次在椅子被挪时 17/200，估计记得住但不更新在杯子被挪时 105/200，任务层不检查不重试在静态场景 143/200 而步骤走完 200/200；盲诊 A、B、C 各 100 局（种子 1001–1100）；估计器误差曲线 200 个种子平均（第 7 章，图 7.3、图 7.4） | `python3 -I experiments/ch07_capability_bench.py --episodes 200 --jobs 12 --csv experiments/data/ch07_capability_ablation.csv`，Python 3.10.12，仅标准库；汇总在 `experiments/data/ch07_capability_ablation.csv` | 2026-11-06 |
 
 ## 尚未核验，正文不作为结论
 
