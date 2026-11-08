@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
 <title id="t">记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次</title>
-<desc id="d">估计误差随时间变化的折线图。第 5 秒前：只看当前一帧约 0.25 米且不随时间变小；三条卡尔曼估计都降到 0.04 到 0.07 米，q 越大越高。第 5 秒杯子被挪走后误差都跳到约 1 米：q 为 0 的估计只缓慢下降，到第 10 秒仍约 0.6 米；q 为 1e-4 的约 3 秒降到 0.3 米；q 为 1e-3 的 3 秒内回到 0.08 米以内；只看当前一帧始终约 0.27 米。</desc>
+<desc id="d">估计误差随时间变化的折线图。第 5 秒前：只看当前一眼约 0.25 米且不随时间变小；三条累积估计都降到 0.04 到 0.07 米，遗忘越快越高。第 5 秒杯子被挪走后误差都跳到约 1 米：从不遗忘的估计只缓慢下降，到第 10 秒仍约 0.6 米；慢慢遗忘的约 3 秒降到 0.3 米；较快遗忘的 3 秒内回到 0.08 米以内；只看当前一眼始终约 0.27 米。</desc>
 <rect width="920" height="560" fill="#FFFFFF"/>
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">机器人在离杯子 1.5 m 处不动，第 5 s 杯子被挪走 1.2 m；纵轴是估计位置与真实位置的距离，200 个种子的平均</text>
@@ -32,13 +32,13 @@
 <text x="52.0" y="280.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 52.0 280.0)">估计误差（米）</text>
 <text x="454.0" y="146.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">杯子被挪走</text>
 <polyline points="96.0,526.0 128.0,526.0" fill="none" stroke="#E69F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">只看当前一帧</text>
-<polyline points="240.0,526.0 272.0,526.0" fill="none" stroke="#D55E00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="282.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">q = 0</text>
-<polyline points="346.0,526.0 378.0,526.0" fill="none" stroke="#0072B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="388.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">q = 1e-4</text>
-<polyline points="472.0,526.0 504.0,526.0" fill="none" stroke="#009E73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="514.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">q = 1e-3</text>
-<text x="24.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">q 是估计每一步“允许世界变化”的量：q 越小越相信过去，q = 0 就是只做平均、从不遗忘</text>
+<text x="138.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">只看当前一眼</text>
+<polyline points="250.0,526.0 282.0,526.0" fill="none" stroke="#D55E00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">从不遗忘</text>
+<polyline points="370.0,526.0 402.0,526.0" fill="none" stroke="#0072B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">慢慢遗忘</text>
+<polyline points="490.0,526.0 522.0,526.0" fill="none" stroke="#009E73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="532.0" y="531.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">较快遗忘</text>
+<text x="24.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">遗忘：每过一刻都承认杯子可能动了一点；越不遗忘，越相信过去的观察</text>
 <text x="900" y="535" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 玩具世界 · 200 个种子平均</text>
 </svg>

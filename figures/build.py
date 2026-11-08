@@ -22,6 +22,14 @@ import ch04_extra  # noqa: E402
 import ch05  # noqa: E402
 import ch06  # noqa: E402
 import ch07  # noqa: E402
+import ch08  # noqa: E402
+import ch09  # noqa: E402
+import ch10  # noqa: E402
+import ch11  # noqa: E402
+import ch12  # noqa: E402
+import ch13  # noqa: E402
+import ch14  # noqa: E402
+import ch15  # noqa: E402
 import roadmap  # noqa: E402
 
 DATA = ROOT / "experiments" / "data" / "ch06"
@@ -56,7 +64,7 @@ def scripts(out):
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "assets"
     out.mkdir(parents=True, exist_ok=True)
-    for mod in (roadmap, ch01, ch02, ch02_extra, ch03, ch03_shapes, ch04, ch04_extra, ch05, ch06, ch07):
+    for mod in (roadmap, ch01, ch02, ch02_extra, ch03, ch03_shapes, ch04, ch04_extra, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15):
         mod.build(out)
     scripts(out)
     print(f"已重画到 {out}")

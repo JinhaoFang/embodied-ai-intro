@@ -2,14 +2,15 @@
 
 用途：为 docs/chapters/ch07.md 提供数字；figures/ch07.py 调用本脚本的函数，绘制图 7.2（世界与一次运行）、图 7.3（拿掉一项能力后的成功率）、图 7.4（估计器在杯子被挪走后的误差）。
 重要边界：这是纯 Python 的玩具模型，不是 RoboTwin，不是任何真实机器人，也不是物理引擎。参数是本章为了让现象看得清楚而设定的，
-          结果说明“能力之间怎样依赖”，不说明任何真实系统的成功率大小。机器人自己的位置在有反馈时视为已知，定位问题留给第 8 章。
+          结果说明“能力之间怎样依赖”，不说明任何真实系统的成功率大小。机器人自己的位置在有反馈时视为已知；第 8 章替换物体测量，不模拟机器人定位。
 依赖：仅 Python 3 标准库（random、heapq、math、argparse、multiprocessing）；随机数由种子决定，结果可复现，与进程数无关。
 运行：python3 -I experiments/ch07_capability_bench.py                     （8 种配置 × 3 种场景，每格 100 局；单核约 40 秒，加 --jobs 8 约 10 秒）
       python3 -I experiments/ch07_capability_bench.py --episodes 200 --jobs 8 --csv experiments/data/ch07_capability_ablation.csv
       python3 -I experiments/ch07_capability_bench.py --one 全部具备 静态 --seed 3      （逐秒打印一局）
       python3 -I experiments/ch07_capability_bench.py --run est=single control=open --scenario 椅子被挪    （自选组合，可用的写法见错误提示）
+      python3 -I experiments/ch07_capability_bench.py --run control=open exec=perfect --episodes 200    （执行完全准确时，没有反馈的控制怎样）
       python3 -I experiments/ch07_capability_bench.py --estimators              （杯子被挪走后估计器的平均误差）
-      python3 -I experiments/ch07_capability_bench.py --blind [--reveal]        （第 7 章必做：三个只标了 A、B、C 的系统，每个都与“全部具备”有两处以内的差别；种子与上表不同）
+      python3 -I experiments/ch07_capability_bench.py --blind [--reveal]        （第 7 章必做：三个只标了 A、B、C 的系统，每个都与“全部具备”只差一项能力；种子与上表不同）
 输出：终端打印；--csv 写每个（配置，场景）的汇总。
 
 世界（单位：米、秒；步长 0.1 s，单局限时 45 s）：
@@ -31,8 +32,9 @@
   脚本（接近到位就抓，抓完直接运送，不检查、不重试）。
 - 运动规划：A*（栅格 0.25 m，障碍膨胀到 0.9 m）；直线（不绕障）。重新规划：地图变化或目标移动超过 0.5 m 时重算；关掉后路径只在进入这一段时算一次，
   只把终点跟着估计移动。
-- 控制：有反馈（每步向下一个路点按位置误差修正）；无反馈（按规划好的速度序列回放，机器人按“命令走到了哪里”推算自己的位置；真实速度比命令多一个
-  每局固定的比例误差 0.9–1.1 和约 3° 的朝向偏差，再加每步 0.01 m 的随机滑移）。
+- 执行模型：所有配置使用相同的速度比例误差 0.9–1.1、每局固定的朝向偏差（标准差 3°）和每步 0.01 m 的随机滑移。
+  控制只切换位置反馈：有反馈时每步按实际位置修正；无反馈时回放规划速度，并按命令积分位置。相同种子的执行参数和逐步噪声相同。
+- 执行（第 7 章“执行”一环的对照）：exec=perfect 把速度比例误差、朝向偏差与滑移全部置零，表示身体完全照命令运动；随机数照常抽取，其余条件不变。
 - 结果检查不是降级项：每局同时记“全部步骤走完”和“杯子真的在杯垫上”，两者的差就是只看动作是否做完会误判多少。
 """
 
@@ -84,14 +86,14 @@ TRACK_DIST = 1.5
 TRACK_STEPS = 100
 TRACK_JUMP_STEP = 50
 
-FULL = dict(est="kalman", planner="fsm", motion="astar", replan=True, control="closed")
+FULL = dict(est="kalman", planner="fsm", motion="astar", replan=True, control="closed", exec="noisy")
 CHOICES = dict(est=["oracle", "single", "kalman0", "kalman"], planner=["fsm", "script"], motion=["astar", "straight"],
-               replan=["True", "False"], control=["closed", "open"])
+               replan=["True", "False"], control=["closed", "open"], exec=["noisy", "perfect"])
 CONFIGS = [
     ("全部具备", {}),
     ("估计读真值", dict(est="oracle")),
     ("估计只看当前一帧", dict(est="single")),
-    ("估计记得住但不更新", dict(est="kalman0")),
+    ("估计不遗忘旧信息", dict(est="kalman0")),
     ("任务层不检查不重试", dict(planner="script")),
     ("路径直线不绕障", dict(motion="straight")),
     ("路径只规划一次", dict(replan=False)),
@@ -330,13 +332,17 @@ def jump_target(cup, angle, chairs):
     return cup
 
 
-def run_episode(seed, scenario, overrides, trace=None):
+def run_episode(seed, scenario, overrides, trace=None, hooks=None):
     cfg = dict(FULL)
     cfg.update(overrides)
+    hooks = hooks or {}
+    sense = hooks.get("sense", sense_cup)
     rng = random.Random(seed)
     world = sample_world(rng)
     scale = rng.uniform(*SCALE_RANGE)
     heading = rng.gauss(0, HEADING_SIGMA)
+    if cfg["exec"] == "perfect":
+        scale, heading = 1.0, 0.0
     jump_angle = rng.uniform(0, 2 * math.pi)
     sense_rng = random.Random(seed * 7919 + 13)
     act_rng = random.Random(seed * 104729 + 29)
@@ -347,7 +353,7 @@ def run_episode(seed, scenario, overrides, trace=None):
     chair_map = list(chairs)
     robot = belief = START
     holding = carried = False
-    est_model = make_estimator(cfg["est"])
+    est_model = hooks["estimator"](random.Random(seed * 31 + 7)) if "estimator" in hooks else make_estimator(cfg["est"])
     est, std = CUP_PRIOR, PRIOR_SIGMA
     mode = "approach"
     path = path_goal = cmd_queue = None
@@ -367,7 +373,7 @@ def run_episode(seed, scenario, overrides, trace=None):
         if scenario == "杯子被挪" and abs(t - CUP_T) < DT / 2 and not holding:
             cup = jump_target(cup, jump_angle, chairs)
 
-        z, sigma = sense_cup(robot, cup, chairs, sense_rng)
+        z, sigma = sense(robot, cup, chairs, sense_rng)
         est, std = est_model.update(z, sigma, cup)
         for i, c in enumerate(chairs):
             if cfg["est"] == "oracle":
@@ -428,12 +434,14 @@ def run_episode(seed, scenario, overrides, trace=None):
                 holding = dist(robot, cup) <= ARM_REACH and dist(grasp_est, cup) <= GRIP_TOL and grasp_rng.random() > P_SLIP
                 mode = "carry" if (cfg["planner"] == "script" or holding) else "approach"
                 path = None
+                if hasattr(est_model, "on_grasp"):
+                    est_model.on_grasp(grasp_est, cup)
 
         noise = (act_rng.gauss(0, SLIP_SIGMA / DT), act_rng.gauss(0, SLIP_SIGMA / DT))
+        if cfg["exec"] == "perfect":
+            noise = (0.0, 0.0)
         if v_cmd == (0.0, 0.0):
             actual = (0.0, 0.0)
-        elif cfg["control"] == "closed":
-            actual = (v_cmd[0] + noise[0], v_cmd[1] + noise[1])
         else:
             ca, sa = math.cos(heading), math.sin(heading)
             actual = (scale * (ca * v_cmd[0] - sa * v_cmd[1]) + noise[0], scale * (sa * v_cmd[0] + ca * v_cmd[1]) + noise[1])
@@ -576,7 +584,7 @@ def print_tracks(tracks):
 
 
 def blind(reveal, episodes, jobs):
-    hidden = [dict(est="single", planner="script"), dict(replan=False, est="kalman0"), dict(est="oracle", planner="script")]
+    hidden = [dict(replan=False), dict(est="kalman0"), dict(planner="script")]
     labels = ["A", "B", "C"]
     seeds = list(range(1001, 1001 + episodes))
     tasks = [(ov, sc, seeds) for ov in hidden for sc in SCENARIOS]

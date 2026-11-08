@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">档宽要小于容差的两倍，手才停得进去：容差越小，需要的档数越多</title>
+<desc id="d">两条曲线，横轴是档数 4 到 256（对数刻度）。容差 1 毫米时，16 档成功 78%，32 档起 100%；容差 0.25 毫米时，64 档 75%，128 档 91%，256 档 98%。竖虚线标出按档宽算出的最少档数 20 和 80。</desc>
+<rect width="920" height="500" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">档宽要小于容差的两倍，手才停得进去：容差越小，需要的档数越多</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">一维玩具：每步移动范围 ±20 mm 等宽分档，读真值、有反馈；每点 200 局，纵轴是最终离目标不超过容差的比例</text>
+<path d="M96.0,410.0 L796.0,410.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="414.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">0%</text>
+<path d="M96.0,337.5 L796.0,337.5" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="341.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">25%</text>
+<path d="M96.0,265.0 L796.0,265.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">50%</text>
+<path d="M96.0,192.5 L796.0,192.5" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="196.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">75%</text>
+<path d="M96.0,120.0 L796.0,120.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">100%</text>
+<text x="117.9" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">4</text>
+<text x="227.2" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">8</text>
+<text x="336.6" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">16</text>
+<text x="446.0" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">32</text>
+<text x="555.4" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">64</text>
+<text x="664.8" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">128</text>
+<text x="774.1" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">256</text>
+<path d="M96.0,120.0 L96.0,410.0 L796.0,410.0" fill="none" stroke="#8C959F" stroke-width="1"/>
+<polyline points="371.8,120.0 371.8,410.0" fill="none" stroke="#0072B2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="117.9,353.4 227.2,291.1 336.6,185.2 446.0,120.0 555.4,120.0 664.8,120.0 774.1,120.0" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="590.6,120.0 590.6,410.0" fill="none" stroke="#E69F00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="117.9,394.1 227.2,386.8 336.6,362.1 446.0,296.9 555.4,193.9 664.8,146.1 774.1,125.8" fill="none" stroke="#E69F00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446.0" y="452.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">每个动作维度的档数 N（对数刻度）</text>
+<text x="52.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 52.0 265.0)">停进容差的比例</text>
+<text x="375.8" y="398.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#0072B2" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N = 20 ÷ 1 = 20</text>
+<circle cx="117.9" cy="353.4" r="5" fill="#0072B2"/>
+<circle cx="227.2" cy="291.1" r="5" fill="#0072B2"/>
+<circle cx="336.6" cy="185.2" r="5" fill="#0072B2"/>
+<circle cx="446.0" cy="120.0" r="5" fill="#0072B2"/>
+<circle cx="555.4" cy="120.0" r="5" fill="#0072B2"/>
+<circle cx="664.8" cy="120.0" r="5" fill="#0072B2"/>
+<circle cx="774.1" cy="120.0" r="5" fill="#0072B2"/>
+<text x="594.6" y="378.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#E69F00" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N = 20 ÷ 0.25 = 80</text>
+<circle cx="117.9" cy="394.1" r="5" fill="#E69F00"/>
+<circle cx="227.2" cy="386.8" r="5" fill="#E69F00"/>
+<circle cx="336.6" cy="362.1" r="5" fill="#E69F00"/>
+<circle cx="446.0" cy="296.9" r="5" fill="#E69F00"/>
+<circle cx="555.4" cy="193.9" r="5" fill="#E69F00"/>
+<circle cx="664.8" cy="146.1" r="5" fill="#E69F00"/>
+<circle cx="774.1" cy="125.8" r="5" fill="#E69F00"/>
+<polyline points="96.0,466.0 128.0,466.0" fill="none" stroke="#0072B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138.0" y="471.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">容差 1 mm</text>
+<polyline points="260.0,466.0 292.0,466.0" fill="none" stroke="#E69F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302.0" y="471.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">容差 0.25 mm</text>
+<text x="900" y="475" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 一维量化玩具 · 每点 200 局</text>
+</svg>

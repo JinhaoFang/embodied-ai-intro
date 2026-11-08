@@ -109,9 +109,21 @@ def load_matrix():
     return matrix
 
 
+ROW_LABELS = {
+    "全部具备": "全部具备",
+    "估计只看当前一帧": "估计：只看当前一眼",
+    "估计不遗忘旧信息": "估计：从不忘旧印象",
+    "任务层不检查不重试": "任务：不检查、不重试",
+    "路径直线不绕障": "运动规划：走直线",
+    "路径只规划一次": "运动规划：只规划一次",
+    "控制没有位置反馈": "控制：不看自己在哪",
+}
+TRACK_LABELS = {"只看当前一帧": "只看当前一眼", "q = 0": "从不遗忘", "q = 1e-4": "慢慢遗忘", "q = 1e-3": "较快遗忘"}
+
+
 def matrix_figure():
     matrix = load_matrix()
-    names = [n for n, _ in bench.CONFIGS]
+    names = list(ROW_LABELS)
     W = 920
     row_h, top = 50, 148
     H = top + row_h * len(names) + 56
@@ -119,9 +131,9 @@ def matrix_figure():
                title="拿掉一项能力：有的在静态场景就崩，有的要换个场景才露出来",
                subtitle=f"成功率，每格 {EPISODES} 局；条的长度是真正把杯子放到杯垫上的比例，小字是主要失败方式或代价",
                evidence=f"计算 · 玩具世界 · 每格 {EPISODES} 局",
-               alt=("八种配置在三种场景下的成功率。全部具备与估计读真值三种场景都接近 100%。路径直线不绕障几乎全部撞椅子。"
-                    "路径只规划一次在静态和杯子被挪时约 96%，椅子被挪时只有 8%。估计记得住但不更新在杯子被挪时降到约 52%。"
-                    "任务层不检查不重试在静态约 72%，步骤走完却是 100%。估计只看当前一帧约 96%，但每局平均抓取约 4.6 次。控制没有位置反馈只有约两成。"))
+               alt=("全部具备与六种降级在三种场景下的成功率。全部具备完成绝大多数任务，走直线几乎都撞椅子。"
+                    "只规划一次在椅子被挪时大幅退化，从不忘旧印象在杯子被挪时大量超时。"
+                    "任务层不检查时，步骤走完率远高于真实成功率；只看当前一眼需要更多抓取；不看自己在哪只有约两成成功。"))
     label_x, col_x0, col_w = 24, 292, 204
     bar_w = 130
     heads = [("静态", "没有变化"), ("椅子被挪", "第 6 s，挪到正前方"), ("杯子被挪", "第 13 s，挪走 1.2 m")]
@@ -132,9 +144,9 @@ def matrix_figure():
     f.back.append(f'<path d="M{label_x},{top - 8} L{W - 24},{top - 8}" stroke="{RULE}" stroke-width="1"/>')
     for i, name in enumerate(names):
         y = top + i * row_h
-        if i == 2:
+        if i == 1:
             f.back.append(f'<path d="M{label_x},{y - 4} L{W - 24},{y - 4}" stroke="{RULE}" stroke-width="1"/>')
-        f.text(label_x, y + 24, name, 14, INK)
+        f.text(label_x, y + 24, ROW_LABELS[name], 14, INK)
         for j, sc in enumerate(bench.SCENARIOS):
             m = matrix[(name, sc)]
             x = col_x0 + j * col_w
@@ -169,9 +181,9 @@ def estimator_figure():
                title="记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次",
                subtitle=f"机器人在离杯子 {bench.TRACK_DIST} m 处不动，第 5 s 杯子被挪走 {bench.CUP_JUMP} m；纵轴是估计位置与真实位置的距离，{EPISODES} 个种子的平均",
                evidence=f"计算 · 玩具世界 · {EPISODES} 个种子平均",
-               alt=("估计误差随时间变化的折线图。第 5 秒前：只看当前一帧约 0.25 米且不随时间变小；三条卡尔曼估计都降到 0.04 到 0.07 米，q 越大越高。"
-                    "第 5 秒杯子被挪走后误差都跳到约 1 米：q 为 0 的估计只缓慢下降，到第 10 秒仍约 0.6 米；q 为 1e-4 的约 3 秒降到 0.3 米；"
-                    "q 为 1e-3 的 3 秒内回到 0.08 米以内；只看当前一帧始终约 0.27 米。"))
+               alt=("估计误差随时间变化的折线图。第 5 秒前：只看当前一眼约 0.25 米且不随时间变小；三条累积估计都降到 0.04 到 0.07 米，遗忘越快越高。"
+                    "第 5 秒杯子被挪走后误差都跳到约 1 米：从不遗忘的估计只缓慢下降，到第 10 秒仍约 0.6 米；慢慢遗忘的约 3 秒降到 0.3 米；"
+                    "较快遗忘的 3 秒内回到 0.08 米以内；只看当前一眼始终约 0.27 米。"))
     left, top, pw, ph = 96, 130, 700, 300
     steps = bench.TRACK_STEPS
     P = f.axes(left, top, pw, ph, (0, steps / 10), (0, 1.3), [0, 2, 4, 5, 6, 8, 10], [0, 0.25, 0.5, 0.75, 1.0],
@@ -182,9 +194,9 @@ def estimator_figure():
     colors = {"只看当前一帧": ORANGE, "q = 0": VERMILION, "q = 1e-4": BLUE, "q = 1e-3": GREEN}
     for name, series in tracks.items():
         f.polyline([P(k / 10, v) for k, v in enumerate(series)], colors[name], 3)
-    for x, (name, c) in zip([96, 240, 346, 472], colors.items()):
-        f.series_key(x, H - 30, c, name, width=4)
-    f.text(24, 100, "q 是估计每一步“允许世界变化”的量：q 越小越相信过去，q = 0 就是只做平均、从不遗忘", 13, INK_2)
+    for x, (name, c) in zip([96, 250, 370, 490], colors.items()):
+        f.series_key(x, H - 30, c, TRACK_LABELS[name], width=4)
+    f.text(24, 100, "遗忘：每过一刻都承认杯子可能动了一点；越不遗忘，越相信过去的观察", 13, INK_2)
     return f
 
 

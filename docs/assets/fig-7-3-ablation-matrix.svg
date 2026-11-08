@@ -1,61 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 604" width="920" height="604" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 554" width="920" height="554" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
 <title id="t">拿掉一项能力：有的在静态场景就崩，有的要换个场景才露出来</title>
-<desc id="d">八种配置在三种场景下的成功率。全部具备与估计读真值三种场景都接近 100%。路径直线不绕障几乎全部撞椅子。路径只规划一次在静态和杯子被挪时约 96%，椅子被挪时只有 8%。估计记得住但不更新在杯子被挪时降到约 52%。任务层不检查不重试在静态约 72%，步骤走完却是 100%。估计只看当前一帧约 96%，但每局平均抓取约 4.6 次。控制没有位置反馈只有约两成。</desc>
-<rect width="920" height="604" fill="#FFFFFF"/>
+<desc id="d">全部具备与六种降级在三种场景下的成功率。全部具备完成绝大多数任务，走直线几乎都撞椅子。只规划一次在椅子被挪时大幅退化，从不忘旧印象在杯子被挪时大量超时。任务层不检查时，步骤走完率远高于真实成功率；只看当前一眼需要更多抓取；不看自己在哪只有约两成成功。</desc>
+<rect width="920" height="554" fill="#FFFFFF"/>
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">拿掉一项能力：有的在静态场景就崩，有的要换个场景才露出来</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">成功率，每格 200 局；条的长度是真正把杯子放到杯垫上的比例，小字是主要失败方式或代价</text>
 <path d="M24,140 L896,140" stroke="#D0D7DE" stroke-width="1"/>
-<path d="M24,244 L896,244" stroke="#D0D7DE" stroke-width="1"/>
+<path d="M24,194 L896,194" stroke="#D0D7DE" stroke-width="1"/>
 <rect x="292" y="156" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="156" width="130.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="292" y="156" width="126.1" height="16" rx="3" fill="#0072B2"/>
 <rect x="496" y="156" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="156" width="128.1" height="16" rx="3" fill="#0072B2"/>
+<rect x="496" y="156" width="125.5" height="16" rx="3" fill="#0072B2"/>
 <rect x="700" y="156" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="156" width="130.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="700" y="156" width="126.8" height="16" rx="3" fill="#0072B2"/>
 <rect x="292" y="206" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="206" width="129.3" height="16" rx="3" fill="#0072B2"/>
+<rect x="292" y="206" width="122.2" height="16" rx="3" fill="#0072B2"/>
 <rect x="496" y="206" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="206" width="130.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="496" y="206" width="117.0" height="16" rx="3" fill="#0072B2"/>
 <rect x="700" y="206" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="206" width="129.3" height="16" rx="3" fill="#0072B2"/>
+<rect x="700" y="206" width="121.6" height="16" rx="3" fill="#0072B2"/>
 <rect x="292" y="256" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
 <rect x="292" y="256" width="125.5" height="16" rx="3" fill="#0072B2"/>
 <rect x="496" y="256" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="256" width="126.1" height="16" rx="3" fill="#0072B2"/>
+<rect x="496" y="256" width="125.5" height="16" rx="3" fill="#0072B2"/>
 <rect x="700" y="256" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="256" width="126.1" height="16" rx="3" fill="#0072B2"/>
+<rect x="700" y="256" width="69.5" height="16" rx="3" fill="#D55E00"/>
 <rect x="292" y="306" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="306" width="130.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="292" y="306" width="88.4" height="16" rx="3" fill="#D55E00"/>
 <rect x="496" y="306" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="306" width="128.1" height="16" rx="3" fill="#0072B2"/>
+<rect x="496" y="306" width="97.5" height="16" rx="3" fill="#D55E00"/>
 <rect x="700" y="306" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="306" width="68.2" height="16" rx="3" fill="#D55E00"/>
+<rect x="700" y="306" width="39.6" height="16" rx="3" fill="#D55E00"/>
 <rect x="292" y="356" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="356" width="93.0" height="16" rx="3" fill="#D55E00"/>
+<rect x="292" y="356" width="3.9" height="16" rx="3" fill="#D55E00"/>
 <rect x="496" y="356" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="356" width="95.5" height="16" rx="3" fill="#D55E00"/>
 <rect x="700" y="356" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="356" width="37.0" height="16" rx="3" fill="#D55E00"/>
+<rect x="700" y="356" width="3.2" height="16" rx="3" fill="#D55E00"/>
 <rect x="292" y="406" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="406" width="3.9" height="16" rx="3" fill="#D55E00"/>
+<rect x="292" y="406" width="114.4" height="16" rx="3" fill="#D55E00"/>
 <rect x="496" y="406" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="496" y="406" width="9.1" height="16" rx="3" fill="#D55E00"/>
 <rect x="700" y="406" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="406" width="4.6" height="16" rx="3" fill="#D55E00"/>
+<rect x="700" y="406" width="115.7" height="16" rx="3" fill="#D55E00"/>
 <rect x="292" y="456" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="456" width="124.8" height="16" rx="3" fill="#0072B2"/>
+<rect x="292" y="456" width="22.8" height="16" rx="3" fill="#D55E00"/>
 <rect x="496" y="456" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="456" width="11.1" height="16" rx="3" fill="#D55E00"/>
+<rect x="496" y="456" width="16.9" height="16" rx="3" fill="#D55E00"/>
 <rect x="700" y="456" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="456" width="124.8" height="16" rx="3" fill="#0072B2"/>
-<rect x="292" y="506" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="292" y="506" width="22.8" height="16" rx="3" fill="#D55E00"/>
-<rect x="496" y="506" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="496" y="506" width="16.9" height="16" rx="3" fill="#D55E00"/>
-<rect x="700" y="506" width="130" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-<rect x="700" y="506" width="20.8" height="16" rx="3" fill="#D55E00"/>
-<rect x="24" y="570" width="26" height="14" rx="3" fill="#0072B2"/>
-<rect x="178" y="570" width="26" height="14" rx="3" fill="#D55E00"/>
+<rect x="700" y="456" width="20.8" height="16" rx="3" fill="#D55E00"/>
+<rect x="24" y="520" width="26" height="14" rx="3" fill="#0072B2"/>
+<rect x="178" y="520" width="26" height="14" rx="3" fill="#D55E00"/>
 <text x="292.0" y="110.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">静态</text>
 <text x="292.0" y="130.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">没有变化</text>
 <text x="496.0" y="110.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">椅子被挪</text>
@@ -63,52 +57,50 @@
 <text x="700.0" y="110.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">杯子被挪</text>
 <text x="700.0" y="130.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">第 13 s，挪走 1.2 m</text>
 <text x="24.0" y="172.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">全部具备</text>
-<text x="430.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="634.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">98%</text>
-<text x="838.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="24.0" y="222.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">估计读真值</text>
-<text x="430.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="634.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="838.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="24.0" y="272.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">估计只看当前一帧</text>
+<text x="430.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">97%</text>
+<text x="634.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">96%</text>
+<text x="838.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">98%</text>
+<text x="24.0" y="222.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">估计：只看当前一眼</text>
+<text x="430.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">94%</text>
+<text x="292.0" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 4.7 次</text>
+<text x="634.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">90%</text>
+<text x="496.0" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 5.2 次</text>
+<text x="838.0" y="219.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">94%</text>
+<text x="700.0" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 4.8 次</text>
+<text x="24.0" y="272.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">估计：从不忘旧印象</text>
 <text x="430.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">96%</text>
-<text x="292.0" y="290.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 4.6 次</text>
-<text x="634.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">97%</text>
-<text x="496.0" y="290.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 4.5 次</text>
-<text x="838.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">97%</text>
-<text x="700.0" y="290.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均抓取 4.8 次</text>
-<text x="24.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">估计记得住但不更新</text>
-<text x="430.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
-<text x="634.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">98%</text>
-<text x="838.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">52%</text>
-<text x="700.0" y="340.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">超时 95/200，平均抓取 11.5 次</text>
-<text x="24.0" y="372.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">任务层不检查不重试</text>
-<text x="430.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">72%</text>
-<text x="292.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 100%</text>
-<text x="634.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">74%</text>
-<text x="496.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 98%</text>
-<text x="838.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">28%</text>
-<text x="700.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 100%</text>
-<text x="24.0" y="422.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">路径直线不绕障</text>
-<text x="430.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">3%</text>
-<text x="292.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 194/200</text>
-<text x="634.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
-<text x="496.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 200/200</text>
-<text x="838.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">4%</text>
-<text x="700.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 193/200</text>
-<text x="24.0" y="472.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">路径只规划一次</text>
-<text x="430.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">96%</text>
-<text x="634.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">8%</text>
-<text x="496.0" y="490.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 183/200</text>
-<text x="838.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">96%</text>
-<text x="24.0" y="522.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">控制没有位置反馈</text>
-<text x="430.0" y="519.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">18%</text>
-<text x="292.0" y="540.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 95/200，平均抓取 9.4 次</text>
-<text x="634.0" y="519.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">13%</text>
-<text x="496.0" y="540.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 117/200，平均抓取 7.2 次</text>
-<text x="838.0" y="519.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">16%</text>
-<text x="700.0" y="540.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 91/200，平均抓取 10.6 次</text>
-<text x="58.0" y="582.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 ≥ 90%</text>
-<text x="212.0" y="582.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 &lt; 90%</text>
-<text x="900" y="579" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 玩具世界 · 每格 200 局</text>
+<text x="634.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">96%</text>
+<text x="838.0" y="269.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">54%</text>
+<text x="700.0" y="290.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">超时 88/200，平均抓取 10.9 次</text>
+<text x="24.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">任务：不检查、不重试</text>
+<text x="430.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">68%</text>
+<text x="292.0" y="340.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 97%</text>
+<text x="634.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">75%</text>
+<text x="496.0" y="340.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 98%</text>
+<text x="838.0" y="319.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">30%</text>
+<text x="700.0" y="340.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完 97%</text>
+<text x="24.0" y="372.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">运动规划：走直线</text>
+<text x="430.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">3%</text>
+<text x="292.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 194/200</text>
+<text x="634.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="496.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 200/200</text>
+<text x="838.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">2%</text>
+<text x="700.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 195/200</text>
+<text x="24.0" y="422.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">运动规划：只规划一次</text>
+<text x="430.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">88%</text>
+<text x="292.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 24/200</text>
+<text x="634.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">7%</text>
+<text x="496.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 186/200</text>
+<text x="838.0" y="419.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">89%</text>
+<text x="700.0" y="440.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 22/200</text>
+<text x="24.0" y="472.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">控制：不看自己在哪</text>
+<text x="430.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">18%</text>
+<text x="292.0" y="490.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 95/200，平均抓取 9.4 次</text>
+<text x="634.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">13%</text>
+<text x="496.0" y="490.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 117/200，平均抓取 7.2 次</text>
+<text x="838.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">16%</text>
+<text x="700.0" y="490.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">撞上椅子 91/200，平均抓取 10.6 次</text>
+<text x="58.0" y="532.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 ≥ 90%</text>
+<text x="212.0" y="532.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 &lt; 90%</text>
+<text x="900" y="529" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 玩具世界 · 每格 200 局</text>
 </svg>

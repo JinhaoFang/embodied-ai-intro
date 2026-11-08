@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">像素只给一条射线：落到已知高度的地面，才得到位置</title>
+<desc id="d">侧视图。相机在地面上方 0.6 米，光轴水平。三条射线从相机落到地面：5 米处的点在画面里比光轴低 86 像素，3 米处低 143.5 像素，1.79 米处低 240 像素，正好是画面下边缘。比 1.79 米更近的地面落在画面下方，是看不见的盲区。图下给出投影与反投影公式和一个手算例子。</desc>
+<rect width="920" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">像素只给一条射线：落到已知高度的地面，才得到位置</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">侧视；相机高 H = 0.6 m、水平朝前；焦距 f = 717 px（RoboTwin Large_D435：垂直视场 37°，640 × 480）</text>
+<rect x="70.0" y="270.0" width="269.0" height="14" fill="#F9E8DB"/>
+<polyline points="70.0,270.0 850.0,270.0" fill="none" stroke="#57606A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="70.0,180.0 850.0,180.0" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="70.0,180.0 70.0,270.0" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="70.0,180.0 820.0,270.0" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="70.0,180.0 520.0,270.0" fill="none" stroke="#009E73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="70.0,180.0 339.0,270.0" fill="none" stroke="#D55E00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="856.0" y="275.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">地面</text>
+<text x="856.0" y="185.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">光轴</text>
+<circle cx="70.0" cy="180.0" r="8" fill="#1F2328"/>
+<text x="64.0" y="166.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="end">相机</text>
+<text x="60.0" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">H = 0.6 m</text>
+<circle cx="820.0" cy="270.0" r="6" fill="#0072B2"/>
+<text x="820.0" y="304.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">X = 5 m</text>
+<text x="820.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">比光轴低 86 px</text>
+<circle cx="520.0" cy="270.0" r="6" fill="#009E73"/>
+<text x="520.0" y="304.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">X = 3 m</text>
+<text x="520.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">比光轴低 143.5 px</text>
+<circle cx="339.0" cy="270.0" r="6" fill="#D55E00"/>
+<text x="339.0" y="304.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="middle">X = 1.79 m</text>
+<text x="339.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">比光轴低 240 px：画面下边缘</text>
+<text x="204.5" y="256.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">盲区</text>
+<text x="204.5" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">看不见</text>
+<text x="24.0" y="400.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">投影（地面点 → 像素）：u = cx − f·Y / X，　v = cy + f·H / X</text>
+<text x="24.0" y="428.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">反投影（像素 + 已知高度 → 地面点）：X = f·H / (v − cy)，　Y = −(u − cx)·X / f</text>
+<text x="24.0" y="462.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">例：X = 3 m、Y = 0.3 m → 像素 (u, v) = (248.3, 383.5) → 反投影回 (3.000, 0.300) m</text>
+<text x="24.0" y="490.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">盲区边界：v − cy 最大为画面半高 240 px，所以 X 小于 f·H / 240 = 1.79 m 的地面点落在画面外</text>
+<text x="900" y="535" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 针孔模型</text>
+</svg>

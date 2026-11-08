@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">补上偏离状态的专家标注，成功率回到专家水平；动作块越长，越久不看位置，越容易偏</title>
+<desc id="d">左图：DAgger 第 0 轮成功率 88%，第 1 轮升到 99%，之后保持 98% 到 99%，虚线是专家的 98%。右图：动作块长 1 和 2 时 88%，4 时 83%，8 时 66%，16 时 51%。</desc>
+<rect width="920" height="500" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">补上偏离状态的专家标注，成功率回到专家水平；动作块越长，越久不看位置，越容易偏</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每点 200 局；左：DAgger 每轮用当前策略跑 20 局并请专家标注；右：照抄策略一次连续执行 n 步</text>
+<path d="M96.0,390.0 L416.0,390.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="394.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">0%</text>
+<path d="M96.0,325.0 L416.0,325.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="329.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">25%</text>
+<path d="M96.0,260.0 L416.0,260.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">50%</text>
+<path d="M96.0,195.0 L416.0,195.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="199.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">75%</text>
+<path d="M96.0,130.0 L416.0,130.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="134.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">100%</text>
+<text x="122.7" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0</text>
+<text x="189.3" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">1</text>
+<text x="256.0" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">2</text>
+<text x="322.7" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">3</text>
+<text x="389.3" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">4</text>
+<path d="M96.0,130.0 L96.0,390.0 L416.0,390.0" fill="none" stroke="#8C959F" stroke-width="1"/>
+<path d="M540.0,390.0 L860.0,390.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="532.0" y="394.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">0%</text>
+<path d="M540.0,325.0 L860.0,325.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="532.0" y="329.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">25%</text>
+<path d="M540.0,260.0 L860.0,260.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="532.0" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">50%</text>
+<path d="M540.0,195.0 L860.0,195.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="532.0" y="199.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">75%</text>
+<path d="M540.0,130.0 L860.0,130.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="532.0" y="134.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">100%</text>
+<text x="566.7" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">1</text>
+<text x="633.3" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">2</text>
+<text x="700.0" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">4</text>
+<text x="766.7" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">8</text>
+<text x="833.3" y="410.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">16</text>
+<path d="M540.0,130.0 L540.0,390.0 L860.0,390.0" fill="none" stroke="#8C959F" stroke-width="1"/>
+<polyline points="96.0,135.2 416.0,135.2" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="122.7,162.5 189.3,132.6 256.0,133.9 322.7,132.6 389.3,132.6" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="566.7,162.5 633.3,161.2 700.0,174.2 766.7,219.7 833.3,257.4" fill="none" stroke="#E69F00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256.0" y="432.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">DAgger 轮数</text>
+<text x="52.0" y="260.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 52.0 260.0)">成功率</text>
+<text x="416.0" y="153.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">专家 98%</text>
+<circle cx="122.7" cy="162.5" r="5" fill="#0072B2"/>
+<text x="122.7" y="150.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">88%</text>
+<circle cx="189.3" cy="132.6" r="5" fill="#0072B2"/>
+<text x="189.3" y="120.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">99%</text>
+<circle cx="256.0" cy="133.9" r="5" fill="#0072B2"/>
+<text x="256.0" y="121.9" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">98%</text>
+<circle cx="322.7" cy="132.6" r="5" fill="#0072B2"/>
+<text x="322.7" y="120.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">99%</text>
+<circle cx="389.3" cy="132.6" r="5" fill="#0072B2"/>
+<text x="389.3" y="120.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">99%</text>
+<text x="700.0" y="432.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">动作块长度 n（步）</text>
+<text x="496.0" y="260.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 496.0 260.0)">成功率</text>
+<circle cx="566.7" cy="162.5" r="5" fill="#E69F00"/>
+<text x="566.7" y="150.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">88%</text>
+<circle cx="633.3" cy="161.2" r="5" fill="#E69F00"/>
+<text x="633.3" y="149.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">88%</text>
+<circle cx="700.0" cy="174.2" r="5" fill="#E69F00"/>
+<text x="700.0" y="162.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">83%</text>
+<circle cx="766.7" cy="219.7" r="5" fill="#E69F00"/>
+<text x="766.7" y="207.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">66%</text>
+<circle cx="833.3" cy="257.4" r="5" fill="#E69F00"/>
+<text x="833.3" y="245.4" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle">51%</text>
+<text x="24.0" y="476.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">本玩具只建模了动作块的代价；它减少查询次数的好处来自 ACT 论文的论证，这里没有复现</text>
+<text x="900" y="475" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 二维点机器人玩具模型 · 每点 200 局</text>
+</svg>

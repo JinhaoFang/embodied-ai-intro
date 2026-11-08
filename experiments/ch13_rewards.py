@@ -1,0 +1,165 @@
+"""第 13 章最小实验：从交互学。网格世界里，机器人要走到杯子所在的格子并拿起杯子；用表格式 Q 学习比较三种奖励。
+
+用途：为 docs/chapters/ch13.md 提供数字；figures/ch13.py 调用本脚本的函数，绘制图 13.2（三种奖励下的学习曲线）。
+重要边界：这是纯 Python 的表格式玩具模型，不是 Isaac Lab、PPO 或任何深度强化学习，也不是真实机器人。数字说明奖励怎样塑造行为，
+          不说明任何真实任务需要的训练量。
+依赖：仅 Python 3 标准库；随机数由种子决定，结果可复现。
+运行：python3 -I experiments/ch13_rewards.py                           （三种奖励 × 5 个训练预算，每格 50 个种子）
+      python3 -I experiments/ch13_rewards.py --csv experiments/data/ch13_rewards.csv
+      python3 -I experiments/ch13_rewards.py --chain                   （三状态链的贝尔曼方程手算核对）
+      python3 -I experiments/ch13_rewards.py --blind [--reveal]        （第 13 章必做：三个只标 A、B、C 的训练结果）
+输出：终端打印；--csv 写每个（奖励，训练局数）的汇总。
+
+世界：
+- 9 × 7 的格子。机器人从 (0, 0) 出发，杯子在 (8, 6)。中间有一道墙：x = 4 的格子在 y = 0…4 处不能进入，只能从上方 y = 5、6 绕过。
+- 动作：上、下、左、右、拿起。撞墙或出界原地不动；在杯子格子上“拿起”算成功，局终止；一局最多 60 步。
+- 奖励（成功都给 +10）：
+  稀疏：只有成功给 +10，其余为 0。
+  靠近给分：此外每一步只要机器人在杯子格子或紧挨着它的格子里，就给 +1。
+  势函数塑形：此外每一步给 γ·Φ(新状态) − Φ(旧状态)，Φ = 14 −（到杯子的曼哈顿距离），14 是格子里的最大距离；成功终止时 Φ 记为 0。
+  Ng、Harada、Russell（1999）证明这种形式不改变最优策略。Φ 加常数不改变最优策略，但会改变 Q 表从 0 开始学时的快慢：
+  取 Φ = −距离时，等价于把 Q 初值设成负数，早期的来回绕圈会被锁住，本设定下 800 局只有少数种子学会；这里取非负的 14 − 距离。
+- 学习：表格式 Q 学习，Q 初值 0，学习率 0.5，折扣 γ = 0.95，ε-贪心（ε = 0.1，同值随机选）。
+- 评测：训练若干局后，用贪心策略（不探索）跑一局，看是否在 60 步内拿起杯子，以及有多少步待在杯子旁边。每格 50 个种子。
+"""
+
+import argparse
+import random
+
+W, H = 9, 7
+START = (0, 0)
+CUP = (8, 6)
+WALL = {(4, y) for y in range(5)}
+ACTIONS = [(0, 1), (0, -1), (-1, 0), (1, 0), None]
+T_MAX = 60
+GAMMA = 0.95
+ALPHA = 0.5
+EPS = 0.1
+SUCCESS_R = 10.0
+PHI_MAX = (W - 1) + (H - 1)
+BUDGETS = [50, 100, 200, 400, 800]
+SEEDS = 50
+REWARDS = ["稀疏", "靠近给分", "势函数塑形"]
+
+
+def step(s, a):
+    if a is None:
+        return s, s == CUP
+    nx, ny = s[0] + a[0], s[1] + a[1]
+    if not (0 <= nx < W and 0 <= ny < H) or (nx, ny) in WALL:
+        return s, False
+    return (nx, ny), False
+
+
+def near(s):
+    return abs(s[0] - CUP[0]) + abs(s[1] - CUP[1]) <= 1
+
+
+def phi(s):
+    return PHI_MAX - (abs(s[0] - CUP[0]) + abs(s[1] - CUP[1]))
+
+
+def reward(kind, s, s2, done):
+    r = SUCCESS_R if done else 0.0
+    if kind == "靠近给分" and not done and near(s2):
+        r += 1.0
+    if kind == "势函数塑形":
+        r += (0.0 if done else GAMMA * phi(s2)) - phi(s)
+    return r
+
+
+def greedy(q, s, rng):
+    vals = q.get(s, [0.0] * len(ACTIONS))
+    best = max(vals)
+    return rng.choice([i for i, v in enumerate(vals) if v == best])
+
+
+def train(kind, episodes, seed):
+    rng = random.Random(seed)
+    q = {}
+    for _ in range(episodes):
+        s = START
+        for _ in range(T_MAX):
+            i = rng.randrange(len(ACTIONS)) if rng.random() < EPS else greedy(q, s, rng)
+            s2, done = step(s, ACTIONS[i])
+            r = reward(kind, s, s2, done)
+            row = q.setdefault(s, [0.0] * len(ACTIONS))
+            target = r if done else r + GAMMA * max(q.get(s2, [0.0] * len(ACTIONS)))
+            row[i] += ALPHA * (target - row[i])
+            s = s2
+            if done:
+                break
+    return q
+
+
+def evaluate(q, seed):
+    rng = random.Random(seed + 99_991)
+    s = START
+    hover = 0
+    for t in range(T_MAX):
+        s2, done = step(s, ACTIONS[greedy(q, s, rng)])
+        if done:
+            return True, hover, t + 1
+        if near(s2):
+            hover += 1
+        s = s2
+    return False, hover, T_MAX
+
+
+def run(kind, episodes, seeds=SEEDS, base=1):
+    ok = hov = 0
+    lengths = []
+    for sd in range(base, base + seeds):
+        success, hover, t = evaluate(train(kind, episodes, sd), sd)
+        ok += success
+        hov += hover
+        if success:
+            lengths.append(t)
+    return dict(success=ok, seeds=seeds, hover=hov / seeds, steps=(sum(lengths) / len(lengths)) if lengths else float("nan"))
+
+
+def chain():
+    v2 = SUCCESS_R
+    v1 = 0 + GAMMA * v2
+    v0 = 0 + GAMMA * v1
+    print(f"三状态链 s0 → s1 → s2（在 s2 拿起得 +{SUCCESS_R:g}），γ = {GAMMA}：V(s2) = {v2:g}，V(s1) = {v1:.2f}，V(s0) = {v0:.4f}")
+    print(f"靠近给分时一直待在杯子旁边、永不拿起的回报 = 1 / (1 − γ) = {1 / (1 - GAMMA):.1f}；立刻拿起 = {SUCCESS_R:g}")
+
+
+def blind(reveal):
+    systems = [("A", "势函数塑形", 400), ("B", "靠近给分", 400), ("C", "稀疏", 100)]
+    print(f"三个训练结果，每个 {SEEDS} 个种子；贪心策略评测一局")
+    for label, kind, eps in systems:
+        m = run(kind, eps, base=501)
+        print(f"策略 {label}" + (f"（{kind}，训练 {eps} 局）" if reveal else "") +
+              f"：成功 {m['success']}/{m['seeds']}，平均待在杯子旁 {m['hover']:.1f} 步，成功局平均 {m['steps']:.1f} 步")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--csv")
+    ap.add_argument("--chain", action="store_true")
+    ap.add_argument("--blind", action="store_true")
+    ap.add_argument("--reveal", action="store_true")
+    args = ap.parse_args()
+    if args.chain:
+        chain()
+        return
+    if args.blind:
+        blind(args.reveal)
+        return
+    rows = []
+    for kind in REWARDS:
+        for eps in BUDGETS:
+            m = run(kind, eps)
+            rows.append((kind, eps, m))
+            print(f"{kind:8s}训练 {eps:4d} 局：成功 {m['success']}/{m['seeds']}，平均待在杯子旁 {m['hover']:.1f} 步，成功局平均 {m['steps']:.1f} 步")
+    if args.csv:
+        with open(args.csv, "w", encoding="utf-8") as fh:
+            fh.write("reward,episodes,seeds,success,mean_hover_steps,mean_success_steps\n")
+            for kind, eps, m in rows:
+                fh.write(f"{kind},{eps},{m['seeds']},{m['success']},{m['hover']:.2f},{m['steps']:.2f}\n")
+
+
+if __name__ == "__main__":
+    main()

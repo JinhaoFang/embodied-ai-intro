@@ -1,0 +1,6 @@
+n_toys,plan_length,bfs_expanded,astar_expanded,hierarchical_expanded
+1,6,23,14,14
+2,10,223,108,36
+3,14,2582,793,67
+4,18,35502,6912,107
+5,22,574198,71839,156

@@ -2,7 +2,7 @@
 
 每张图一行。规范见 [`docs/agents/figures.md`](../agents/figures.md)：先写清这张图回答什么问题，再画；文字或小表更清楚时不画。SVG 结构、几何与数据图由代码生成，样式来自 `tools/figstyle.py`；PNG 包括真实截图与生成式示意，来源与处理方法分别注明。`tools/check_figures.py` 会检查每个 `fig-*` 文件都在本表登记。
 
-生成式图片须事先获得学习者明确授权（逐张或常设授权），生图服务的地址与密钥只放在仓库根目录 `.env`（已忽略）。2026-11-06 学习者明确要求后续引入生图辅助理解、记忆和阅读兴趣；目前书中没有使用生成式图片：第 7 章初稿的生成式场景图在重写时换成了数据图，需要场景示意时仍可按上述规则生成。
+生成式图片须事先获得学习者明确授权（逐张或常设授权），服务配置保存在被忽略的私有配置中。2026-11-06 学习者再次允许按理解需要生成示意；图 8.6 展示手腕相机与标定板，其提示词、处理方法及非实测性质在下表登记。精确几何与数据图仍由代码生成。
 
 ## 课程地图与章首路线图
 
@@ -15,7 +15,15 @@
 | 图 4.1 [`fig-4-1-roadmap.svg`](fig-4-1-roadmap.svg) | 第 4 章回答策略从哪里来：示范 → 训练集 → 策略 | 同上 | 第 4 章开头 | 同上 |
 | 图 5.1 [`fig-5-1-roadmap.svg`](fig-5-1-roadmap.svg) | 第 5 章把各部分接回系统：信息、动作和判分怎样协同 | 同上 | 第 5 章开头 | 同上 |
 | 图 6.1 [`fig-6-1-roadmap.svg`](fig-6-1-roadmap.svg) | 第 6 章把表现放回条件：一次成功支持多大的能力结论 | 同上 | 第 6 章开头 | 同上 |
-| 图 7.1 [`fig-7-1-roadmap.svg`](fig-7-1-roadmap.svg) | 第 7 章把任务展开为能力，再逐项拿掉看失败方式 | `figures/roadmap.py` | 第 7 章开头 | 2026-11-06；沿用原闭环位置，更新第二阶段章节归属，步骤改为本章五节；已渲染目检，待学习者审阅 |
+| 图 7.1 [`fig-7-1-roadmap.svg`](fig-7-1-roadmap.svg) | 第 7 章把一句指令拆成六个问题，看每个问题没人回答时怎样失败 | `figures/roadmap.py` | 第 7 章开头 | 2026-11-08；课程方案 v4：第二阶段章节归属改为第 8–15 章（控制与接触拆为第 11 章），步骤改为本章六节；v4.1 改为六个问题；已渲染目检，待学习者审阅 |
+| 图 8.1 [`fig-8-1-roadmap.svg`](fig-8-1-roadmap.svg) | 第 8 章打开“传感器与观测”：测量怎样变成位置，偏差为什么平均不掉 | `figures/roadmap.py` | 第 8 章开头 | 2026-11-08；v4 重写，步骤条为本章七节；已渲染目检，待学习者审阅 |
+| 图 9.1 [`fig-9-1-roadmap.svg`](fig-9-1-roadmap.svg) | 第 9 章打开“目标与决策”：目标怎样拆成子任务，失败后怎样改计划 | `figures/roadmap.py` | 第 9 章开头 | 2026-11-08；v2.1 第 1 节改为“为什么学”，第二阶段章节归属按 v4；已渲染目检，待学习者审阅 |
+| 图 10.1 [`fig-10-1-roadmap.svg`](fig-10-1-roadmap.svg) | 第 10 章打开运动规划：在“姿态的空间”里找一条不撞的路 | `figures/roadmap.py` | 第 10 章开头 | 2026-11-08；v4 拆章后步骤条为本章六节；已渲染目检，待学习者审阅 |
+| 图 11.1 [`fig-11-1-roadmap.svg`](fig-11-1-roadmap.svg) | 第 11 章打开控制与执行：命令怎样变成运动，位置误差怎样变成力 | `figures/roadmap.py` | 第 11 章开头 | 2026-11-08 新增（v4 由原第 10 章拆出）；已渲染目检，待学习者审阅 |
+| 图 12.1 [`fig-12-1-roadmap.svg`](fig-12-1-roadmap.svg) | 第 12 章打开“示范与训练”：照着示范学，失败从哪来 | `figures/roadmap.py` | 第 12 章开头 | 2026-11-08 新增（课程方案 v4）；已渲染目检，待学习者审阅 |
+| 图 13.1 [`fig-13-1-roadmap.svg`](fig-13-1-roadmap.svg) | 第 13 章打开“示范与训练”的另一条路：只给奖励，让机器人试错 | `figures/roadmap.py` | 第 13 章开头 | 2026-11-08 新增（课程方案 v4）；已渲染目检，待学习者审阅 |
+| 图 14.1 [`fig-14-1-roadmap.svg`](fig-14-1-roadmap.svg) | 第 14 章打开预训练模型：画面、语言和动作接进同一个模型 | `figures/roadmap.py` | 第 14 章开头 | 2026-11-08 新增（课程方案 v4）；已渲染目检，待学习者审阅 |
+| 图 15.1 [`fig-15-1-roadmap.svg`](fig-15-1-roadmap.svg) | 第 15 章回到全景：同一棵能力树，换任务、换身体时分量怎样变 | `figures/roadmap.py` | 第 15 章开头 | 2026-11-08 新增（课程方案 v4）；已渲染目检，待学习者审阅 |
 
 ## 各章的图
 
@@ -59,9 +67,29 @@
 | 图 6.3 [`fig-6-3-pilot-grid.svg`](fig-6-3-pilot-grid.svg) | 成功的区域不是“离得近就行” | 数据图（俯视散点，按真实坐标） | `experiments/ch06_position_sweep.py figure`，读 `experiments/data/ch06/pilot-grid.csv`；完整参数见 `figures/build.py` | 实测：Isaac Sim 6.2.0，49 局；0.855 m 圆弧依据 R47 | 第 6 章第 4 节、附录 C 2.3 节 | 原图 17 的 v2（现为图 6.3）（2026-10-18，换共享样式与结果编码）；学习者未审阅 |
 | 图 6.4 [`fig-6-4-conditions-a-b.svg`](fig-6-4-conditions-a-b.svg) | 同一个专家、同一套规则，抽样范围一变，成功率就变 | 数据图（两个面板，虚线框为抽样范围） | 同上，读 `A.csv`、`B.csv` | 实测：各 50 局 | 第 6 章第 4 节、附录 C 3.1 节 | 原图 18 的 v2（现为图 6.4）；学习者未审阅 |
 | 图 6.5 [`fig-6-5-simpler-visual-matching.png`](fig-6-5-simpler-visual-matching.png) | 同一个场景的四种画面：真实、原始仿真、叠上真实背景、再匹配纹理 | 第三方论文图（照片拼图，重新排版） | Li 等 *SIMPLER*（arXiv:2405.05941）图 4；从论文源码包 `figures/visual_matching.pdf` 取出 12 张嵌入位图，用 ffmpeg 缩放到 300×240、按 3×4 排列、加中文列标签，画面本身未改动 | 引用 · 论文整体声明 CC BY 4.0（2026-11-06 读 arXiv 摘要页）；图注已与论文图 4 核对 | 第 6 章 6.3 节 | 2026-11-06；已目检列标签与原图一致；署名与许可见图注与 `THIRD_PARTY.md`；待审阅 |
-| 图 7.2 [`fig-7-2-toy-world.svg`](fig-7-2-toy-world.svg) | 椅子挡在路上：全部具备的机器人绕过去，只走直线的撞上椅子 | 俯视示意图（玩具世界里同一种子的两次运行轨迹） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py`（种子 2） | 计算：玩具世界，不是真实机器人 | 第 7 章第 2 节 | 2026-11-06；约 920 px 宽渲染目检，轨迹、椅子、遮挡区与图例不重叠；待审阅 |
-| 图 7.3 [`fig-7-3-ablation-matrix.svg`](fig-7-3-ablation-matrix.svg) | 拿掉一项能力：有的在静态场景就崩，有的要换个场景才露出来 | 数据图（8 种配置 × 3 种场景的成功率条） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py`，每格 200 局 | 计算：玩具世界；数字与 `experiments/data/ch07_capability_ablation.csv` 一致 | 第 7 章第 3 节 | 2026-11-06；约 920 px 宽渲染目检；待审阅 |
-| 图 7.4 [`fig-7-4-estimators.svg`](fig-7-4-estimators.svg) | 记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次 | 数据图（四种估计器的误差随时间变化） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py --estimators`，200 个种子平均 | 计算：玩具世界，机器人不动、杯子在第 5 s 被挪走 1.2 m | 第 7 章第 3 节 | 2026-11-06；约 920 px 宽渲染目检；待审阅 |
+| 图 7.2 [`fig-7-2-toy-world.svg`](fig-7-2-toy-world.svg) | 椅子挡在路上：五项能力齐全的机器人绕过去，只走直线的撞上椅子 | 俯视示意图（玩具世界里同一种子的两次运行轨迹） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py`（种子 2） | 计算：玩具世界，不是真实机器人 | 第 7 章第 2 节 | 2026-11-06；约 920 px 宽渲染目检，轨迹、椅子、遮挡区与图例不重叠；待审阅 |
+| 图 7.3 [`fig-7-3-ablation-matrix.svg`](fig-7-3-ablation-matrix.svg) | 拿掉一项能力：有的在静态场景就崩，有的要换个场景才露出来 | 数据图（全部具备与 6 种降级 × 3 种场景的成功率条，行名用白话） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py`，每格 200 局 | 计算：玩具世界；数字与 `experiments/data/ch07_capability_ablation.csv` 一致 | 第 7 章第 3 节 | 2026-11-08；v4 去掉“估计读真值”对照行；约 920 px 宽渲染目检；待审阅 |
+| 图 7.4 [`fig-7-4-estimators.svg`](fig-7-4-estimators.svg) | 记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次 | 数据图（四种估计器的误差随时间变化） | `figures/ch07.py`，数据来自 `experiments/ch07_capability_bench.py --estimators`，200 个种子平均 | 计算：玩具世界，机器人不动、杯子在第 5 s 被挪走 1.2 m | 第 7 章第 2 节 | 2026-11-08；v4 图例改为白话（只看当前一眼 / 从不遗忘 / 慢慢遗忘 / 较快遗忘），不再出现 q 值；约 920 px 宽渲染目检；待审阅 |
+| 图 8.2 [`fig-8-2-pinhole-geometry.svg`](fig-8-2-pinhole-geometry.svg) | 像素只给一条射线：落到已知高度的地面，才得到位置 | 侧视几何图（相机、三条射线、盲区、公式与手算例） | `figures/ch08.py`，数字由 `experiments/ch08_pixels_to_state.py` 的投影函数现算 | 计算：针孔模型；f 由 RoboTwin `Large_D435` 的视场角与分辨率推出，H = 0.6 m 是本章设定 | 第 8 章第 2 节 | 2026-11-06；约 920 px 宽渲染目检；待审阅 |
+| 图 8.3 [`fig-8-3-error-vs-distance.svg`](fig-8-3-error-vs-distance.svg) | 深度方向的误差随距离平方增长，横向只线性增长 | 数据图（公式曲线加蒙特卡洛点） | `figures/ch08.py`，数据来自 `experiments/ch08_pixels_to_state.py` | 计算：针孔模型，像素噪声 4 px，每个距离 4000 次模拟 | 第 8 章第 3 节 | 2026-11-06；渲染目检；待审阅 |
+| 图 8.4 [`fig-8-4-fusion.svg`](fig-8-4-fusion.svg) | 两条信息按各自的可信度加权：合成后的位置比任何一条都确定 | 数据图（先验、测量与合成结果三条正态曲线） | `figures/ch08.py` 的 `fusion_figure` | 计算：正态分布解析式，先验 8.0 ± 0.7 m、测量 8.5 ± 0.4 m | 第 8 章第 3 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
+| 图 8.5 [`fig-8-5-noise-vs-bias.svg`](fig-8-5-noise-vs-bias.svg) | 平均能消除噪声，消除不了偏差 | 数据图（三条随测量次数变化的误差曲线） | `figures/ch08.py`，数据来自 `experiments/ch08_pixels_to_state.py`，300 个种子 | 计算：针孔模型，2 m 处，偏差 0、3 cm、9 cm | 第 8 章第 5 节 | 2026-11-06；2026-11-08 随 v4 重编号；渲染目检；待审阅 |
+| 图 8.6 [`fig-8-6-bench-bias.svg`](fig-8-6-bench-bias.svg) | 估计很确定却总是错：偏差超过夹爪容差后，一局都过不去 | 数据图（五种设置的成功率与出手时的估计状态） | `figures/ch08.py`，读 `experiments/data/ch08_bias_calibration.csv`（脚本 `--bench --episodes 200 --csv`） | 计算：第 7 章台架静态场景，每种设置 200 局 | 第 8 章第 5 节 | 2026-11-06；2026-11-08 随 v4 重编号；渲染目检；待审阅 |
+| 图 8.7 [`fig-8-7-calibration-scene.png`](fig-8-7-calibration-scene.png) | 标定板为相机与机械臂的坐标关系提供已知几何参照 | 生成式场景示意 | `figures/prompts/ch08-calibration-scene.txt`；生成后转 RGB、等比缩至 1400×933 PNG | 生成式示意，非实验实测；不用于相机标定或测量 | 第 8 章第 6 节 | 2026-11-08 随 v4 重编号；2026-11-06 常设与本轮明确授权；一幅生成，已目检相机、夹爪与标定板；待学习者审阅 |
+| 图 9.2 [`fig-9-2-search-cost.svg`](fig-9-2-search-cost.svg) | 逐个玩具分解显著减少本例的搜索量，但不保证线性增长 | 数据图（三条搜索量折线，对数纵轴） | `figures/ch09.py`，读 `experiments/data/ch09_task_planning_search.csv`（脚本 `--csv` 生成） | 计算：符号玩具模型，N = 1–5 | 第 9 章第 3 节 | 2026-11-06；渲染目检；待审阅 |
+| 图 9.3 [`fig-9-3-agent-matrix.svg`](fig-9-3-agent-matrix.svg) | 计划写死、不看结果、不记住失败原因，各有各的失败方式 | 数据图（5 种智能体 × 4 种开局的成功率条） | `figures/ch09.py`，读 `experiments/data/ch09_task_planning.csv`（脚本 `--episodes 300 --csv`） | 计算：符号玩具模型，每格 300 局 | 第 9 章第 4 节 | 2026-11-06；渲染目检；待审阅 |
+| 图 10.2 [`fig-10-2-config-space.svg`](fig-10-2-config-space.svg) | 工作空间里的一个障碍，在构型空间里是一条宽带：直线插值闯进去，RRT 绕过去 | 示意与数据图（工作空间俯视 + 构型空间碰撞图） | `figures/ch10.py`，调用 `experiments/ch10_arm_motion.py` 的碰撞检测、直线插值与 RRT（种子 0–39 中位长度的路径）现算 | 计算：二维两连杆玩具模型 | 第 10 章第 2 节 | 2026-11-06；渲染目检；待审阅 |
+| 图 10.3 [`fig-10-3-rrt-success.svg`](fig-10-3-rrt-success.svg) | 采样越多，找到路的把握越大；找到的路不是最短的 | 数据图（成功率折线 + 成功路径平均长度） | `figures/ch10.py`，读 `experiments/data/ch10_arm_motion.csv`（脚本 `--csv` 生成） | 计算：二维两连杆玩具模型，每个采样数 100 个种子 | 第 10 章第 3 节 | 2026-11-06；渲染目检；待审阅 |
+| 图 11.2 [`fig-11-2-lever.svg`](fig-11-2-lever.svg) | 同一根杆的两面：关节转角放大成手的位移，手上的力变成关节的力矩 | 几何对照（双面板：转角与位移；力与力矩） | `figures/ch11.py` 的 `lever_figure` | 计算：单连杆手算，长 0.55 m、转 0.1 rad、力 10 N | 第 11 章第 2 节 | 2026-11-08 新增；渲染目检，标签不压线；待审阅 |
+| 图 11.3 [`fig-11-3-jacobian.svg`](fig-11-3-jacobian.svg) | 快伸直时，手只走 0.1 m/s 关节也要转得极快；阻尼让速度降下来，也带来偏差 | 数据图（双面板：关节速度需求对数曲线；阻尼 λ 与末端误差） | `figures/ch11.py`，读 `experiments/data/ch10_arm_motion.csv` | 计算：二维两连杆玩具模型，每个 λ 一次确定性运行 | 第 11 章第 4 节 | 2026-11-06；2026-11-08 由原第 10 章移入第 11 章；渲染目检；待审阅 |
+| 图 11.4 [`fig-11-4-contact-force.svg`](fig-11-4-contact-force.svg) | 位置只差几毫米，关节刚度把它变成几十牛的力 | 数据图（三种法向刚度、力的中位数与超限比例；横向可滑动） | `figures/ch11.py`，读 `experiments/data/ch10_arm_motion.csv` | 计算：二维两连杆玩具模型，每种设置 20000 次，只统计压到桌面的次数 | 第 11 章第 6 节 | 2026-11-06；2026-11-08 由原第 10 章移入第 11 章；原接触约束对照图退役，内容并入第 11 章延伸的文字；待审阅 |
+| 图 12.2 [`fig-12-2-trajectories.svg`](fig-12-2-trajectories.svg) | 取平均把两种绕法平均成直行，撞上障碍；照抄一条示范能绕过去，冲过头却不会回头 | 俯视轨迹图（两种模仿策略各 12 局） | `figures/ch12.py`，调用 `experiments/ch12_imitation.py` 的 `rollout`（种子 1–12） | 计算：二维点机器人玩具模型，最近邻与核加权平均代替神经网络 | 第 12 章第 3 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
+| 图 12.3 [`fig-12-3-remedies.svg`](fig-12-3-remedies.svg) | 补上偏离状态的专家标注，成功率回到专家水平；动作块越长，越久不看位置，越容易偏 | 数据图（双面板：DAgger 轮数；动作块长度） | `figures/ch12.py`，读 `experiments/data/ch12_imitation.csv` | 计算：二维点机器人玩具模型，每点 200 局；动作块只建模代价一侧 | 第 12 章第 4 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
+| 图 13.2 [`fig-13-2-reward-paths.svg`](fig-13-2-reward-paths.svg) | “靠近就给分”学出的是在杯子旁边打转；势函数塑形学出的是直接去拿 | 网格路线图（两种奖励的贪心路线） | `figures/ch13.py`，调用 `experiments/ch13_rewards.py`（种子 1，训练 800 局） | 计算：表格式 Q 学习网格玩具 | 第 13 章第 5 节 | 2026-11-08 新增（课程方案 v4）；重复到访按次数错位绘制；渲染目检；待审阅 |
+| 图 13.3 [`fig-13-3-learning-curves.svg`](fig-13-3-learning-curves.svg) | 稀疏奖励学得慢，靠近给分学偏了，势函数塑形既快又不改变目标 | 数据图（三条学习曲线） | `figures/ch13.py`，读 `experiments/data/ch13_rewards.csv` | 计算：表格式 Q 学习网格玩具，每点 50 个种子 | 第 13 章第 6 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
+| 图 14.2 [`fig-14-2-vla-structure.svg`](fig-14-2-vla-structure.svg) | VLA 把相机画面和一句话接进预训练模型，输出动作；动作可以是词元，也可以是连续的一段 | 结构图（两种动作输出方式） | `figures/ch14.py` 的 `structure_figure` | 归纳：依据 RT-2 §3.2、OpenVLA v3 §3.2、π0 v1 论文，框内只写论文明说的部件 | 第 14 章第 2 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
+| 图 14.3 [`fig-14-3-bins.svg`](fig-14-3-bins.svg) | 档宽要小于容差的两倍，手才停得进去：容差越小，需要的档数越多 | 数据图（两种容差下成功率随档数变化） | `figures/ch14.py`，读 `experiments/data/ch14_action_tokens.csv` | 计算：一维量化玩具，每点 200 局，不是任何 VLA 的实测 | 第 14 章第 3 节 | 2026-11-08 新增（课程方案 v4）；阈值标签移到底部避免压线；渲染目检；待审阅 |
+| 图 15.2 [`fig-15-2-delay.svg`](fig-15-2-delay.svg) | 测量晚到几步，同样的修正力度就会过冲、振荡甚至发散；延迟越长，最快也修得越慢 | 数据图（双面板：不同延迟下的响应；最快修正步数） | `figures/ch15.py`，调用 `experiments/ch15_delay.py`，读 `experiments/data/ch15_delay.csv` | 计算：一维线性玩具模型；最大稳定增益解析式与数值模拟一致 | 第 15 章第 4 节 | 2026-11-08 新增（课程方案 v4）；渲染目检；待审阅 |
 
 入门篇原有 SVG 在 2026-10-18 由 Agent 用系统 librsvg 按原尺寸渲染目检过，并通过 `tools/check_figures.py --rebuild`。之后新增和改动的图验证状态见各行。
 

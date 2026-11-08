@@ -1,0 +1,6 @@
+delay_steps,max_gain_analytic,max_gain_numeric,fastest_gain,fastest_settle_steps
+0,2.0000,2.0000,0.955,1
+1,1.0000,1.0000,0.310,4
+2,0.6180,0.6179,0.200,6
+4,0.3473,0.3472,0.110,11
+8,0.1845,0.1844,0.060,20

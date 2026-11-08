@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">逐个玩具分解显著减少本例的搜索量，但不保证线性增长</title>
+<desc id="d">折线图，横轴是玩具个数 1 到 5，纵轴是搜索展开的节点数（对数刻度）。广度优先从 23 增长到 574198；A* 从 14 增长到 71839；逐个玩具分解规划的合计从 14 增长到 156。三种做法给出的计划长度相同，从 6 个动作增加到 22 个动作。</desc>
+<rect width="920" height="520" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">逐个玩具分解显著减少本例的搜索量，但不保证线性增长</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">无阻挡开局，展开节点数的纵轴为对数刻度；三种做法在这组开局下得到同样长度的最优计划</text>
+<path d="M96.0,400.0 L796.0,400.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="404.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">1</text>
+<path d="M96.0,353.3 L796.0,353.3" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="357.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">10</text>
+<path d="M96.0,306.7 L796.0,306.7" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="310.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">100</text>
+<path d="M96.0,260.0 L796.0,260.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="264.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">1,000</text>
+<path d="M96.0,213.3 L796.0,213.3" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="217.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">10,000</text>
+<path d="M96.0,166.7 L796.0,166.7" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="170.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">100,000</text>
+<path d="M96.0,120.0 L796.0,120.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="88.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">1,000,000</text>
+<text x="141.7" y="420.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">1</text>
+<text x="293.8" y="420.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">2</text>
+<text x="446.0" y="420.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">3</text>
+<text x="598.2" y="420.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">4</text>
+<text x="750.3" y="420.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">5</text>
+<path d="M96.0,120.0 L96.0,400.0 L796.0,400.0" fill="none" stroke="#8C959F" stroke-width="1"/>
+<polyline points="141.7,336.5 293.8,290.4 446.0,240.8 598.2,187.7 750.3,131.2" fill="none" stroke="#D55E00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="141.7,346.5 293.8,305.1 446.0,264.7 598.2,220.8 750.3,173.4" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="141.7,346.5 293.8,327.4 446.0,314.8 598.2,305.3 750.3,297.7" fill="none" stroke="#009E73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446.0" y="442.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">玩具个数 N</text>
+<text x="52.0" y="260.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 52.0 260.0)">展开的节点数</text>
+<circle cx="141.7" cy="336.5" r="5" fill="#D55E00"/>
+<circle cx="293.8" cy="290.4" r="5" fill="#D55E00"/>
+<circle cx="446.0" cy="240.8" r="5" fill="#D55E00"/>
+<circle cx="598.2" cy="187.7" r="5" fill="#D55E00"/>
+<circle cx="750.3" cy="131.2" r="5" fill="#D55E00"/>
+<text x="760.3" y="135.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">574,198</text>
+<circle cx="141.7" cy="346.5" r="5" fill="#0072B2"/>
+<circle cx="293.8" cy="305.1" r="5" fill="#0072B2"/>
+<circle cx="446.0" cy="264.7" r="5" fill="#0072B2"/>
+<circle cx="598.2" cy="220.8" r="5" fill="#0072B2"/>
+<circle cx="750.3" cy="173.4" r="5" fill="#0072B2"/>
+<text x="760.3" y="177.4" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">71,839</text>
+<circle cx="141.7" cy="346.5" r="5" fill="#009E73"/>
+<circle cx="293.8" cy="327.4" r="5" fill="#009E73"/>
+<circle cx="446.0" cy="314.8" r="5" fill="#009E73"/>
+<circle cx="598.2" cy="305.3" r="5" fill="#009E73"/>
+<circle cx="750.3" cy="297.7" r="5" fill="#009E73"/>
+<text x="760.3" y="301.7" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">156</text>
+<polyline points="96.0,464.0 128.0,464.0" fill="none" stroke="#D55E00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">广度优先（h = 0）</text>
+<polyline points="326.0,464.0 358.0,464.0" fill="none" stroke="#0072B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="368.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">A*（计数启发式）</text>
+<polyline points="556.0,464.0 588.0,464.0" fill="none" stroke="#009E73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="598.0" y="469.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">逐个玩具分解</text>
+<text x="24.0" y="498.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">最短计划长度：N = 1 时 6 个动作、N = 2 时 10 个动作、N = 3 时 14 个动作、N = 4 时 18 个动作、N = 5 时 22 个动作</text>
+<text x="900" y="495" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 符号玩具模型</text>
+</svg>
