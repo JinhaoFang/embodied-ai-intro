@@ -27,5 +27,8 @@ skills-lock.json
 # Codex 派发记录
 .codex-runs/
 
-# 站点构建产物（由 tools/build_site.py 与 zensical 生成）
+# 站点构建产物（由 site/build.mjs 生成）
 build/
+
+# 站点依赖（site/package-lock.json 固定版本）
+site/node_modules/

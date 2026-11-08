@@ -63,8 +63,8 @@
 | [docs/experiments/](docs/experiments/) | 可核对的实验报告 |
 | [experiments/](experiments/) | 脚本、配置与数据 |
 | [figures/](figures/) | 结构图源文件；`python3 figures/build.py` 重画全书图 |
-| [tools/](tools/) | 文档与配图检查、SVG 渲染、原文抓取及站点构建 |
-| [website/](website/) 与 `zensical.toml` | 站点首页、样式和配置 |
+| [tools/](tools/) | 文档与配图检查、SVG 渲染、原文抓取 |
+| [site/](site/) | 站点构建脚本、页面模板、样式与交互 |
 | [docs/agents/](docs/agents/) | 维护与协作规则 |
 
 ## 与 Agent 协作
@@ -74,8 +74,8 @@ Agent 负责检索、核验、组织课程、形成草稿和经授权的实验�
 ## 本地预览
 
 ```bash
-pip install zensical==0.0.71        # 需要 Python 3.11 以上，建议使用独立虚拟环境
-python3 tools/build_site.py --serve
+cd site && npm ci                  # 需要 Node.js 22 以上
+node build.mjs --serve             # 构建到 build/site/，并在 http://localhost:8000/ 预览
 ```
 
 ## 许可

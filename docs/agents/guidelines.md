@@ -83,8 +83,10 @@
 
 ## 10. 站点
 
-- 站点由 Zensical 生成，配置在根目录 `zensical.toml`，站点专用文件（首页、样式、脚本、图标）在 `website/`。`docs/agents/` 与 `docs/templates/` 不上站。
-- 构建：`python3 tools/build_site.py --build`（严格模式，有警告即失败）；本地预览：`python3 tools/build_site.py --serve`。推送到 main 后由 `.github/workflows/site.yml` 检查、构建并部署。
+- 站点由 `site/build.mjs` 生成（Node.js 22，依赖 markdown-it、markdown-it-cjk-friendly、highlight.js，以及字体包 `@fontsource-variable/noto-serif-sc`（标题衬线）与 `@fontsource-variable/jetbrains-mono`（编号与标注），版本由 `site/package-lock.json` 固定）。页面清单、分篇与首页数据在 `site/config.mjs`，模板在 `site/lib/templates.mjs`，样式与交互在 `site/assets/`。视觉规则：只用一种强调色（朱红），六个问题的颜色只作小色标；用细线和留白分区，不用阴影卡片；首页主图（机械臂拿杯子）的部件坐标在 `templates.mjs` 的 `armPlate()`，动画与逆运动学在 `site.js`，两处改动要同步。`docs/agents/` 与 `docs/templates/` 不上站。
+- 构建：`cd site && npm ci && node build.mjs`（有断链或结构警告时退出码为 1）；本地预览：`node build.mjs --serve`。推送到 main 后由 `.github/workflows/site.yml` 检查、构建并部署。
+- 站点按网页阅读习惯重组章节，依赖章节约定结构：“本章中心问题与验收”的加粗标签条目变成章首导读卡；`### 必做：标题（约 N 分钟）` 变成任务面板；自测题与“参考答案”里 `**第 N 节自测**` 下的列表逐题配对；`**第 N 节必做**` 的答案折叠进任务面板；`### 延伸：` 变成可折叠的选读；章末按 `**参考资料**`、`**当前局限**`、`**下一章**` 拆开。改动这些写法时同步改 `site/lib/structure.mjs`，构建会对配对失败给出警告。
+- 新增章节或配套页：加进 `site/config.mjs`；首页“六个问题”的问题与类比取自第 7 章那张表，改表头时同步改 `questionSource`。
 - 章节里指向 `docs/` 以外的相对链接照常写（GitHub 上直接可用），构建时会自动改写成 GitHub 地址；不要为站点手改源文件里的链接。
 - 改样式或首页后，用无头浏览器按桌面（1440 宽）、手机（390 宽）和深色模式各截一次图目检；动效保持克制，并在“减少动态效果”下关闭。
 

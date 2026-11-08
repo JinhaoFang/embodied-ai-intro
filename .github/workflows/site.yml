@@ -1,5 +1,5 @@
 # 推送到 main 时：先跑文档、能力模型回归与配图检查，再构建站点并部署到 GitHub Pages。
-# 拉取请求只做检查和构建，不部署。zensical 版本固定，升级时改这里并在本地预览确认。
+# 拉取请求只做检查和构建，不部署。站点由 site/build.mjs 生成，依赖版本由 site/package-lock.json 固定。
 name: 站点
 
 on:
@@ -28,10 +28,16 @@ jobs:
           python3 -I tools/check_docs.py
           python3 -I experiments/test_capability_models.py -v
           python3 -I tools/check_figures.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
       - name: 构建站点
+        working-directory: site
         run: |
-          pip install zensical==0.0.71
-          python3 tools/build_site.py --build
+          npm ci
+          node build.mjs
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
