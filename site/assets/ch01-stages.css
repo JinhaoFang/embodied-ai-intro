@@ -1,0 +1,15 @@
+.intro-cup.st { margin-top: 0; }
+.intro-cup .st-bar { order: -1; }
+.intro-cup .st-seg { flex-wrap: wrap; }
+.intro-cup .st-foot { margin-top: 2px; }
+.intro-cup .st-seg button { flex: 1; }
+.trace-cup .cup-frame { cursor: pointer; }
+.trace-cup .cup-frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.trace-cup .t.n.b { font-size: clamp(14px, 3.8cqw, 20px); }
+.score-cup .st-foot, .trace-cup .st-foot { row-gap: 6px; }
+@container (max-width: 420px) {
+  .intro-cup .st-seg button { padding-inline: 7px; }
+  .intro-cup .st-bar { width: 100%; }
+  .intro-cup .st-seg { width: 100%; }
+  .trace-cup .st-btn, .score-cup .st-btn { padding-inline: 10px; }
+}

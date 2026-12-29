@@ -176,7 +176,7 @@ def average_trap():
                subtitle="10 局的第 1 帧：机器人状态完全相同；每个点是这一帧的夹爪动作（坐标轴只放大到 0.955–1.01）",
                evidence="计算 · 第 15950–15959 局，数据集 lerobot/robotwin_unified",
                alt=(f"散点图，横轴左夹爪动作、纵轴右夹爪动作。{n_r} 局右手局落在（{right[0]:.2f}，{right[1]:.2f}），"
-                    f"{n_l} 局左手局落在（{left[0]:.2f}，{left[1]:.2f}），均方误差训练得到的平均输出落在"
+                    f"{n_l} 局左手局落在（{left[0]:.2f}，{left[1]:.2f}），这十局动作标签的样本均值落在"
                     f"（{mean[0]:.3f}，{mean[1]:.3f}），在两类标签之间，两者都不是。"))
     P = f.axes(110, 104, 380, 270, (0.955, 1.01), (0.955, 1.01), [0.96, 0.97, 0.98, 0.99, 1.0], [0.96, 0.97, 0.98, 0.99, 1.0],
                xfmt=lambda v: f"{v:.2f}", yfmt=lambda v: f"{v:.2f}",
@@ -189,32 +189,32 @@ def average_trap():
     f.text(pr[0], pr[1] + 5, str(n_r), 13, WHITE, anchor="middle", bold=True)
     f.text(pl[0], pl[1] + 5, str(n_l), 13, INK, anchor="middle", bold=True)
     f.note(560, 140, f"左手局 {n_l} 个：左夹爪先合拢一点点", to=(pl[0] + 10, pl[1]), avail=330)
-    f.note(560, 236, f"取平均的输出（{mean[0]:.3f}，{mean[1]:.3f}）：", to=(pm[0] + 9, pm[1]), avail=330)
+    f.note(560, 236, f"样本均值（{mean[0]:.3f}，{mean[1]:.3f}）：", to=(pm[0] + 9, pm[1]), avail=330)
     f.text(560, 258, "两只夹爪都合拢一点点，哪个标签都不是", 13, INK_2, avail=330)
     f.note(560, 340, f"右手局 {n_r} 个：右夹爪先合拢一点点", to=(pr[0] + 12, pr[1]), avail=330)
     return f
 
 
 def act_chunking():
-    W, H = 920, 600
+    W, H = 920, 654
     f = Figure("fig-4-7-act-chunking", W, H,
-               title="ACT 每一步都预测一整块动作，同一时刻的多个预测加权平均",
+               title="ACT 做时间集成时，对同一时刻的多个动作预测加权平均",
                subtitle="示意：块长 k = 6；论文真机取 k = 90。第一排每 k 步取一块，第二排每步取一块并做时间集成",
                evidence="归纳 · 依据 ACT 论文 IV-A 节，数值为示意",
-               alt=("两排时间轴。第一排每 6 步预测一块动作，三个块首尾相接，块与块交接处执行的动作会跳变。"
-                    "第二排每一步都预测一个新块，块之间错开一步重叠；在第 8 步这个时刻有四个块各给出一个动作，"
+               alt=("两排时间轴。第一排每 6 步预测一块动作，三个块首尾相接，块与块交接处执行的动作可能跳变。"
+                    "第二排每一步都预测一个新块，块之间错开一步重叠；在第 8 步这个时刻有六个块各给出一个动作，"
                     "最早预测的块权重最大，权重按指数递减，加权平均后执行，动作平滑。"))
     x0, st = 150, 36
 
     def X(t):
         return x0 + st * t
 
-    f.text(24, 104, "① 每 k 步才预测一块：块与块交接的地方，动作会突然跳变", 15, bold=True)
+    f.text(24, 104, "① 每 k 步才预测一块：块与块交接的地方，动作可能跳变", 15, bold=True)
     labels = ["第 1 块", "第 2 块", "第 3 块"]
     for i in range(3):
         rect(f, X(6 * i) + 2, 120, 6 * st - 4, 24, tint(ROLES["policy"][1]), ROLES["policy"][1], 1.5, 5)
         f.text(X(6 * i) + 3 * st, 137, labels[i], 13, INK, anchor="middle")
-    curve_top, curve_h = 160, 62
+    curve_top, curve_h = 166, 58
     ends = [(0.15, 0.45), (0.66, 0.84), (0.52, 0.78)]
     for i, (a, b) in enumerate(ends):
         pts = []
@@ -230,21 +230,21 @@ def act_chunking():
     f.text(24, curve_top + 34, "执行的动作", 13, INK_2)
 
     f.text(24, 256, "② 每一步都预测一块：同一个时刻有多个预测，加权平均后再执行", 15, bold=True)
-    weights = [math.exp(-0.5 * i) for i in range(4)]
+    weights = [math.exp(-0.5 * i) for i in range(6)]
     y_bar, bh, bg = 308, 22, 5
-    for j in range(4):
+    for j in range(6):
         s = 3 + j
         y = y_bar + j * (bh + bg)
         rect(f, X(s) + 1, y, 6 * st - 2, bh, tint(ROLES["policy"][1]), ROLES["policy"][1], 1.3, 4)
         f.text(x0 - 10, y + 16, f"第 {s} 步预测的块", 13, INK_2, anchor="end")
     col = 8
-    for j in range(4):
+    for j in range(6):
         y = y_bar + j * (bh + bg)
         rect(f, X(col) + 1, y, st - 2, bh, tint(ROLES["truth"][1]), ROLES["truth"][1], 1.5, 4, layer="front")
         f.text(X(col) + st / 2, y + 16, f"{weights[j]:.2f}", 13, INK, anchor="middle", bold=True)
     f.text(X(col) + st / 2, y_bar - 10, "第 8 步", 13, INK, anchor="middle", bold=True)
-    yb = y_bar + 4 * (bh + bg) + 26
-    f.text(24, yb, "第 8 步这一刻有 4 个块各给出一个动作，权重 wᵢ = exp(−m·i)：i = 0 是最早预测的块，权重最大（图中 m = 0.5）", 13, INK_2,
+    yb = y_bar + 6 * (bh + bg) + 26
+    f.text(24, yb, "第 8 步这一刻有 6 个块各给出一个动作，权重 wᵢ = exp(−m·i)：i = 0 是最早预测的块，权重最大（图中 m = 0.5）", 13, INK_2,
            avail=872)
     cy_top, ch_h = yb + 26, 44
     pts = []
@@ -266,12 +266,12 @@ def act_chunking():
 def diffusion_modes():
     W, H = 920, 520
     f = Figure("fig-4-8-diffusion-denoise-modes", W, H,
-               title="扩散策略从随机动作出发反复去噪，每次落在某一种做法上，不会取平均",
+               title="扩散策略从随机动作出发反复去噪，可以生成不同的绕法",
                subtitle="左：同一串动作在去噪过程中的三个阶段；右：以绕过障碍为例，两种示范都对时取平均与去噪生成的区别",
                evidence="归纳 · 依据扩散策略论文第 2、4.1 节，示意非实测",
                alt=("左面板：三个小图依次表示一串动作，从完全随机，经过若干步去噪，到平滑、像示范的动作序列。"
                     "右面板：从起点到终点绕过中间的障碍，示范里左绕和右绕两种都有；对两种做法取平均得到直直撞向障碍的路线，"
-                    "朱红虚线；扩散策略每次生成落在左绕或右绕其中一条。"))
+                    "朱红虚线；扩散策略可生成不同绕法，仍需检验是否避障。"))
     f.text(24, 108, "① 从随机动作出发，每一步都参考当前观测去噪", 15, bold=True)
     rng = random.Random(7)
     n = 16
@@ -314,8 +314,8 @@ def diffusion_modes():
     f.text(560, 258, "示范：左绕", 13, BLUE, anchor="end", bold=True)
     f.text(816, 258, "示范：右绕", 13, BLUE, bold=True)
     f.text(bx + bw / 2, by + bh + 28, "取平均：直直撞向障碍", 13, ROLES["fail"][1], anchor="middle", bold=True, halo=True)
-    f.text(484, 438, "扩散策略每次从不同的随机起点去噪，会落在左绕或右绕其中一条", 13, INK_2, avail=412)
-    f.text(484, 460, "论文用推 T 形积木做这个对比：两种绕法都学会，每局只坚持一种", 13, INK_2, avail=412)
+    f.text(484, 438, "从不同的噪声出发，可以生成左绕或右绕的动作序列", 13, INK_2, avail=412)
+    f.text(484, 460, "生成的路径能否避开障碍，仍需逐条检验", 13, INK_2, avail=412)
     return f
 
 

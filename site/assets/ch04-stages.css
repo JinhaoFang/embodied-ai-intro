@@ -1,0 +1,10 @@
+.choice04.st { margin-top: 0; }
+.split04 .st-extra { display:flex; flex-wrap:wrap; align-items:center; gap:12px; max-width:var(--measure); margin:0 auto 12px; }
+.split04 label { font-size:14px; }
+.split04 select { min-height:36px; border-radius:18px; padding:3px 10px; border:1px solid var(--rule-2); color:var(--ink); background:var(--paper); font:inherit; }
+#probe04 .st-seg { flex-wrap:wrap; }
+@container (max-width: 360px) {
+  .split04 .st-extra { gap:6px; }
+  .split04 select { padding-inline:4px; font-size:13px; }
+  #probe04 .st-seg button { padding-inline:8px; }
+}

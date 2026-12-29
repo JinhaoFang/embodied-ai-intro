@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 369" width="900" height="369" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">从起点一样能走到，走过头却未必回得来</title>
+<desc id="d">两种补标后，从起点出发分别成功 196 和 197 局。让它们从原策略超时的 22 局中途续跑，分别只救回 1 局和救回全部 22 局。</desc>
+<rect width="900" height="369" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">从起点一样能走到，走过头却未必回得来</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">同一批 200 个开局。右栏只取原策略超时的 22 局，在越过终点圈的同一位置换上新策略。</text>
+<polyline points="24.0,120.0 873.0,120.0" fill="none" stroke="#D0D7DE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="212.0" y="142.0" width="225.0" height="12.0" rx="2" fill="#E1DFD6"/>
+<rect x="212.0" y="142.0" width="196.9" height="12.0" rx="2" fill="#6E6B61"/>
+<circle cx="566.0" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="576.7" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="587.4" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="598.1" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="608.8" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="619.5" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="630.2" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="640.9" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="651.6" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="662.3" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="673.0" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="683.7" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="694.4" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="705.1" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="715.8" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="726.5" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="737.2" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="747.9" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="758.6" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="769.3" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="780.0" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="790.7" cy="148.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<rect x="212.0" y="191.0" width="225.0" height="12.0" rx="2" fill="#E1DFD6"/>
+<rect x="212.0" y="191.0" width="220.5" height="12.0" rx="2" fill="#6E6B61"/>
+<circle cx="566.0" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="576.7" cy="197.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="587.4" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="598.1" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="608.8" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="619.5" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="630.2" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="640.9" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="651.6" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="662.3" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="673.0" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="683.7" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="694.4" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="705.1" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="715.8" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="726.5" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="737.2" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="747.9" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="758.6" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="769.3" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="780.0" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="790.7" cy="197.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<rect x="212.0" y="240.0" width="225.0" height="12.0" rx="2" fill="#E1DFD6"/>
+<rect x="212.0" y="240.0" width="221.6" height="12.0" rx="2" fill="#6E6B61"/>
+<circle cx="566.0" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="576.7" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="587.4" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="598.1" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="608.8" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="619.5" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="630.2" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="640.9" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="651.6" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="662.3" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="673.0" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="683.7" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="694.4" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="705.1" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="715.8" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="726.5" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="737.2" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="747.9" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="758.6" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="769.3" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="780.0" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="790.7" cy="246.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<rect x="212.0" y="289.0" width="225.0" height="12.0" rx="2" fill="#E1DFD6"/>
+<rect x="212.0" y="289.0" width="221.6" height="12.0" rx="2" fill="#6E6B61"/>
+<circle cx="566.0" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="576.7" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="587.4" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="598.1" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="608.8" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="619.5" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="630.2" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="640.9" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="651.6" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="662.3" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="673.0" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="683.7" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="694.4" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="705.1" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="715.8" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="726.5" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="737.2" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="747.9" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="758.6" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="769.3" cy="295.0" r="4.1" fill="#F0BE00" stroke="#CC9C00" stroke-width="1"/>
+<circle cx="780.0" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<circle cx="790.7" cy="295.0" r="4.1" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="1"/>
+<text x="25.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">新增的标注位置</text>
+<text x="212.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">从起点走 · 成功局数</text>
+<text x="563.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">越过终点圈再走 · 救回局数</text>
+<text x="25.0" y="153.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">原策略，未补标</text>
+<text x="450.0" y="153.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">175/200</text>
+<text x="809.0" y="153.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start"> 0/22</text>
+<text x="25.0" y="202.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">专家自己走的 80 个</text>
+<text x="450.0" y="202.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">196/200</text>
+<text x="809.0" y="202.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start"> 1/22</text>
+<text x="25.0" y="251.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">模仿者走的 80 个</text>
+<text x="450.0" y="251.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">197/200</text>
+<text x="809.0" y="251.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">22/22</text>
+<text x="25.0" y="300.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">把其中 6 个换回去</text>
+<text x="450.0" y="300.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">197/200</text>
+<text x="809.0" y="300.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start"> 6/22</text>
+<text x="25.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">右栏同一列代表同一局，实心为救回，空心为超时。</text>
+<text x="880" y="344" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 点机器人 · 种子 1–200</text>
+</svg>

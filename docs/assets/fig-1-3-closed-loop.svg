@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 548" width="920" height="548" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
 <title id="t">策略在环境外；成功由环境按事先写好的规则判定</title>
-<desc id="d">闭环数据流图。策略读观测和语言指令，输出 14 个目标关节角。环境内部：控制器把目标变成力矩，物理与仿真器推进一小步，传感器拍照、读关节角，得到新的观测交回策略。成功判定读仿真真值，按任务设计时写定的成功条件检查，告诉评测脚本是否成功、是否结束；评测脚本统计成功率。</desc>
+<desc id="d">闭环数据流图。策略读观测和语言指令，输出 12 个关节目标角和 2 个夹爪目标值。环境内部：控制器把目标变成力矩，物理与仿真器推进一小步，传感器拍照、读关节角，得到新的观测交回策略。成功判定读仿真真值，按任务设计时写定的成功条件检查，告诉评测脚本是否成功、是否结束；评测脚本统计成功率。</desc>
 <rect width="920" height="548" fill="#FFFFFF"/>
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">策略在环境外；成功由环境按事先写好的规则判定</text>
-<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">以 RoboTwin「把空杯放到杯垫上」为例；灰底大框是一次 step(动作) 的内部</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">以 RoboTwin「把空杯放到杯垫上」为例；一个动作含 12 个关节目标角和 2 个夹爪目标值</text>
 <rect x="204.0" y="168.0" width="552.0" height="258.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
 <text x="218.0" y="192.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">环境：一次 step(动作) 的内部</text>
 <rect x="24.0" y="222.0" width="150.0" height="64.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 358" width="920" height="358" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">拉动请求相同，抽屉的开口却可能不同</title>
+<desc id="d">请求拉动共 16 厘米。假设开口需要 12 厘米，开到 7 厘米还差 5 厘米，开到 16 厘米有 4 厘米余量。</desc>
+<rect width="920" height="358" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">拉动请求相同，抽屉的开口却可能不同</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每次请求向外拉 4 cm，共四次。虚线是物体和手指需要的最小开口</text>
+<path d="M24 132H186V166H24V258H186V276H24Z" fill="#CBC8BD"/>
+<path d="M186 166H284V254H186Z" fill="#F0BE00" fill-opacity="0.32"/>
+<path d="M34 250H284V174m0 24h13v28h-13" fill="none" stroke="#383630" stroke-width="6"/>
+<path d="M354 138V270" stroke="#1F2328" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M480 132H642V166H480V258H642V276H480Z" fill="#CBC8BD"/>
+<path d="M642 166H866V254H642Z" fill="#F0BE00" fill-opacity="0.32"/>
+<path d="M490 250H866V174m0 24h13v28h-13" fill="none" stroke="#383630" stroke-width="6"/>
+<path d="M810 138V270" stroke="#1F2328" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="24.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">假设开到 7 cm</text>
+<text x="354.0" y="127.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">12 cm</text>
+<text x="24.0" y="308.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">还差 5 cm</text>
+<text x="480.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">假设开到 16 cm</text>
+<text x="810.0" y="127.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">12 cm</text>
+<text x="480.0" y="308.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">开口够大，还余 4 cm</text>
+<text x="900" y="333" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">脚本请求 · 开口与门槛为假设</text>
+</svg>

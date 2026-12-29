@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">清单走完了，盒子里一个玩具也没有</title>
+<desc id="d">四格连环画。第一格机器人拿着积木站在起点；第二格走到盒边，盖子没有打开；第三格去球那边，手里有积木，拿不起球；第四格清单走完，盒盖仍关着，三个玩具都不在盒子里。</desc>
+<rect width="920" height="470" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">清单走完了，盒子里一个玩具也没有</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">开始时手里已经拿着积木；清单第二步是开盖，而开盖要空出手</text>
+<path d="M24 212H444" stroke="#A6A296" stroke-width="1.5"/>
+<path d="M476 212H896" stroke="#A6A296" stroke-width="1.5"/>
+<path d="M24 402H444" stroke="#A6A296" stroke-width="1.5"/>
+<path d="M476 402H896" stroke="#A6A296" stroke-width="1.5"/>
+<path d="M369 172V212H431V172" fill="#E1DFD6" stroke="#383630" stroke-width="3" stroke-linejoin="round"/>
+<path d="M431 172H369" stroke="#383630" stroke-width="6" stroke-linecap="round"/>
+<circle cx="152" cy="201" r="11" fill="#F0BE00"/>
+<path transform="translate(230 212)" d="M-15 -8Q-13 0 -3 0H5Q13 0 13 -8Q13 -11 9 -11Q13 -14 11 -19Q9 -24 3 -23Q-3 -22 -3 -15Q-3 -11 -8 -11Q-13 -11 -15 -14Z" fill="#F0BE00"/>
+<path transform="translate(230 212)" d="M11 -19L18 -17L11 -15Z" fill="#CC9C00"/>
+<path d="M56 188V120L92 132V142" fill="none" stroke="#A6A296" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="188" width="40" height="18" rx="6" fill="#383630"/>
+<circle cx="45" cy="207" r="5" fill="#383630"/>
+<circle cx="67" cy="207" r="5" fill="#383630"/>
+<rect x="82" y="150" width="20" height="20" rx="2.5" fill="#F0BE00"/>
+<path d="M81 156v-12h22v12" fill="none" stroke="#383630" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M821 172V212H883V172" fill="#E1DFD6" stroke="#383630" stroke-width="3" stroke-linejoin="round"/>
+<path d="M883 172H821" stroke="#383630" stroke-width="6" stroke-linecap="round"/>
+<circle cx="604" cy="201" r="11" fill="#F0BE00"/>
+<path transform="translate(682 212)" d="M-15 -8Q-13 0 -3 0H5Q13 0 13 -8Q13 -11 9 -11Q13 -14 11 -19Q9 -24 3 -23Q-3 -22 -3 -15Q-3 -11 -8 -11Q-13 -11 -15 -14Z" fill="#F0BE00"/>
+<path transform="translate(682 212)" d="M11 -19L18 -17L11 -15Z" fill="#CC9C00"/>
+<path d="M772 188V120L824 132V142" fill="none" stroke="#A6A296" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="752" y="188" width="40" height="18" rx="6" fill="#383630"/>
+<circle cx="761" cy="207" r="5" fill="#383630"/>
+<circle cx="783" cy="207" r="5" fill="#383630"/>
+<rect x="814" y="150" width="20" height="20" rx="2.5" fill="#F0BE00"/>
+<path d="M813 156v-12h22v12" fill="none" stroke="#383630" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 362V402H431V362" fill="#E1DFD6" stroke="#383630" stroke-width="3" stroke-linejoin="round"/>
+<path d="M431 362H369" stroke="#383630" stroke-width="6" stroke-linecap="round"/>
+<circle cx="152" cy="391" r="11" fill="#F0BE00"/>
+<path transform="translate(230 402)" d="M-15 -8Q-13 0 -3 0H5Q13 0 13 -8Q13 -11 9 -11Q13 -14 11 -19Q9 -24 3 -23Q-3 -22 -3 -15Q-3 -11 -8 -11Q-13 -11 -15 -14Z" fill="#F0BE00"/>
+<path transform="translate(230 402)" d="M11 -19L18 -17L11 -15Z" fill="#CC9C00"/>
+<path d="M114 378V310L150 332V358" fill="none" stroke="#A6A296" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="94" y="378" width="40" height="18" rx="6" fill="#383630"/>
+<circle cx="103" cy="397" r="5" fill="#383630"/>
+<circle cx="125" cy="397" r="5" fill="#383630"/>
+<rect x="140" y="366" width="20" height="20" rx="2.5" fill="#F0BE00"/>
+<path d="M139 372v-12h22v12" fill="none" stroke="#383630" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M821 362V402H883V362" fill="#E1DFD6" stroke="#383630" stroke-width="3" stroke-linejoin="round"/>
+<path d="M883 362H821" stroke="#383630" stroke-width="6" stroke-linecap="round"/>
+<circle cx="604" cy="391" r="11" fill="#F0BE00"/>
+<path transform="translate(682 402)" d="M-15 -8Q-13 0 -3 0H5Q13 0 13 -8Q13 -11 9 -11Q13 -14 11 -19Q9 -24 3 -23Q-3 -22 -3 -15Q-3 -11 -8 -11Q-13 -11 -15 -14Z" fill="#F0BE00"/>
+<path transform="translate(682 402)" d="M11 -19L18 -17L11 -15Z" fill="#CC9C00"/>
+<path d="M772 378V310L808 322V332" fill="none" stroke="#A6A296" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="752" y="378" width="40" height="18" rx="6" fill="#383630"/>
+<circle cx="761" cy="397" r="5" fill="#383630"/>
+<circle cx="783" cy="397" r="5" fill="#383630"/>
+<rect x="798" y="340" width="20" height="20" rx="2.5" fill="#F0BE00"/>
+<path d="M797 346v-12h22v12" fill="none" stroke="#383630" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24.0" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">开始：手里拿着积木</text>
+<text x="476.0" y="240.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">第 2 步：开盖，没打开</text>
+<text x="24.0" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">第 4 步：拿球，没拿起来</text>
+<text x="476.0" y="430.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">第 14 步：清单走完</text>
+<text x="900" y="445" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">示意 · 第 9 章玩具世界</text>
+</svg>

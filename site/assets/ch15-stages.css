@@ -1,0 +1,37 @@
+.delivery .st-bar, .delivery .st-seg { flex-wrap: wrap; max-width: 100%; }
+.delivery .st-btn, .delivery .st-seg button { padding-inline: 12px; }
+.delivery .st-seg { row-gap: 3px; }
+.delivery .st-extra { max-width: var(--measure); margin: 0 auto; }
+.delivery .d-controls, .delivery .d-group { display: flex; gap: 7px 12px; flex-wrap: wrap; align-items: center; }
+.delivery .d-controls { margin: 10px auto 15px; gap: 10px 24px; }
+.delivery .d-title { font-weight: 650; font-size: 16px; fill: var(--ink); }
+.delivery .d-stroke { stroke: var(--g3); stroke-linecap: round; fill: none; stroke-linejoin: round; }
+.delivery .d-dots { stroke: var(--belief); stroke-linecap: round; stroke-width: 3; stroke-dasharray: .1 6; fill: none; }
+.delivery .d-slider { max-width: var(--measure); margin: 7px auto; display: flex; gap: 10px; align-items: center; }
+.delivery .d-slider input { flex: 1; min-width: 75px; height: 34px; accent-color: var(--ink); cursor: ew-resize; }
+.delivery .d-slider output { color: var(--ink); font-family: var(--mono); min-width: 4em; text-align: right; }
+.delivery .grab.by-pointer { outline: none; }
+.delivery .d-summary { max-width: var(--measure); margin: 4px auto; font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; font-variant-numeric: tabular-nums; }
+.delivery .d-summary b { color: var(--ink); font-size: 15px; }
+.delivery .d-window-input { max-width: var(--measure); margin: 0 auto; }
+.delivery .d-window-input label { display: inline-flex; align-items: center; gap: 10px; }
+.delivery select, .d-review select { color: var(--ink); padding: 6px 10px; background: var(--sheet); border: 1px solid var(--rule-2); border-radius: 8px; font: inherit; }
+.delivery .d-window-input[hidden], .delivery [hidden] { display: none; }
+.d-review { font: 14px/1.7 var(--sans); margin: 1em auto; max-width: var(--measure); color: var(--ink-2); }
+.d-review textarea { font: 15px/1.7 var(--sans); width: 100%; margin-top: .5em; padding: 7px 10px; border: 1px solid var(--rule-2); border-radius: 5px; color: var(--ink); background: transparent; resize: vertical; }
+.d-review textarea::placeholder { color: var(--ink-3); }
+.d-review textarea:focus-visible, .d-review :is(button,select):focus-visible, .delivery :is(select,input):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.d-review .d-actions { display: flex; gap: 10px 15px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.d-review .d-actions label { display: inline-flex; gap: 10px; align-items: center; }
+.d-review .d-actions button { flex-shrink: 0; }
+.d-review .d-first { white-space: pre-wrap; overflow-wrap: anywhere; }
+@container (max-width: 435px) {
+  .delivery .st-btn, .delivery .st-seg button { padding-inline: 9px; font-size: 13px; }
+  .delivery .d-controls { gap: 7px 11px; }
+  .delivery .d-group { gap: 6px 8px; }
+  .delivery .d-title { font-size: 14px; }
+}
+@media print { .d-review { display: none; } }
+
+/* 验收题内保持正文列宽，窄屏和无脚本图都留在任务框内。 */
+.task-body :is(.delivery, #fig-15-5, #fig-15-5-static) { width: 100%; margin-inline: 0; }

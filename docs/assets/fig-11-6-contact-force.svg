@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 367" width="920" height="367" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">中间那一次没有超限，仍有近四成的接触超过了 30 牛</title>
+<desc id="d">两万次误差中有 10,029 次压到桌面。横向自由的关节弹簧组有 3,916 次超过 30 牛，直接设每米 2,000 牛的一组有 33 次。</desc>
+<rect width="920" height="367" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">中间那一次没有超限，仍有近四成的接触超过了 30 牛</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">桌面无摩擦，横向可滑。所有设置共用同一批高度误差，正值表示目标低于桌面</text>
+<polyline points="30.0,171.0 890.0,171.0" fill="none" stroke="#CBC8BD" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="30.0,222.0 890.0,222.0" fill="none" stroke="#CBC8BD" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="30.0,273.0 890.0,273.0" fill="none" stroke="#CBC8BD" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">设置</text>
+<text x="270.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">法向刚度</text>
+<text x="450.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">力的中位数</text>
+<text x="615.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">超过 30 牛</text>
+<text x="802.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">占接触次数</text>
+<text x="30.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">两关节各 1,000 N·m/rad</text>
+<text x="270.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">7,027 N/m</text>
+<text x="450.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">23.6 N</text>
+<text x="615.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">3,916 / 10,029</text>
+<text x="802.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">39.0%</text>
+<text x="30.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">在手上直接设刚度</text>
+<text x="270.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">2,000 N/m</text>
+<text x="450.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">6.7 N</text>
+<text x="615.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">33 / 10,029</text>
+<text x="802.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">0.3%</text>
+<text x="30.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">在手上直接设刚度</text>
+<text x="270.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">200 N/m</text>
+<text x="450.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.7 N</text>
+<text x="615.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0 / 10,029</text>
+<text x="802.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">0.0%</text>
+<text x="30.0" y="314.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">另有 9,971 次目标高于桌面，没有接触。</text>
+<text x="900" y="342" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 高度误差抽样与局部静态模型</text>
+</svg>

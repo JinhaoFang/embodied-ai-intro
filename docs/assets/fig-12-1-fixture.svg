@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 375" width="840" height="375" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">一个凸包会封住槽口，分成三块才能留出空隙</title>
+<desc id="d">同一只凹槽底座，外观看得见缺口。单个凸包会封住入口，拆成底板和两面侧壁，居中的榫头才有空隙。</desc>
+<rect width="840" height="375" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">一个凸包会封住槽口，分成三块才能留出空隙</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">同一个请求位置。黄色是榫头，灰色是底座。虚线标出榫头和凸包重叠的部分。</text>
+<rect x="50" y="264" width="200" height="40" rx="0" fill="#A6A296"/>
+<rect x="50" y="184" width="50" height="80" rx="0" fill="#A6A296"/>
+<rect x="200" y="184" width="50" height="80" rx="0" fill="#A6A296"/>
+<rect x="130" y="124" width="40" height="110" rx="0" fill="#F0BE00"/>
+<rect x="320" y="184" width="200" height="120" rx="0" fill="#A6A296"/>
+<rect x="400" y="124" width="40" height="110" rx="0" fill="#F0BE00"/>
+<polyline points="400.0,184.0 440.0,184.0 440.0,234.0 400.0,234.0 400.0,184.0" fill="none" stroke="#1F2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="590" y="264" width="200" height="40" rx="0" fill="#A6A296"/>
+<rect x="590" y="184" width="50" height="80" rx="0" fill="#A6A296"/>
+<rect x="740" y="184" width="50" height="80" rx="0" fill="#A6A296"/>
+<polyline points="590.0,264.0 640.0,264.0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="740.0,264.0 790.0,264.0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="670" y="124" width="40" height="110" rx="0" fill="#F0BE00"/>
+<text x="150.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">外观</text>
+<text x="150.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">槽口清楚可见</text>
+<text x="420.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">碰撞体 · 一个凸包</text>
+<text x="420.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">请求位置与底座重叠</text>
+<text x="690.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">碰撞体 · 三个长方体</text>
+<text x="690.0" y="332.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">榫头与两壁都有间隙</text>
+<text x="820" y="350" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 教学截面，只检查两个形状是否相交</text>
+</svg>

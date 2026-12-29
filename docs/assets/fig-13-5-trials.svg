@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 386" width="880" height="386" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">训练时拿到过，评测时未必会拿</title>
+<desc id="d">训练 100 局时，只奖励拿起的 50 组里有 29 组曾拿起，只有 2 组评测拿起。靠近给分的 50 组练到 800 局全部曾拿起，评测却一组也没拿起。</desc>
+<rect width="880" height="386" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">训练时拿到过，评测时未必会拿</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每格两行，上行是训练中至少拿起一次的组数，下行是评测拿起的组数。每条满格为 50 组。</text>
+<rect x="170" y="127.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="127.5" width="24.0" height="9" fill="#A6A296"/>
+<rect x="170" y="152.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="152.5" width="1.6" height="9" fill="#383630"/>
+<rect x="310" y="127.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="127.5" width="46.4" height="9" fill="#A6A296"/>
+<rect x="310" y="152.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="152.5" width="3.2" height="9" fill="#383630"/>
+<rect x="450" y="127.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="127.5" width="65.6" height="9" fill="#A6A296"/>
+<rect x="450" y="152.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="152.5" width="20.8" height="9" fill="#383630"/>
+<rect x="590" y="127.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="590" y="127.5" width="68.8" height="9" fill="#A6A296"/>
+<rect x="590" y="152.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="590" y="152.5" width="56.0" height="9" fill="#383630"/>
+<rect x="730" y="127.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="127.5" width="75.2" height="9" fill="#A6A296"/>
+<rect x="730" y="152.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="152.5" width="72.0" height="9" fill="#383630"/>
+<rect x="170" y="207.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="207.5" width="11.2" height="9" fill="#A6A296"/>
+<rect x="170" y="232.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="232.5" width="1.6" height="9" fill="#383630"/>
+<rect x="310" y="207.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="207.5" width="35.2" height="9" fill="#A6A296"/>
+<rect x="310" y="232.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="232.5" width="3.2" height="9" fill="#383630"/>
+<rect x="450" y="207.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="207.5" width="68.8" height="9" fill="#A6A296"/>
+<rect x="450" y="232.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="232.5" width="6.4" height="9" fill="#383630"/>
+<rect x="590" y="207.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="590" y="207.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="590" y="232.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="207.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="207.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="730" y="232.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="287.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="287.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="170" y="312.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="170" y="312.5" width="49.6" height="9" fill="#383630"/>
+<rect x="310" y="287.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="287.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="310" y="312.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="310" y="312.5" width="80.0" height="9" fill="#383630"/>
+<rect x="450" y="287.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="287.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="450" y="312.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="450" y="312.5" width="80.0" height="9" fill="#383630"/>
+<rect x="590" y="287.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="590" y="287.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="590" y="312.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="590" y="312.5" width="80.0" height="9" fill="#383630"/>
+<rect x="730" y="287.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="287.5" width="80.0" height="9" fill="#A6A296"/>
+<rect x="730" y="312.5" width="80" height="9" fill="#E1DFD6"/>
+<rect x="730" y="312.5" width="80.0" height="9" fill="#383630"/>
+<text x="30.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">每组练几局</text>
+<text x="22.0" y="150.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">稀疏</text>
+<text x="142.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">曾拿起</text>
+<text x="142.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="end" font-weight="700">评测</text>
+<text x="222.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">50 局</text>
+<text x="282.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">15</text>
+<text x="282.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">1</text>
+<text x="362.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">100 局</text>
+<text x="422.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">29</text>
+<text x="422.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">2</text>
+<text x="502.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">200 局</text>
+<text x="562.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">41</text>
+<text x="562.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">13</text>
+<text x="642.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">400 局</text>
+<text x="702.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">43</text>
+<text x="702.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">35</text>
+<text x="782.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">800 局</text>
+<text x="842.0" y="137.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">47</text>
+<text x="842.0" y="162.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">45</text>
+<text x="22.0" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">靠近给分</text>
+<text x="142.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">曾拿起</text>
+<text x="142.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="end" font-weight="700">评测</text>
+<text x="282.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">7</text>
+<text x="282.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">1</text>
+<text x="422.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">22</text>
+<text x="422.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">2</text>
+<text x="562.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">43</text>
+<text x="562.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">4</text>
+<text x="702.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="702.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">0</text>
+<text x="842.0" y="217.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="842.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">0</text>
+<text x="22.0" y="310.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">势函数塑形</text>
+<text x="142.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">曾拿起</text>
+<text x="142.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="end" font-weight="700">评测</text>
+<text x="282.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="282.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">31</text>
+<text x="422.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="422.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">50</text>
+<text x="562.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="562.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">50</text>
+<text x="702.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="702.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">50</text>
+<text x="842.0" y="297.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">50</text>
+<text x="842.0" y="322.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end" font-weight="700">50</text>
+<text x="860" y="361" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 网格 Q 学习 · 种子 1–50</text>
+</svg>

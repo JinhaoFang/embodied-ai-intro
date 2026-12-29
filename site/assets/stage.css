@@ -1,0 +1,107 @@
+/* 可操作的场景与闭环图。没有底板和边框，直接画在纸面上。颜色约定见 site.css 开头。 */
+.st { container-type: inline-size; font: 14px/1.7 var(--sans); color: var(--ink); scroll-margin-top: 80px; }
+.st-anchor { position: absolute; margin-top: -90px; }
+.st-src { display: none; }
+.st-ask { max-width: var(--measure); margin: 0 auto 6px !important; font: 600 19px/1.6 var(--serif); }
+.st-svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+.st-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 28px; max-width: var(--measure); margin: 10px auto 0; }
+.st-say { flex: 1 1 320px; margin: 0 !important; min-height: 3.6em; font-size: 15.5px; line-height: 1.8; }
+.st-say b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.st-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.st-bar:empty { display: none; }
+.st-foot:has(.st-bar:empty) .st-say { min-height: 1.8em; }
+.st-cap { max-width: var(--measure); margin: 12px auto 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 !important; }
+.st-btn, .st-seg button { min-height: 36px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: 18px; background: none; color: var(--ink); font: 500 13.5px/1 var(--sans); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.st-btn:hover, .st-seg button:hover { border-color: var(--ink); }
+.st-btn:active { transform: translateY(1px); }
+.st-btn.is-main { background: var(--accent); border-color: var(--accent); color: #1e1d19; font-weight: 650; }
+.st-btn.is-main:hover { border-color: var(--ink); }
+.st-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.st-seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 18px; }
+.st-seg button { border: 0; border-radius: 17px; min-height: 34px; }
+.st-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.st :is(button, .grab, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.st .t { font: 400 13px var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.st .t.b { font-weight: 650; fill: var(--ink); }
+.st .t.s { font-size: 12px; fill: var(--ink-3); }
+.st .t.n { font: 500 13px var(--mono); }
+.st .t.big { font: 700 22px var(--serif); fill: var(--ink); }
+.st .t.halo { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+
+.cloud { fill: none; stroke: var(--belief); stroke-linecap: round; }
+.cloud.on-cup { stroke: #4a3700; }
+.cup-body { fill: var(--cup); }
+.cup-side { fill: var(--cup-shade); opacity: .55; }
+.cup-rim { fill: var(--cup-shade); }
+.cup-in { fill: var(--cup-in); }
+.cup.is-out > * { fill: none; stroke: var(--g3); stroke-width: 3; stroke-dasharray: 9 8; opacity: 1; }
+.cup.is-out .cup-side { stroke: none; }
+.grip-stem { stroke: var(--g2); fill: none; }
+.grip-palm { fill: var(--g5); }
+.grip-finger { stroke: var(--g5); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.cam-body { fill: var(--g5); }
+.cam-hood { fill: var(--g4); }
+.cam-dot { fill: var(--g2); }
+.st .table { fill: var(--g1); }
+.st .edge { stroke: var(--g3); stroke-width: 1.5; fill: none; }
+.st .hair { stroke: var(--rule-2); stroke-width: 1; fill: none; }
+.st .ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.st .ink { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.st .ray { stroke: var(--g4); stroke-width: 1.5; fill: none; }
+.st .fan { fill: var(--g1); opacity: .75; }
+
+/* 能拖的东西：手形指针，第一次看到时轻轻晃一下 */
+.grab { cursor: grab; touch-action: none; outline: none; }
+.grab.is-held { cursor: grabbing; }
+.knob { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.grab:hover .knob, .grab.is-held .knob { fill: var(--accent); }
+.grab:focus-visible .knob { fill: var(--accent); stroke-width: 3; }
+.st:not(.is-touched) .knob { animation: knob 2.2s ease-in-out infinite; }
+@keyframes knob { 50% { fill: var(--accent); } }
+.hit { fill: transparent; stroke: none; }
+
+/* 正文里的数字：跟着图变，也能直接拖 */
+.v { padding: 0 .12em; border-bottom: 2px solid var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color .5s; }
+.v.is-drag { cursor: ew-resize; touch-action: none; border-bottom-style: dashed; }
+.v.is-lit { background: var(--mark); transition: none; }
+.v:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* 闭环 */
+.loop .st-scene { margin-bottom: 4px; }
+.loop-track { fill: none; stroke: var(--rule-2); stroke-width: 1.5; }
+.loop-side { fill: none; stroke: var(--rule-2); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.loop-token { fill: var(--g4); transition: opacity .2s; }
+.loop-token.is-on { fill: var(--belief); }
+.loop-node { cursor: pointer; outline: none; }
+.loop-node circle { fill: var(--paper); stroke: var(--g4); stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.loop-node path { fill: none; stroke: var(--g5); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.loop-node .t { fill: var(--ink-2); }
+.loop-node .t.b { fill: var(--ink); font-size: 14.5px; }
+.loop-node circle.hit { fill: transparent; stroke: none; }
+.loop-node.is-here circle.disc { fill: var(--accent); stroke: var(--accent); }
+.loop-node.is-here path { stroke: #1e1d19; }
+.loop-node.is-sel circle.halo { stroke: var(--ink); }
+.loop-node circle.halo { fill: none; stroke: transparent; stroke-width: 2; }
+.loop-node:hover circle.halo, .loop-node:focus-visible circle.halo { stroke: var(--ink-3); }
+.loop-node.is-cut circle.disc { fill: var(--paper); stroke: var(--ink); stroke-dasharray: 3 4; }
+.loop-node.is-cut path { stroke: var(--g3); }
+.loop-cut { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.loop-arm { stroke: var(--g3); stroke-linecap: round; fill: none; }
+.loop-arm.is-in { stroke: var(--g1); }
+.loop-joint { fill: var(--g5); }
+.loop-ok circle { fill: var(--ink); }
+.loop-ok path { stroke: var(--paper); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.loop .st-say b { font: 700 17px var(--serif); }
+.loop .st-say { min-height: 5.6em; }
+.loop-links { color: var(--ink-3); font-size: 13.5px; }
+.loop-links a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@container (max-width: 560px) {
+  .st-say { flex-basis: 100%; }
+  .st-ask { font-size: 17.5px; }
+}
+@media print { .st { display: none; } .st-src { display: block; } }
+.st-seg button { white-space: nowrap; }
+@media (max-width: 480px) { .st-seg button { padding-inline: 10px; font-size: 13px; } }

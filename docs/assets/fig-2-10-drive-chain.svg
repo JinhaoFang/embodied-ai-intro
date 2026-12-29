@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
 <title id="t">控制器输出的力矩要经过驱动器、电机和减速器，才变成关节的转动</title>
-<desc id="d">从左到右：控制器算出力矩指令，等于电流指令；驱动器调整电压使电流达到要求；电机输出力矩；减速器放大力矩、降低转速；关节转动。编码器测出实际角度和速度，送回控制器。控制器的目标来自轨迹生成。</desc>
+<desc id="d">从左到右：控制器算出力矩指令，再换算为电流指令；驱动器调整电压使电流达到要求；电机输出力矩；减速器放大力矩、降低转速；关节转动。编码器测出实际角度和速度，送回控制器。控制器的目标来自轨迹生成。</desc>
 <rect width="920" height="380" fill="#FFFFFF"/>
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">控制器输出的力矩要经过驱动器、电机和减速器，才变成关节的转动</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">编码器把实际角度送回控制器，构成关节自己的闭环，比“观测 → 策略 → 动作”那一圈快得多</text>
@@ -28,8 +28,8 @@
 <path d="M756.0,307.0 L94.0,307.0 L94.0,216.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M94.0,92.0 L94.0,146.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M207.0,181.0 L198.0,176.5 L198.0,185.5 Z" fill="#57606A"/>
-<text x="185.5" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">力矩指令</text>
-<text x="185.5" y="143.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">= 电流指令</text>
+<text x="185.5" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">把力矩指令</text>
+<text x="185.5" y="143.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">换算为电流指令</text>
 <path d="M390.0,181.0 L381.0,176.5 L381.0,185.5 Z" fill="#57606A"/>
 <text x="368.5" y="126.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">调电压</text>
 <text x="368.5" y="143.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">让电流达标</text>

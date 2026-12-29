@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 422" width="880" height="422" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同样是去拿杯子，给靠近多加一分，车却留在了杯边</title>
+<desc id="d">同一开局下，靠近给分的小车在第 16 步隔着一格伸手，60 步都没拿起。只奖励拿起的小车在第 15 步拿到了杯子。</desc>
+<rect width="880" height="422" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同样是去拿杯子，给靠近多加一分，车却留在了杯边</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">从左下角出发，灰条是墙。每幅图描出一条评测路线，走过多次的格子重合。</text>
+<rect x="196" y="317" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="196" y="281" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="196" y="245" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="196" y="209" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="196" y="173" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="616" y="317" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="616" y="281" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="616" y="245" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="616" y="209" width="24" height="34" rx="2" fill="#A6A296"/>
+<rect x="616" y="173" width="24" height="34" rx="2" fill="#A6A296"/>
+<polyline points="64.0,334.0 64.0,298.0 64.0,262.0 100.0,262.0 136.0,262.0 172.0,262.0 172.0,226.0 172.0,190.0 172.0,154.0 208.0,154.0 244.0,154.0 244.0,118.0 280.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 352.0,118.0 352.0,154.0 352.0,118.0 316.0,118.0 316.0,118.0 352.0,118.0 352.0,154.0 352.0,154.0 352.0,118.0 352.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0 352.0,118.0 316.0,118.0 352.0,118.0 352.0,118.0 352.0,154.0 352.0,154.0 352.0,118.0 352.0,154.0 352.0,154.0 352.0,154.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,154.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,118.0 352.0,154.0 352.0,154.0 352.0,118.0 352.0,118.0 316.0,118.0 316.0,118.0 316.0,118.0" fill="none" stroke="#383630" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="484.0,334.0 484.0,298.0 520.0,298.0 556.0,298.0 556.0,262.0 556.0,226.0 592.0,226.0 592.0,190.0 592.0,154.0 628.0,154.0 628.0,118.0 664.0,118.0 700.0,118.0 736.0,118.0 772.0,118.0 772.0,118.0" fill="none" stroke="#383630" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="100.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="136.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="172.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="208.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="208.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="244.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="280.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="316.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="352.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="64.0" cy="334.0" r="6" fill="#FFFFFF" stroke="#383630" stroke-width="2.5"/>
+<circle cx="316.0" cy="118.0" r="9" fill="#383630"/>
+<g transform="translate(352 118) scale(1.0)"><path d="M-12 -12L-9 11Q0 14 9 11L12 -12Z" fill="#F0BE00"/><ellipse cy="-12" rx="12" ry="3" fill="#CC9C00"/></g>
+<text x="64.0" y="92.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">靠近也给分</text>
+<text x="64.0" y="374.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">第 16 步隔空抓，60 步里有 48 步留在杯旁</text>
+<circle cx="484.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="520.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="556.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="592.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="628.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="628.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="664.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="700.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="736.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="334.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="298.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="262.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="226.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="190.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="154.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="772.0" cy="118.0" r="2.3" fill="#CBC8BD"/>
+<circle cx="484.0" cy="334.0" r="6" fill="#FFFFFF" stroke="#383630" stroke-width="2.5"/>
+<circle cx="772.0" cy="118.0" r="9" fill="#383630"/>
+<g transform="translate(772 118) scale(1.0)"><path d="M-12 -12L-9 11Q0 14 9 11L12 -12Z" fill="#F0BE00"/><ellipse cy="-12" rx="12" ry="3" fill="#CC9C00"/></g>
+<text x="484.0" y="92.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">只奖励拿起</text>
+<text x="484.0" y="374.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">第 15 步拿起，任务结束</text>
+<text x="860" y="397" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 网格 Q 学习 · 种子 1 · 训练 800 局</text>
+</svg>

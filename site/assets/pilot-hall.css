@@ -1,0 +1,17 @@
+.pilot-hall .st-extra { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0 5px; }
+.pilot-hall .st-extra>div { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; color:var(--ink-2); }
+.pilot-hall .st-extra .st-seg { color:var(--ink); }
+.pilot-lobby { --i-dark: var(--g5); }
+[data-theme="dark"] .pilot-lobby { --i-dark: var(--g1); }
+.pilot-lobby .grab { cursor:ew-resize; }
+.pilot-lobby .st-bar { gap:6px; }
+.pilot-lobby .st-say { flex-basis:260px; }
+@container (max-width:405px) {
+  .pilot-hall .st-seg button, .pilot-lobby .st-btn {padding:0 10px;}
+  .pilot-hall .st-extra>div {font-size:13px;}
+  .pilot-hall .st-extra>div {flex:1 1 100%;justify-content:space-between;}
+}
+@container (max-width:315px) {
+  .pilot-hall .st-extra>div {display:grid;gap:3px;}
+  .pilot-lobby .st-btn {padding:0 8px; font-size:13px;}
+}

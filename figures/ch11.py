@@ -1,10 +1,7 @@
-"""
-第 11 章的图：图 11.2 杠杆的两面（转角放大成位移，力变成力矩）；图 11.3 雅可比与奇异位形；图 11.4 接触力。
-图 11.2 是单连杆的手算几何；图 11.3、11.4 读 experiments/data/ch10_arm_motion.csv（实验脚本与第 10 章共用，--csv 生成），数字与正文一致。
-这是二维玩具模型里的计算结果，不是 RoboTwin 的控制器或真实机械臂，边界见实验脚本文件头。
-"""
+"""第 11 章。手臂速度、跟踪与接触取 ch10_arm_motion，图 11.7 仅按字段来源构造示意记录。"""
 
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -12,142 +9,161 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "experiments"))
 sys.path.insert(0, str(ROOT / "figures"))
-from figstyle import Figure, INK, INK_2, INK_3, PANEL, RULE, ROLES, SERIES  # noqa: E402
-import ch10_arm_motion as m  # noqa: E402
+from figstyle import Figure, INK, INK_2, CUP, CUP_SHADE, WORLD, BELIEF  # noqa: E402
 from ch10 import read_rows  # noqa: E402
-
-BLUE, VERMILION, GREEN, ORANGE = SERIES[0], SERIES[1], SERIES[2], SERIES[3]
-LEVER_L = 0.55
-LEVER_MID = 0.30
-LEVER_DTH = 0.1
-LEVER_F = 10.0
+import ch10_arm_motion as m  # noqa: E402
 
 
-def lever_figure():
-    W, H = 920, 470
-    f = Figure("fig-11-2-lever", W, H,
-               title="同一根杆的两面：关节转角放大成手的位移，手上的力变成关节的力矩",
-               subtitle=f"单连杆，长 {LEVER_L:g} m；离关节越远，放大倍数越大，倍数都是到关节的距离",
-               evidence="计算 · 单连杆手算",
-               alt=(f"左图：一根 {LEVER_L:g} 米的杆绕关节转 {LEVER_DTH:g} 弧度，杆中间 {LEVER_MID:g} 米处的点移动约 {LEVER_MID * LEVER_DTH * 100:.0f} 厘米，杆端移动约 {LEVER_L * LEVER_DTH * 100:.1f} 厘米。"
-                    f"右图：同一根水平的杆，杆端受 {LEVER_F:g} 牛向下的力，关节感到 {LEVER_F * LEVER_L:.1f} 牛·米的力矩；同样的力压在 {LEVER_MID:g} 米处，只有 {LEVER_F * LEVER_MID:.1f} 牛·米。"))
-    s = 560.0
-    for left, title, sub in ((24, "转角 → 位移：位移 = 距离 × 转角", f"关节转 {LEVER_DTH:g} rad（约 5.7°）"),
-                             (474, "力 → 力矩：力矩 = 力 × 力臂", f"手上压 {LEVER_F:g} N 的力")):
-        f.container(left, 100, 422, 320)
-        f.text(left + 16, 128, title, 15, INK, bold=True)
-        f.text(left + 16, 150, sub, 13, INK_2)
-    px, py = 64, 330
-    end0 = (px + s * LEVER_L, py)
-    end1 = (px + s * LEVER_L * math.cos(LEVER_DTH), py - s * LEVER_L * math.sin(LEVER_DTH))
-    f.polyline([(px, py), end0], INK_3, 6)
-    f.polyline([(px, py), end1], BLUE, 6)
-    for r, label, color, dx, dy, anchor in ((LEVER_MID, f"{LEVER_MID * LEVER_DTH * 100:.0f} cm", GREEN, -10, -16, "end"),
-                                            (LEVER_L, f"{LEVER_L * LEVER_DTH * 100:.1f} cm", VERMILION, 10, -2, "start")):
-        pts = [(px + s * r * math.cos(t * LEVER_DTH / 20), py - s * r * math.sin(t * LEVER_DTH / 20)) for t in range(21)]
-        f.polyline(pts, color, 3)
-        f.dot(*pts[-1], 5, color)
-        f.text(pts[-1][0] + dx, pts[-1][1] + dy, label, 14, color, anchor, bold=True)
-    f.dot(px, py, 8, INK)
-    f.text(px, py + 30, "关节", 13, INK_2, "middle")
-    f.text(px + s * LEVER_MID, py + 30, f"{LEVER_MID:g} m 处", 12, INK_2, "middle")
-    f.text(end0[0], py + 30, f"{LEVER_L:g} m 处", 12, INK_2, "middle")
-    f.text(244, 400, "灰：转之前　蓝：转之后", 12, INK_2, "middle")
+def sheet(suffix, height, title, subtitle, alt, evidence="计算 · 两连杆平面模型"):
+    return Figure("fig-11-" + suffix, 920, height, title=title, subtitle=subtitle,
+                  evidence=evidence, alt=alt)
 
-    qx, qy = 514, 260
-    qend = (qx + s * LEVER_L, qy)
-    f.polyline([(qx, qy), qend], BLUE, 6)
-    f.dot(qx, qy, 8, INK)
-    f.text(qx, qy + 30, "关节", 13, INK_2, "middle")
-    f.arrow([(qend[0], qy - 70), (qend[0], qy - 8)], kind="focus", label=f"{LEVER_F:g} N", label_at=(qend[0] - 10, qy - 60), anchor="end")
-    mid = qx + s * LEVER_MID
-    f.arrow([(mid, qy - 70), (mid, qy - 8)], kind="rule", label=f"{LEVER_F:g} N", label_at=(mid - 10, qy - 60), anchor="end")
-    f.text(qend[0], qy + 30, f"力矩 {LEVER_F * LEVER_L:.1f} N·m", 14, VERMILION, "middle", bold=True)
-    f.text(mid, qy + 30, f"{LEVER_F * LEVER_MID:.1f} N·m", 14, GREEN, "middle", bold=True)
-    f.text(684, 360, "同样的力，离关节越远，关节越吃力", 13, INK_2, "middle")
-    f.text(684, 384, "电机能出的力矩有上限，手伸得越远能举的越轻", 13, INK_2, "middle")
+
+def press():
+    f = sheet("1-press", 350, "停在同一个高度，手上的力可以相差好几倍",
+              "两边都是硬桌面，目标都比桌面低 5 毫米。弹簧表示手偏离目标时控制器会把它拉回去",
+              "两只手的目标都在桌面下方 5 毫米，手都停在桌面上。左手下压力为 10 牛，右手约为 35 牛。",
+              "计算 · 单个接触点的静态估算")
+    k = m.normal_stiffness(m.JOINT_STIFFNESS)
+    for x, title, stiffness, thick in ((210, "软一些", 2000, 2.5), (650, "硬一些", k, 5.5)):
+        f.text(x-52, 106, title, 15, INK, "middle", True)
+        f.polyline([(x-187, 226), (x+186, 226)], WORLD[1], 8)
+        f.polyline([(x-187, 222), (x+186, 222)], WORLD[3], 1.5)
+        f.polyline([(x-52, 123), (x-52, 135)] +
+                   [(x-52 + (-1)**i * 17, 140 + 6*i) for i in range(10)] +
+                   [(x-52, 199), (x-52, 210)], WORLD[4], thick)
+        f.polyline([(x-87, 215), (x-17, 215)], CUP, 14)
+        f.polyline([(x-87, 215), (x-17, 215)], CUP_SHADE, 2)
+        f.polyline([(x-115, 260), (x+9, 260)], BELIEF, 3.5, "1 6")
+        f.text(x-52, 283, "目标", 13, INK_2, "middle")
+        force = stiffness * .005
+        f.text(x+100, 156, f"{force:.0f} 牛", 26, INK, "middle", True)
+        f.text(x+100, 187, f"每毫米 {stiffness / 1000:.2f} 牛", 14, INK_2, "middle")
     return f
 
 
-def jacobian_figure():
-    rows = read_rows()
-    W, H = 920, 520
-    f = Figure("fig-11-3-jacobian", W, H,
-               title="快伸直时，手只走 0.1 m/s 关节也要转得极快；阻尼让速度降下来，也带来偏差",
-               subtitle="左：手臂在 x 轴上、末端沿 +x 以 0.1 m/s 运动所需的最大关节速度；右：走到离全伸直 1 mm 处，关节速度上限 2 rad/s，末端最终误差",
-               evidence="计算 · 二维两连杆玩具模型",
-               alt=("左图横轴是 θ2，从 90° 减到 2°，纵轴是所需的最大关节速度，对数刻度：90° 时 0.52 rad/s，20° 时 2.1，5° 时 8.4，2° 时 21。一条虚线标出关节速度上限 2 rad/s。"
-                    "右图横轴是正阻尼 λ 的对数刻度，虚线是 λ=0 的参考；纵轴是末端最终误差，λ=0.02 时约3.4毫米，λ=0.2时约45.6毫米。"))
-    demand = rows["demand"]
-    left, top, pw, ph = 96, 140, 330, 270
-    ys = [math.log10(float(r[3])) for r in demand]
-    P = f.axes(left, top, pw, ph, (0, 100), (math.log10(0.3), math.log10(30)), [90, 60, 30, 10, 0], [math.log10(v) for v in (0.5, 1, 2, 5, 10, 20)],
-               xfmt=lambda v: f"{v:g}°", yfmt=lambda v: f"{10 ** v:g}", xlabel="θ2（手臂越伸直，θ2 越小）", ylabel="所需最大关节速度 rad/s")
-    pts = [P(float(r[0]), math.log10(float(r[3]))) for r in demand]
-    f.polyline(pts, BLUE, 3)
-    for x, y in pts:
-        f.dot(x, y, 5, BLUE)
-    lim = P(0, math.log10(m.OMEGA_MAX)), P(100, math.log10(m.OMEGA_MAX))
-    f.polyline(list(lim), VERMILION, 2, "8 5")
-    f.text(lim[1][0] - 4, lim[1][1] - 8, f"关节速度上限 {m.OMEGA_MAX:g} rad/s", 13, VERMILION, "end")
-
-    zero_err = float(rows["track"][0][1]) * 1000
-    track = [r for r in rows["track"] if float(r[0]) > 0]
-    l2, t2, w2, h2 = 530, 140, 330, 270
-    errs = [float(r[1]) * 1000 for r in track]
-    lo_x, hi_x = math.log10(float(track[0][0])), math.log10(float(track[-1][0]))
-    ticks = [math.log10(float(r[0])) for r in track]
-    P2 = f.axes(l2, t2, w2, h2, (lo_x - 0.05, hi_x + 0.05), (0, 50), ticks, [0, 10, 20, 30, 40, 50],
-                xfmt=lambda v: f"{10 ** v:g}", yfmt=lambda v: f"{v:g}", xlabel="正阻尼 λ（对数刻度）", ylabel="末端最终误差 mm")
-    f.polyline([P2(lo_x - 0.05, zero_err), P2(hi_x + 0.05, zero_err)], VERMILION, 1.5, "6 4")
-    zx, zy = P2(hi_x, zero_err)
-    f.text(zx, zy - 8, f"λ = 0：{zero_err:.1f} mm", 12, VERMILION, "end")
-    pts2 = [P2(math.log10(float(r[0])), e) for r, e in zip(track, errs)]
-    f.polyline(pts2, GREEN, 3)
-    lo = errs.index(min(errs))
-    for i, ((x, y), e) in enumerate(zip(pts2, errs)):
-        f.dot(x, y, 5, GREEN)
-        if i < lo:
-            f.text(x + 8, y - 8, f"{e:.1f}", 12, INK)
-        elif i == lo:
-            f.text(x, y - 12, f"{e:.1f}", 12, INK, "middle")
-        else:
-            f.text(x - 8, y - 8, f"{e:.1f}", 12, INK, "end")
-    f.text(24, H - 24, "λ 太小，关节速度被限幅，末端跟不上；λ 太大，运动被压得太保守；最小值在中间", 13, INK_2)
+def lever():
+    f = sheet("3-lever", 401, "向下压，握得越远越好拧。顺着杆推，力臂就消失了",
+              "同一根 55 厘米的杆，左边看转动，右边每次只施加一个 10 牛的力",
+              "手在一根杆的末端垂直下压时力矩最大，沿杆推时为零。杆转同样的角度，靠外的点走过的弧更长。",
+              "计算 · 单杆几何")
+    def rod(x, y, a=0):
+        end = (x + 330*math.cos(a), y - 330*math.sin(a))
+        f.polyline([(x, y), end], WORLD[2], 17)
+        f.polyline([(x, y), end], WORLD[0], 12)
+        f.dot(x, y, 9, INK)
+    rod(58, 240)
+    rod(58, 240, .1)
+    f.text(50, 121, "同转 0.1 弧度", 15, INK, bold=True)
+    for r in [180, 330]:
+        f.polyline([(58+r*math.cos(t/200), 240-r*math.sin(t/200)) for t in range(21)], CUP, 6)
+        f.text(58+r, 177, f"{r/60:g} 厘米", 15, INK, "middle", True)
+        f.text(58+r, 281, f"离轴 {r//6} 厘米", 14, INK_2, "middle")
+    f.text(58, 281, "轴心", 14, INK_2, "middle")
+    rod(514, 179)
+    rod(514, 290)
+    for r in [180, 330]:
+        x = 514 + r
+        f.arrow([(x, 113), (x, 166)])
+        f.text(x-12, 119, "10 N", 14, INK_2, "end")
+        f.dot(x, 179, 5, CUP)
+        f.text(x, 219, f"{r/60:g} 牛·米", 15, INK, "middle", True)
+    f.text(515, 219, "轴心", 14, INK_2, "middle")
+    f.arrow([(904, 290), (858, 290)])
+    f.text(882, 272, "10 N", 14, INK_2, "middle")
+    f.polyline([(513, 290), (844, 290)], WORLD[4], 1.5, "4 5")
+    f.text(683, 330, "作用线穿过轴心，力矩为零", 15, INK, "middle", True)
     return f
 
 
-def contact_figure():
-    rows = read_rows()["contact"]
-    W, H = 920, 400
-    f = Figure("fig-11-4-contact-force", W, H,
-               title="位置只差几毫米，关节刚度把它变成几十牛的力",
-               subtitle=f"无摩擦桌面、横向自由；目标误差标准差 {m.PRESS_SIGMA * 1000:g} mm，只统计接触样本；力上限 {m.FORCE_LIMIT:g} N",
-               evidence="计算 · 二维两连杆玩具模型 · 压到桌面的次数",
-               alt=("横向自由接触时，关节刚度1000对应法向刚度约7027牛每米，中位力23.6牛，39.0%超过30牛。"
-                    "直接设法向刚度2000时，中位力6.7牛、0.3%超限；设为200时中位力约0.7牛。"))
-    top, row_h = 118, 62
-    for x, name in ((330, "法向刚度"), (470, "压到时力的中位数"), (640, "超过 30 N 的比例")):
-        f.text(x, top - 26, name, 14, INK, bold=True)
-    f.back.append(f'<path d="M24,{top - 12} L{W - 24},{top - 12}" stroke="{RULE}" stroke-width="1"/>')
-    for i, r in enumerate(rows):
-        y = top + i * row_h
-        K, k_eff, med, over = float(r[0]), float(r[1]), float(r[2]), float(r[3])
-        name = f"关节刚度 {m.JOINT_STIFFNESS:g} N·m/rad" if K == 0 else f"笛卡尔刚度 {K:g} N/m"
-        f.text(24, y + 26, name, 14, INK)
-        f.text(330, y + 26, f"{k_eff:,.0f} N/m", 14, INK)
-        f.text(470, y + 26, f"{med:.1f} N", 14, INK)
-        color = VERMILION if over > 0.1 else BLUE
-        f.body.append(f'<rect x="640" y="{y + 12}" width="140" height="16" rx="3" fill="{PANEL}" stroke="{RULE}" stroke-width="1"/>')
-        if over > 0:
-            f.body.append(f'<rect x="640" y="{y + 12}" width="{max(140 * over, 2):.1f}" height="16" rx="3" fill="{color}"/>')
-        f.text(788, y + 26, f"{over * 100:.1f}%", 14, INK)
-    f.text(24, H - 24, "无摩擦、横向可滑动；法向刚度取决于姿态和接触约束", 13, INK_2)
+def jacobian():
+    f = sheet("4-jacobian", 424, "手臂快伸直时，沿手臂向外走需要极高的关节速度",
+              "手尖始终与肩同高。肘角为上臂延长线与前臂的夹角，示例速度上限为每秒 2 弧度",
+              "同样水平向外伸手，肘弯 90 度时只需每秒约 0.52 弧度，弯 20 度时要 2.11，弯 2 度时要 21.01。全伸直时，两种转动只能提供垂直于手臂的速度。")
+    rows = {int(r[0]): float(r[3]) for r in read_rows()["demand"]}
+    for i, angle in enumerate([90, 20, 2]):
+        x, y = 40+295*i, 160
+        b = math.radians(angle)
+        a = -math.atan2(m.L2*math.sin(b), m.L1+m.L2*math.cos(b))
+        ps = [(x+u*390, y-v*390) for u, v in [(0, 0), m.elbow(a), m.fk(a, b)]]
+        f.text(x, 107, f"肘弯 {angle}°", 15, INK, bold=True)
+        f.polyline(ps, WORLD[2], 16)
+        f.polyline(ps, WORLD[0], 12)
+        for j, p in enumerate(ps):
+            f.dot(*p, 7, CUP if j == 2 else INK)
+        tx = ps[-1][0]
+        f.arrow([(tx+10, y), (tx+43, y)])
+        f.text(tx, y-20, "10 cm/s", 13, INK_2, "middle")
+        f.text(x, 305, "最快的关节需要", 14, INK_2)
+        f.text(x, 342, f"{rows[angle]:.2f} rad/s", 23, INK, bold=True)
+        f.text(x+163, 339, "超限" if rows[angle] > m.OMEGA_MAX else "够用", 14, INK_2)
+    return f
+
+
+def tracking():
+    f = sheet("5-tracking", 418, "速度被截断的次数少了，终点误差未必也小了",
+              "每个参数值做一次确定性计算。横条为 1.99 秒时手与目标点的平面距离，各行同一把尺",
+              "同一截止时刻，直接求解再限速的手尖误差为 13.6 毫米。速度惩罚参数取 0.02 时误差为 3.4 毫米，取 0.2 时为 45.6 毫米。")
+    for x, t in [(32, "速度惩罚 λ"), (170, "最高请求速度"), (365, "发生限速"), (502, "末端误差")]:
+        f.text(x, 106, t, 15, INK, bold=True)
+    for i, row in enumerate(read_rows()["track"]):
+        lam, err, demand = map(float, row[:3])
+        y = 143 + i*34
+        f.text(32, y, f"{lam:g}", 14)
+        f.text(170, y, f"{demand:.2f} rad/s", 14, INK_2)
+        f.text(365, y, "有" if demand > m.OMEGA_MAX else "无", 14, INK)
+        right = 502 + err*6350
+        f.polyline([(502, y-5), (right, y-5)], CUP if lam == .02 else WORLD[2], 10)
+        f.text(right+16, y, f"{err * 1000:.1f} mm", 14, INK, bold=True)
+    return f
+
+
+def contact():
+    f = sheet("6-contact-force", 367, "中间那一次没有超限，仍有近四成的接触超过了 30 牛",
+              "桌面无摩擦，横向可滑。所有设置共用同一批高度误差，正值表示目标低于桌面",
+              "两万次误差中有 10,029 次压到桌面。横向自由的关节弹簧组有 3,916 次超过 30 牛，直接设每米 2,000 牛的一组有 33 次。",
+              "计算 · 高度误差抽样与局部静态模型")
+    r = random.Random(10)
+    n = sum(r.gauss(0, m.PRESS_SIGMA) > 0 for _ in range(m.CONTACT_TRIALS))
+    for x, t in [(30, "设置"), (270, "法向刚度"), (450, "力的中位数"), (615, "超过 30 牛"), (802, "占接触次数")]:
+        f.text(x, 106, t, 15, INK, bold=True)
+    for i, row in enumerate(read_rows()["contact"]):
+        k, effective, median, over = map(float, row)
+        y = 156 + i*51
+        f.text(30, y, "两关节各 1,000 N·m/rad" if not k else "在手上直接设刚度", 14)
+        f.text(270, y, f"{effective:,.0f} N/m", 14)
+        f.text(450, y, f"{median:.1f} N", 14)
+        f.text(615, y, f"{round(n*over):,} / {n:,}", 14)
+        f.text(802, y, f"{100*over:.1f}%", 15, INK, bold=True)
+        f.polyline([(30, y+15), (890, y+15)], WORLD[1], 1.2)
+    f.text(30, 314, f"另有 {m.CONTACT_TRIALS-n:,} 次目标高于桌面，没有接触。", 14, INK_2)
+    return f
+
+
+def drive():
+    f = sheet("7-drive", 375, "抄回驱动目标，两条曲线会重合，受阻仍看不出来",
+              "示意同一关节的七次记录。实线是驱动目标，空心点表示另取的一列数据",
+              "同一条目标角曲线可以对应两条不同的实际角曲线。在示意的受阻记录里，实际角停在 20 度，目标继续到 30 度。",
+              "源码 · RoboTwin ea8b211，角度为教学设定")
+    for i, (label, field) in enumerate([("记录里的目标角", "get_drive_target()"), ("仿真实体的实际角", "get_qpos()")]):
+        x = 44 + 448*i
+        f.text(x, 109, label, 15, INK, bold=True)
+        f.text(x+182, 109, field, 14, INK_2, mono=True)
+        def point(j, v):
+            return x+44+48*j, 289-v*4.8
+        for v in [0, 20, 30]:
+            f.text(x, point(0, v)[1]+4, f"{v}°", 13, INK_2)
+            f.polyline([point(0, v), point(6, v)], WORLD[1], 1.3)
+        f.polyline([point(j, j*5) for j in range(7)], WORLD[4], 3)
+        for j in range(7):
+            f.dot(*point(j, min(20, 5*j) if i else 5*j), 5, INK, True)
+        f.text(x+45, 318, "开始", 13, INK_2, "middle")
+        f.text(x+332, 318, "结束", 13, INK_2, "middle")
     return f
 
 
 def build(out_dir):
-    return [lever_figure().save(out_dir), jacobian_figure().save(out_dir), contact_figure().save(out_dir)]
+    return [fn().save(out_dir) for fn in [press, lever, jacobian, tracking, contact, drive]]
 
 
 if __name__ == "__main__":

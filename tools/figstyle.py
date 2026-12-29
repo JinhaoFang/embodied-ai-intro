@@ -74,8 +74,36 @@ PAD = 12
 MAX_ROLES = 4
 MAX_NOTES = 3
 
-ALLOWED_COLORS = {c.upper() for _, c in ROLES.values()} | {c.upper() for c in SERIES} | {
+# 站点的主色：世界用灰，机器人在意的东西用杯黄，它以为的样子用散点黄。新画的图优先只用这几种。
+CUP, CUP_SHADE, BELIEF = "#F0BE00", "#CC9C00", "#C69500"
+WORLD = ["#E1DFD6", "#CBC8BD", "#A6A296", "#6E6B61", "#383630"]
+
+ALLOWED_COLORS = {CUP, CUP_SHADE, BELIEF, *WORLD} | {c.upper() for _, c in ROLES.values()} | {c.upper() for c in SERIES} | {
     INK, INK_2, INK_3, LINE, RULE, PANEL, WHITE}
+
+
+# 章首导航沿用站点纸色、正文墨色与朱红书眉。角色色只落在小标记上。
+BOOK_PAPER = "#FAF8F3"
+BOOK_INK = "#171612"
+BOOK_TEXT = "#4A4740"
+BOOK_RULE = "#BAB4A5"
+BOOK_TINT = "#F2EFE7"
+BOOK_ACCENT = "#B0391A"
+BOOK_SERIF = "'Noto Serif CJK SC','Source Han Serif SC','Songti SC',STSong,serif"
+BOOK_DARK = {
+    BOOK_PAPER: "#1C1C19", BOOK_TINT: "#252520", BOOK_INK: "#ECE8DD",
+    BOOK_TEXT: "#C6C1B5", BOOK_RULE: "#868176", BOOK_ACCENT: "#FF8B65",
+}
+ALLOWED_COLORS.update(BOOK_DARK)
+ALLOWED_COLORS.update(BOOK_DARK.values())
+
+
+def book_theme():
+    """外链 SVG 跟随宿主页面的 color-scheme；独立渲染仍可用浅色属性。"""
+    return '<style>@media (prefers-color-scheme: dark) {' + ''.join(
+        f'[{prop}="{light}"] {{{prop}:{dark}}}'
+        for light, dark in BOOK_DARK.items() for prop in ("fill", "stroke")
+    ) + '}</style>'
 
 
 class FigureError(Exception):
@@ -157,6 +185,8 @@ class Figure:
         self.name, self.w, self.h = name, width, height
         self.title, self.subtitle, self.evidence, self.alt = title, subtitle, evidence, alt
         self.back, self.body, self.front = [], [], []
+        self.paper = WHITE
+        self.accessible_title = None
         self.roles, self.notes, self.problems = set(), 0, []
         self.top = 24
         if title:
@@ -180,13 +210,13 @@ class Figure:
         return ROLES[role][1]
 
     def text(self, x, y, text, size=SIZE_NOTE, color=INK, anchor="start", bold=False, mono=False,
-             avail=None, layer="front", halo=False, italic=False):
+             avail=None, layer="front", halo=False, italic=False, serif=False):
         if size < MIN_FONT:
             self.problems.append(f"文字字号 {size} 小于 {MIN_FONT}：{text}")
         if avail is not None:
             self._fit_line(str(text).replace("\n", " ") if "\n" not in str(text) else max(str(text).split("\n"), key=len),
                            size, bold, avail, "文字", mono)
-        family = MONO if mono else FONT
+        family = MONO if mono else BOOK_SERIF if serif else FONT
         attrs = f'font-family="{family}" font-size="{size}" fill="{color}" text-anchor="{anchor}"'
         if bold:
             attrs += ' font-weight="700"'
@@ -430,9 +460,9 @@ class Figure:
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" '
                  f'height="{self.h}" role="img" aria-labelledby="t d">',
                  f'<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->',
-                 f'<title id="t">{esc(self.title or self.alt)}</title>',
+                 f'<title id="t">{esc(self.accessible_title or self.title or self.alt)}</title>',
                  f'<desc id="d">{esc(self.alt)}</desc>',
-                 f'<rect width="{self.w}" height="{self.h}" fill="{WHITE}"/>']
+                 f'<rect width="{self.w}" height="{self.h}" fill="{self.paper}"/>']
         if self.title:
             parts.append(f'<text x="24" y="38" font-family="{FONT}" font-size="{SIZE_TITLE}" font-weight="700" fill="{INK}">{esc(self.title)}</text>')
         if self.subtitle:

@@ -1,0 +1,25 @@
+.actuator .st-bar { max-width: 100%; }
+.actuator .st-btn, .actuator .st-seg button { padding-inline: 12px; }
+.actuator .grab.by-pointer { outline: none; }
+.actuator .a-edge { fill: none; stroke: var(--g3); stroke-linejoin: round; stroke-linecap: round; }
+.actuator .a-core { fill: none; stroke: var(--g1); stroke-linecap: round; stroke-linejoin: round; }
+.actuator .a-mid { font-size: 16px; font-weight: 600; fill: var(--ink); }
+.actuator .a-aim { fill: none; stroke: var(--belief); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: .1 7; }
+.actuator .a-slide { display: flex; align-items: center; flex-wrap: wrap; max-width: var(--measure); margin: 10px auto; gap: 5px 14px; color: var(--ink-2); }
+.actuator .a-slide input { flex: 1; width: 5em; min-width: 75px; height: 32px; cursor: ew-resize; accent-color: var(--ink); }
+.actuator .a-slide output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 5.5em; text-align: end; }
+.actuator .st-seg { flex-wrap: wrap; max-width: 100%; }
+.actuator .a-value { fill: var(--accent-ink); font-weight: 650; }
+.actuator .a-options { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px; margin: 12px auto; max-width: var(--measure); }
+.actuator .a-hint { margin: 8px auto 0 !important; max-width: var(--measure); color: var(--ink-2); }
+.actuator .a-lambdas .st-seg { gap: 5px; border: 0; }
+.actuator .a-lambdas .st-seg button { font-variant-numeric: tabular-nums; border: 1px solid var(--rule-2); padding: 0 11px; }
+.actuator .a-lambdas button[aria-pressed="true"] { border-color: var(--ink); }
+.actuator .a-results { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1em; max-width: var(--measure); margin: 4px auto; font-variant-numeric: tabular-nums; }
+.actuator .a-results b { font-size: 16px; font-weight: 650; }
+@container (max-width: 420px) {
+  .actuator .st-btn, .actuator .st-seg button { padding-inline: 9px; font-size: 13px; }
+  .actuator .a-mid { font-size: 14px; }
+  .actuator .a-lambdas .st-seg button { padding: 0 9px; }
+  .actuator .a-slide { column-gap: 8px; font-size: 13px; }
+}

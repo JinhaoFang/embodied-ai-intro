@@ -1,6 +1,6 @@
 """第 4 章最小实验：把示范数据切成训练样本，并看“只看关节状态的策略”缺了什么。
 
-用途：为 docs/chapters/ch04.md 第 1、2 节和第 8 节必做提供数字。
+用途：为 docs/chapters/ch04.md 第 1、2、7 节提供数字。
 数据：experiments/data/ch04_place_empty_cup_15950-15959.csv，取自 Hugging Face 数据集 lerobot/robotwin_unified
       （revision 1287871839fae2296bc27b88a5457c3e1eba8e1f，data/chunk-000/file-004.parquet），
       “把空杯放到杯垫上”任务的第 15950–15959 局，只保留 episode_index、frame_index、timestamp、
@@ -22,7 +22,7 @@
 - chunk：以每一帧为起点取 K 个连续动作（动作块）。越过本局末尾时用本局最后一个动作补齐并记为“补齐”，
   不借用下一局的数据；这与 LeRobot 的 delta_timestamps 做法一致（越界取首/末行，另给 _is_pad 标记）。
 - split：两种切分。按帧随机切：10 局所有帧打乱后取 20% 做验证；按局切：默认第 15958、15959 两局整局做验证，
-  可用 --holdout 换成任意几局，并打印留出局各用哪只手，用来区分“邻帧泄露”和“左右手比例”两个原因。
+  可用 --holdout 换成任意几局，并打印留出局各用哪只手，用来提出近邻、手别构成和任务难度等候选解释。
   验证误差 = 验证帧上“抄来的动作”与真实动作之差的绝对值，对 14 维和所有验证帧取平均（关节单位为弧度，夹爪为 0–1）。
 """
 
@@ -167,7 +167,7 @@ def part_split(episodes, names, seed, holdout):
             rest[label] = rest.get(label, 0) + 1
     print(f"按局切（验证局 {hands}；训练局中" + "，".join(f"{k}手 {v} 局" for k, v in rest.items()) + "）：")
     print(f"  训练 {len(ep_train)} 帧，验证 {len(ep_val)} 帧，平均误差 {b:.4f}")
-    print(f"后者约为前者的 {b / a:.1f} 倍。按帧切时，验证帧的前后邻居几乎都在训练集里，抄邻居就能“答对”。")
+    print(f"后者约为前者的 {b / a:.1f} 倍。按帧切时，同一局的近邻帧可以进入训练集。切分也改变了训练与验证内容，无法单独量化近邻的影响。")
     print()
 
 

@@ -10,6 +10,7 @@ figs（本页图号 Set，如 "7.4"）、headings（收集 h2/h3 供目录用）
 import MarkdownIt from "markdown-it";
 import hljs from "highlight.js/lib/common";
 import cjkFriendly from "markdown-it-cjk-friendly";
+import { inlineSvg } from "./svg.mjs";
 
 export function slugify(text) {
   return text
@@ -168,6 +169,7 @@ export function createRenderer(ctx) {
     const href = t.attrGet("href");
     const r = ctx.resolveLink(href, env);
     t.attrSet("href", r.href);
+    if (r.download) t.attrSet("download", "");
     if (r.external) {
       t.attrSet("target", "_blank");
       t.attrSet("rel", "noopener");
@@ -183,7 +185,9 @@ export function createRenderer(ctx) {
     const alt = t.children ? t.children.map((c) => c.content).join("") : t.content;
     const size = ctx.imageSize(src, env);
     const dims = size ? ` width="${size[0]}" height="${size[1]}"` : "";
-    return `<img src="${r.href}" alt="${escapeHtml(alt)}"${dims} loading="lazy" decoding="async">`;
+    // 绝对路径只留在渲染上下文里，非标准图注或行内图片也不会带出本机目录。
+    const ref = r.file?.endsWith(".svg") ? (env.svgFiles ??= []).push(r.file) : 0;
+    return `<img src="${r.inline || r.href}" alt="${escapeHtml(alt)}"${dims} loading="lazy" decoding="async"${ref ? ` data-svg="${ref}"` : ""}>`;
   };
 
   rules.table_open = () => `<div class="table-wrap"><table>\n`;
@@ -202,7 +206,7 @@ export function createRenderer(ctx) {
 
   return {
     md,
-    render: (src, env) => postProcess(md.render(src, env)),
+    render: (src, env) => postProcess(md.render(src, env), env.svgFiles),
     renderInline: (src, env) => md.renderInline(src, env),
   };
 }
@@ -224,10 +228,16 @@ export function plain(s) {
 const FIGURE = /<p><img ([^>]*?)><\/p>\s*<p><em>(图 ([\dA-Z]+)\.(\d+))[\s　]*([\s\S]*?)<\/em><\/p>/g;
 const LONE_IMG = /<p>(<img [^>]*?>)<\/p>/g;
 
-function postProcess(html) {
-  html = html.replace(FIGURE, (_, attrs, label, a, b, caption) =>
-    `<figure class="fig" id="fig-${a}-${b}"><button class="fig-zoom" type="button" aria-label="放大查看${label}"><img ${attrs}></button>` +
-    `<figcaption><span class="fig-no">${label}</span>${caption}</figcaption></figure>`);
+function postProcess(html, svgFiles = []) {
+  html = html.replace(FIGURE, (_, attrs, label, a, b, caption) => {
+    const file = svgFiles[Number(attrs.match(/ data-svg="(\d+)"/)?.[1]) - 1];
+    const plainAttrs = attrs.replace(/ data-svg="[^"]+"/, "");
+    // 章首路线图在网页上由闭环组件代替（loop.js），静态图只留给没有脚本的环境
+    const roadmap = /roadmap\.svg/.test(attrs);
+    const svg = file && !roadmap ? inlineSvg(file, `f${a}-${b}`) : null;
+    return `<figure class="fig${roadmap ? " fig-roadmap" : ""}" id="fig-${a}-${b}"><button class="fig-zoom" type="button" aria-label="放大查看${label}">${svg || `<img ${plainAttrs}>`}</button>` +
+      `<figcaption><span class="fig-no">${label}</span>${caption}</figcaption></figure>`;
+  });
   html = html.replace(LONE_IMG, (_, img) => `<figure class="fig"><button class="fig-zoom" type="button" aria-label="放大查看">${img}</button></figure>`);
   return html;
 }

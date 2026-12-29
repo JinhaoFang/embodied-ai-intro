@@ -1,6 +1,6 @@
 """第 9 章最小实验：从目标到子任务。沿第 7 章的能力框架，以独立符号模型比较固定脚本、符号规划、监控与重规划。
 
-用途：为 docs/chapters/ch09.md 提供数字；figures/ch09.py 调用本脚本的函数，绘制图 9.2（搜索展开数随玩具个数的增长）与图 9.3（拿掉任务层的一项能力后的成功率）。
+用途：为 docs/chapters/ch09.md 提供数字；figures/ch09.py 调用本脚本的函数，绘制图 9.1、图 9.3 至图 9.6；网页里的玩具屋 site/assets/ch09-model.js 用同一套规则，由 site/test/ch09-model.mjs 与本脚本的 CSV 对照。
 重要边界：这是纯 Python 的符号玩具模型，不是 RoboTwin，也不是真实机器人的任务规划器。动作是否成功由概率和几何事实决定，不模拟运动与感知；
           智能体直接观察物体、盒盖与自身状态；通路阻挡在执行失败后获知；不模拟图像与连续运动。
 依赖：仅 Python 3 标准库；随机数由种子决定。
@@ -8,7 +8,7 @@
       python3 -I experiments/ch09_task_planning.py --episodes 300 --csv experiments/data/ch09_task_planning.csv   （同时写 ch09_task_planning_search.csv）
       python3 -I experiments/ch09_task_planning.py --plan hand                （打印“手里已有玩具”情形的计划）
       python3 -I experiments/ch09_task_planning.py --saycan                   （语言模型打分乘可行性的手算例子，分数为假设值）
-      python3 -I experiments/ch09_task_planning.py --blind [--reveal]         （第 9 章必做：三个只标了 A、B、C 的智能体）
+      python3 -I experiments/ch09_task_planning.py --blind [--reveal]         （盲诊练习：三个只标了 A、B、C 的智能体，正文未用）
 输出：终端打印；--csv 写每个（智能体，情形）的汇总。
 
 领域（单手机器人收玩具）：
@@ -226,19 +226,15 @@ def run_episode(agent, scenario, seed, n=N_TOYS):
             if seq is None:
                 return dict(outcome="gave_up", actions=used, nodes=nodes, replans=max(replans - 1, 0), inbox=inbox(w))
         act = seq.pop(0)
-        before = obs
+        expected = apply(obs, act)
         ok = w.step(act)
         used += 1
-        if act[0] == "goto" and not ok and agent != "监控但不用失败原因":
-            known.add(act[1])
-        expected = apply(before, act) if ok else None
-        if act[0] == "goto" and not ok and agent != "监控但不用失败原因":
-            expected = None
+        if not ok:
+            if act[0] == "goto" and agent != "监控但不用失败原因":
+                known.add(act[1])
             seq = None
-        elif ok:
-            expected = (expected[0], expected[1], expected[2], expected[3], frozenset(known))
-        else:
-            seq = None
+        elif act[0] == "clear":
+            known.discard(act[1])
     return dict(outcome="success" if w.done() else "timeout", actions=used, nodes=nodes, replans=max(replans - 1, 0), inbox=inbox(w))
 
 
@@ -340,15 +336,16 @@ def saycan_demo():
     print("状态：机器人在盒子旁，手里拿着玩具 0，盖关着，玩具 1、2 在原处")
     print("“语言模型分数”是为演示假设的数，不是任何真实模型的输出；“可行性”按前提计算：能做记 1，不能做记 0")
     print(pad("候选动作", 16) + pad("语言模型分数", 14) + pad("可行性", 10) + "乘积")
-    best = None
+    scores = {}
     for act, lm in SAYCAN_LM.items():
         aff = 1.0 if act in allowed else 0.0
         score = lm * aff
         name = act[0] + (f"({act[1]})" if len(act) > 1 else "")
         print(pad(name, 16) + pad(f"{lm:.2f}", 14) + pad(f"{aff:.0f}", 10) + f"{score:.2f}")
-        if best is None or score > best[0]:
-            best = (score, name)
-    print(f"得分最高：{best[1]}（{best[0]:.2f}）；规划搜索给出的最优下一步是 drop（先放下才能开盖）")
+        scores[name] = score
+    best = max(scores.values())
+    winners = [name for name, score in scores.items() if score == best]
+    print(f"最高分 {best:.2f} 的候选有 {'、'.join(winners)}，按表中顺序选 {winners[0]}。规划搜索的最优下一步是 drop（先放下才能开盖）")
 
 
 BLIND = [("A", "监控但不用失败原因"), ("B", "没有 clear 动作"), ("C", "规划但不监控")]

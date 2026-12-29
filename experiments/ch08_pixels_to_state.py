@@ -1,13 +1,13 @@
 """第 8 章最小实验：从相机像素到可用状态。针孔相机模型、像素噪声怎样变成位置误差、噪声与偏差的区别，以及在第 7 章台架上换掉测量这一块。
 
-用途：为 docs/chapters/ch08.md 提供数字；figures/ch08.py 调用本脚本的函数，绘制图 8.3（误差随距离的变化）、图 8.5（平均消除噪声、消除不了偏差）、图 8.6（台架上的偏差与标定）；图 8.4（加权合成）在 figures/ch08.py 里解析计算。
+用途：为 docs/chapters/ch08.md 提供数字；figures/ch08.py 调用本脚本的函数，绘制图 8.5（误差随距离的变化）、图 8.8（平均减小独立噪声、消除不了偏差）、图 8.9（台架上的偏差与标定）；图 8.6（加权合成）在 figures/ch08.py 里解析计算。
 重要边界：这是纯 Python 的玩具模型，不是 RoboTwin 的渲染，也不是任何真实相机。相机参数取自 RoboTwin 的相机配置（视场角、分辨率），其余（相机高度、像素噪声、
-          偏差大小）是本章为了让现象清楚而设定的；本脚本不模拟视野边界，距离只受 5 m 和椅子遮挡限制。
+          偏差大小）是本章为了让现象清楚而设定的；台架用真实方向对准杯子、忽略画幅裁切，仅在 0.05 至 5 m 且无遮挡时测量。几何练习另行检查视野。
 依赖：仅 Python 3 标准库；复用 experiments/ch07_capability_bench.py 的世界、规划与控制，不改动它的默认行为；随机数由种子决定。
 运行：python3 -I experiments/ch08_pixels_to_state.py                      （手算例子、误差随距离的蒙特卡洛核对、噪声与偏差随测量次数的变化）
-      python3 -I experiments/ch08_pixels_to_state.py --bench --jobs 8      （台架：偏差 0、0.03、0.06、0.09 m，以及 0.09 m 加在线标定；每种 200 局）
+      python3 -I experiments/ch08_pixels_to_state.py --bench --jobs 8      （台架：偏差 0 至 0.09 m，含容差附近的 6.1 与 6.5 cm，以及 0.09 m 加在线标定；每种 200 局）
       python3 -I experiments/ch08_pixels_to_state.py --bench --jobs 8 --csv experiments/data/ch08_bias_calibration.csv
-      python3 -I experiments/ch08_pixels_to_state.py --logs [--reveal]     （第 8 章必做：三份只标了 A、B、C 的残差记录）
+      python3 -I experiments/ch08_pixels_to_state.py --logs [--reveal]     （可选练习材料：三份只标了 A、B、C 的残差记录，章节正文不再使用）
 输出：终端打印；--csv 写台架汇总。
 
 相机与测量模型（地面上的杯子，相机在地面上方 H 处水平朝前，只在水平面内看）：
@@ -42,10 +42,10 @@ CAM_H = 0.6
 SIGMA_P = 4.0
 WRIST_SIGMA = 0.01
 Q_TRACK = bench.Q_TRACK
-BIASES = [0.0, 0.03, 0.06, 0.09]
+BIASES = [0.0, 0.03, 0.055, 0.06, 0.061, 0.065, 0.07, 0.09]
 CALIB_BIAS = 0.09
 BENCH_EPISODES = 200
-MC_DISTANCES = [1.0, 2.0, 3.0, 4.0, 5.0]
+MC_DISTANCES = [2.0, 3.0, 4.0, 5.0]
 MC_SAMPLES = 4000
 AVG_COUNTS = [1, 2, 5, 10, 20, 50, 100, 200, 400]
 AVG_DISTANCE = 2.0
@@ -167,8 +167,8 @@ def bench_cell(args):
     return out
 
 
-BENCH_CONFIGS = [("无标定偏差", 0.0, False), ("偏差 0.03 m", 0.03, False), ("偏差 0.06 m", 0.06, False), ("偏差 0.09 m", 0.09, False),
-                 ("偏差 0.09 m + 在线标定", 0.09, True)]
+BENCH_CONFIGS = [(f"偏差 {bias:g} m" if bias else "无标定偏差", bias, False) for bias in BIASES]
+BENCH_CONFIGS.append((f"偏差 {CALIB_BIAS:g} m + 在线标定", CALIB_BIAS, True))
 
 
 def summarize(results):
@@ -284,7 +284,7 @@ def print_basics():
     bx, by = backproject(u, v)
     print(f"手算例子：地面点 X = {X} m，Y = {Y} m → 像素 (u, v) = ({u:.1f}, {v:.1f}) → 反投影回 ({bx:.3f}, {by:.3f}) m；v − cy = {v - CY:.1f} px")
     print(f"1 px 的深度误差 X²/(f·H) = {X * X / (F * CAM_H) * 100:.2f} cm，1 px 的横向误差 X/f = {X / F * 100:.2f} cm，之比 = {(X * X / (F * CAM_H)) / (X / F):.1f} = X/H")
-    print(f"盲区：v 不超过图像下边（v − cy ≤ {IMG_H / 2:.0f}）才看得见，所以近于 f·H/(h/2) = {blind_distance():.2f} m 的地面点看不见")
+    print(f"盲区：v 不超过图像下边（v − cy < {IMG_H / 2:.0f}）才看得见，所以近于 f·H/(h/2) = {blind_distance():.2f} m 的地面点看不见")
     print("\n误差随距离（蒙特卡洛 4000 次对公式）：")
     print(bench.pad("距离 m", 10) + "".join(bench.pad(h, 16) for h in ["深度σ 公式 cm", "深度σ 模拟 cm", "横向σ 公式 cm", "横向σ 模拟 cm", "深度平均偏差 cm"]))
     for d, sxf, syf, sxm, sym, mean in error_vs_distance():

@@ -1,9 +1,10 @@
+import { labAssets } from "./labs.mjs";
 /*
 页面模板：pageLayout（章节、附录、配套页）、homePage（首页）、notFound（404）。
 shell 由 build.mjs 传入：config、list（全部页面）、bySrc、rel(from, to)、staticFiles、escapeHtml。
 所有链接都写成相对地址，站点放在任何子路径下都能用。图标是内联 SVG（线宽 1.5，currentColor）。
-视觉语言是“工程手册”：衬线标题（Display Serif）、等宽标注（Mono）、细线分隔、单一强调色。
-首页主图 armPlate() 是一张机械臂拿杯子的线稿，六个问题的标注挂在对应部件上，动画由 site.js 驱动。
+视觉语言：世界是灰的，只有杯子有颜色（见 site.css 开头）。首页首屏是真机录像转成的网点画（home.js）；
+armPlate() 是六个问题旁边那张机械臂拿杯子的线稿，标注挂在对应部件上，动画由 site.js 驱动。
 */
 
 const ICON = {
@@ -33,14 +34,14 @@ function head(shell, { title, description, out, base: fixed }) {
   const { config, rel, staticFiles, escapeHtml } = shell;
   const base = fixed || rel(out, "");
   return `<!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light"${shell.offline ? " data-offline" : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description || config.site.description)}">
-<meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f0eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161613" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description || config.site.description)}">
 <meta property="og:type" content="article">
@@ -49,6 +50,7 @@ ${THEME_BOOT}
 <link rel="stylesheet" href="${base}${staticFiles["fonts.css"]}">
 <link rel="stylesheet" href="${base}${staticFiles["site.css"]}">
 <script defer src="${base}${staticFiles["site.js"]}"></script>
+${labAssets(out, base, staticFiles)}${out === "" && !fixed ? `<link rel="stylesheet" href="${base}${staticFiles["home.css"]}"><script defer src="${base}${staticFiles["home.js"]}"></script>` : ""}
 </head>`;
 }
 
@@ -60,7 +62,7 @@ function topbar(shell, page, crumbs) {
 <header class="topbar" data-base="${base}">
   <div class="topbar-inner">
     ${page ? `<button class="icon-btn nav-toggle" type="button" aria-label="打开导航" aria-expanded="false">${icon("menu", 20)}</button>` : ""}
-    <a class="brand" href="${base}"><img src="${base}${staticFiles["logo.svg"]}" alt="" width="22" height="22"><span>${config.site.name}</span></a>
+    <a class="brand" href="${base}${shell.offline ? "index.html" : ""}"><svg class="logo" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><path d="M3 28.5h26" stroke="currentColor" stroke-width="2"/><path d="M10 27 7 13l14-7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 13V7h9v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12h7l-1.300 9h-4.400Z" fill="#f0be00"/></svg><span>${config.site.name}</span></a>
     ${crumbs ? `<nav class="crumbs" aria-label="位置">${crumbs}</nav>` : ""}
     <div class="top-actions">
       <button class="search-trigger" type="button" aria-label="搜索全站">${icon("search", 15)}<span>搜索</span><kbd>/</kbd></button>
@@ -69,7 +71,7 @@ function topbar(shell, page, crumbs) {
       <a class="icon-btn hide-sm" href="${config.site.repo}" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub">${icon("github")}</a>
     </div>
   </div>
-  <div class="read-progress" aria-hidden="true"><span></span></div>
+  <div class="read-progress" aria-hidden="true">${page ? `<i class="rp-wire"></i><svg class="rp-hand" viewBox="0 0 22 22"><path class="rp-a" d="M11 3H5v9l2 4"/><path class="rp-b" d="M11 3h6v9l-2 4"/><path d="M11 3V-4"/></svg><svg class="rp-cup" viewBox="0 0 22 22"><path d="M5 7h12l-1.8 14H6.800Z" fill="var(--cup)"/><ellipse cx="11" cy="7" rx="6" ry="1.9" fill="var(--cup-in)"/></svg>` : ""}</div>
 </header>`;
 }
 
@@ -82,8 +84,10 @@ function sidebar(shell, page) {
       `${no}<span class="nav-title">${p.navLabel}</span><span class="nav-check" aria-hidden="true">${icon("check", 13)}</span></a></li>`;
   };
   let html = `<aside class="sidebar" aria-label="全书导航"><div class="sidebar-scroll"><nav>`;
-  config.parts.forEach((part, i) => {
-    const open = part.pages.includes(page.src) || (part.appendix || []).includes(page.src) || page.kind === "doc";
+  html += `<ol class="nav-refs">${link(bySrc.get("roadmap.md"))}${link(bySrc.get("knowledge-map.md"))}</ol>`;
+  const addParts = (parts, legacy) => parts.forEach((part, i) => {
+    const open = part.pages.includes(page.src) || (part.appendix || []).includes(page.src) ||
+      (page.kind === "doc" && !legacy && !i);
     html += `<details class="nav-part" data-part="${part.id}"${open ? " open" : ""}><summary><span class="nav-part-idx">${pad(i + 1)}</span><span class="nav-part-name">${part.name}</span>` +
       `<span class="nav-part-progress" data-part-progress="${part.id}"></span></summary><ol>`;
     html += part.pages.map((s) => link(bySrc.get(s))).join("");
@@ -91,9 +95,12 @@ function sidebar(shell, page) {
     if (part.appendix) html += `<div class="nav-sub">附录</div><ol>${part.appendix.map((s) => link(bySrc.get(s), " is-appendix")).join("")}</ol>`;
     html += `</details>`;
   });
+  addParts(config.parts,false);
+  html += '<div class="nav-sub">原版读本与附录</div>';
+  addParts(config.archive,true);
   html += `<details class="nav-part" open><summary><span class="nav-part-idx">+</span><span class="nav-part-name">配套</span></summary><ol>`;
   for (const c of config.companions) {
-    html += link(bySrc.get(c.page));
+    if (!["roadmap.md", "knowledge-map.md"].includes(c.page)) html += link(bySrc.get(c.page));
     if (c.children && (c.page === page.src || c.children.includes(page.src))) {
       html += c.children.map((s) => link(bySrc.get(s), " is-child")).join("");
     }
@@ -144,6 +151,11 @@ function chapterHeader(shell, page, x) {
       `<div class="brief-text">${b.html}</div>${b.meta ? `<div class="brief-meta">${b.meta}</div>` : ""}` +
       `${isTask && x.mustDoFound ? `<a class="brief-link" href="#must-do">去做这道题 ${icon("arrowR", 14)}</a>` : ""}</div>`;
   }).join("");
+  const question = x.question ? `<div class="ch-question"><span class="q-mark">中心问题</span><p>${x.question}</p></div>` : "";
+  const fold = x.overview || x.opening;
+  const road = fold ? (x.intro.match(/<figure class="fig fig-roadmap"[\s\S]*?<\/figure>/) || [""])[0] : "";
+  const guide = `${brief ? `<section class="brief"${fold ? "" : ' id="brief"'} aria-label="本章导读">${brief}</section>` : ""}
+${x.intro ? `<div class="intro">${road ? x.intro.replace(road, "") : x.intro}</div>` : ""}`;
   const mins = page.minutes;
   const numeral = page.kind === "chapter" ? pad(page.label) : page.label;
   return `<header class="ch-hero">
@@ -152,16 +164,19 @@ function chapterHeader(shell, page, x) {
     <span class="ch-numeral" aria-hidden="true">${numeral}</span>
     <h1 class="ch-title">${formatTitle(page.title)}</h1>
   </div>
-  ${x.question ? `<div class="ch-question"><span class="q-mark">中心问题</span><p>${x.question}</p></div>` : ""}
+  ${x.overview ? `<div class="ch-overview" role="group" aria-label="本章概览">${x.overview}</div>` : x.opening ? "" : question}
   <dl class="ch-meta">
+    ${x.basis ? `<div class="ch-basis"><dt>读前基础</dt><dd>${x.basis}</dd></div>` : ""}
     <div><dt>阅读</dt><dd>约 ${mins} 分钟</dd></div>
     ${x.mustDo && x.mustDo.minutes ? `<div><dt>必做</dt><dd>约 ${x.mustDo.minutes} 分钟</dd></div>` : ""}
     ${page.parsed.status ? `<div><dt>版本</dt><dd>${statusPill(page.parsed.status)}</dd></div>` : ""}
   </dl>
 </header>
-${tocInline(page)}
-${brief ? `<section class="brief" id="brief" aria-label="本章导读">${brief}</section>` : ""}
-${x.intro ? `<div class="intro">${x.intro}</div>` : ""}`;
+${x.opening ? `<div class="opening prose">${x.opening}</div>` : ""}
+${fold ? `${x.overview ? "" : question}
+${road}
+<details class="guide-fold" id="brief"><summary><span>这一章怎么走</span><small>位置、收获、${x.mustDo ? "必做、" : ""}前置</small>${icon("plus", 14)}</summary>${tocInline(page)}${x.overview ? question : ""}${guide}</details>` : `${tocInline(page)}
+${guide}`}`;
 }
 
 function formatTitle(t) {
@@ -188,7 +203,7 @@ export function pageLayout(shell, page, x) {
   const isDoc = page.kind === "doc";
   const crumbs = isDoc
     ? `<span>配套</span><i>/</i><span class="crumb-cur">${page.navLabel}</span>`
-    : `<span>${page.part.name}</span><i>/</i><span class="crumb-cur">${page.numberText}</span>`;
+    : `<span>${page.legacy ? "原版 · " : ""}${page.part.name}</span><i>/</i><span class="crumb-cur">${page.numberText}</span>`;
   x.mustDoFound = /id="must-do"/.test(x.content);
   const filter = page.companion && page.companion.filter
     ? `<div class="filter"><label>${icon("search", 16)}<input type="search" placeholder="输入词语筛选，表格只留匹配的行" data-filter></label><span class="filter-count" data-filter-count></span></div>`
@@ -197,17 +212,19 @@ export function pageLayout(shell, page, x) {
   const body = isDoc
     ? `<header class="doc-hero"><div class="ch-kicker"><span>配套</span>${page.companion?.note ? `<span class="kicker-no">${page.companion.note}</span>` : ""}</div>` +
       `<h1 class="doc-title">${page.title}</h1><dl class="ch-meta"><div><dt>阅读</dt><dd>约 ${page.minutes} 分钟</dd></div>${status ? `<div><dt>版本</dt><dd>${statusPill(status)}</dd></div>` : ""}</dl>${filter}${tocInline(page)}</header>` +
-      `<div class="prose${page.companion?.filter ? " is-filterable" : ""}">${x.content}</div>`
+      `<div class="prose${page.companion?.filter ? " is-filterable" : ""}">${page.noteHtml || ""}${x.content}</div>`
     : `${chapterHeader(shell, page, x)}<div class="prose">${x.content}${x.end ? x.end.html : ""}</div>`;
   const versionNote = status ? `<details class="version-note" id="version"><summary><span class="mono-label">关于这一版</span>${icon("plus", 14)}</summary><p>${x.statusHtml || escapeHtml(status.text)}</p></details>` : "";
   const foot = isDoc ? versionNote : `<footer class="ch-foot">
     <div class="done-row"><button type="button" class="done-btn" data-done="${page.id}"><span class="done-box">${icon("check", 14)}</span><span class="done-text">读完了，标记本章</span></button>
     <span class="done-hint">进度只保存在这台设备的浏览器里</span></div>
     ${versionNote}
-    ${pager(shell, page, x.next ? stripP(x.next) : "")}
+    ${!page.legacy ? `<div class="edition-back"><a href="${shell.rel(page.out,"roadmap/")}">全书目录与选读路线</a></div>` : ""}
+    ${!page.legacy && x.next ? `<div class="prose edition-next">${x.next}</div>` : ""}
+    ${pager(shell, page, page.legacy && x.next ? stripP(x.next) : "")}
   </footer>`;
-  const title = isDoc ? `${page.title} · ${config.site.name}` : `${page.numberText} ${page.title} · ${config.site.name}`;
-  const description = x.question ? x.question.replace(/<[^>]+>/g, "") : config.site.description;
+  const title = isDoc ? `${page.title} · ${config.site.name}` : `${page.legacy ? "原版 · " : ""}${page.numberText} ${page.title} · ${config.site.name}`;
+  const description = x.summary || x.question?.replace(/<[^>]+>/g, "") || config.site.description;
   return `${head(shell, { title, description, out: page.out })}
 <body class="${isDoc ? "page-doc" : "page-chapter"}" data-page="${page.id}">
 ${topbar(shell, page, crumbs)}
@@ -244,7 +261,12 @@ function overlays() {
 
 function siteFooter(shell, out) {
   const { config, rel } = shell;
-  const lic = config.site.license.map(([t, f]) => `<a href="${config.site.repo}/blob/${config.site.branch}/${f}" target="_blank" rel="noopener">${t}</a>`).join("");
+  const lic = config.site.license.map(([label, file]) => {
+    const href = shell.offline
+      ? rel(out, shell.bySrc.get("../" + file)?.out || file + ".txt")
+      : `${config.site.repo}/blob/${config.site.branch}/${file}`;
+    return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  }).join("");
   return `<footer class="site-footer"><div class="sf-inner"><div class="sf-brand"><span class="sf-name">${config.site.name}</span><span class="sf-tag">${config.site.tagline}</span></div>` +
     `<div class="sf-links">${lic}<a href="${rel(out, "figures/")}">配图登记表</a><a href="${config.site.repo}" target="_blank" rel="noopener">源码</a></div></div></footer>`;
 }
@@ -310,8 +332,7 @@ function armPlate(qs) {
 
 export function homePage(shell, qs) {
   const { config, bySrc, rel, list } = shell;
-  const chapters = list.filter((p) => p.kind === "chapter");
-  const figures = list.reduce((n, p) => n + (p.md.match(/^\*图 /gm) || []).length, 0);
+  const guide = bySrc.get("roadmap.md");
   const qById = new Map(config.questions.map((q, i) => [q.id, { ...q, index: i + 1 }]));
   const row = (p) => {
     const x = p.extract;
@@ -319,12 +340,12 @@ export function homePage(shell, qs) {
     return `<li><a class="row" href="${rel("", p.out)}" data-page="${p.id}">
       <span class="row-no">${pad(p.label)}<i>${icon("check", 14)}</i></span>
       <span class="row-title">${p.title.replace(/[：:].*$/, "")}<small>${p.title.includes("：") ? p.title.replace(/^[^：]*：/, "") : ""}</small></span>
-      <span class="row-q">${x.question || ""}</span>
+      <span class="row-q">${x.summary ? shell.escapeHtml(x.summary) : x.question || ""}</span>
       <span class="row-meta">${qc.length ? `<span class="row-tags">${qc.map((q) => `<b style="--c:${q.color}" title="${q.name}">Q${q.index}</b>`).join("")}</span>` : ""}<span>${p.minutes} 分钟</span></span>
       <span class="row-go">${icon("arrowR", 16)}</span>
     </a></li>`;
   };
-  const parts = config.parts.map((part, i) => {
+  const catalog = parts => parts.map((part, i) => {
     const apps = (part.appendix || []).map((s) => bySrc.get(s));
     return `<section class="part-block" id="part-${part.id}">
       <header class="part-head"><span class="part-index">${pad(i + 1)}</span><h3>${part.name}</h3><span class="part-range">${part.range}</span><p>${part.lede}</p>
@@ -333,20 +354,11 @@ export function homePage(shell, qs) {
       ${apps.length ? `<div class="appendix-row"><span class="mono-label">附录</span>${apps.map((p) => `<a href="${rel("", p.out)}" data-page="${p.id}"><b>${p.label}</b>${p.title.replace(/[：:].*$/, "")}</a>`).join("")}</div>` : ""}
     </section>`;
   }).join("");
-  const sixTabs = qs.map((q, i) => `<button class="six-tab${i === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${i === 0}" data-q="${q.id}" style="--c:${q.color}"><span class="six-num">Q${q.index}</span><span class="six-name">${q.name}</span></button>`).join("");
-  const sixPanels = qs.map((q, i) => `<div class="six-panel${i === 0 ? " is-active" : ""}" role="tabpanel" data-q="${q.id}" style="--c:${q.color}"${i === 0 ? "" : " hidden"}>
-      <p class="six-eyebrow"><span>Q${q.index}</span>${q.name}</p>
-      <p class="six-question">${q.question}</p>
-      <div class="six-analogy"><span class="mono-label">换成你自己去厨房拿杯子</span><p>${q.analogy}</p></div>
-      <dl class="six-meta"><div><dt>第一阶段闭环里的框</dt><dd>${q.loop}</dd></div>
-      <div><dt>在哪一章展开</dt><dd>${q.chapters.map((s) => { const p = bySrc.get(s); return `<a href="${rel("", p.out)}"><span>${p.numberText}</span>${p.title.replace(/[：:].*$/, "")}${icon("arrowR", 14)}</a>`; }).join("")}</dd></div></dl>
-    </div>`).join("");
+  const six = qs.map((q, i) => `<div class="six-item"><button class="six-tab${i === 0 ? " is-active" : ""}" type="button" aria-expanded="${i === 0}" data-q="${q.id}"><span class="six-num">${q.index}</span><span class="six-name">${q.name}</span></button>
+    <div class="six-panel${i === 0 ? " is-active" : ""}" data-q="${q.id}"${i === 0 ? "" : " hidden"}><p class="six-question">${q.question}</p><p class="six-analogy">换成你自己去厨房拿杯子：${q.analogy}</p>
+      <p class="six-links">${q.chapters.map((s) => { const p = bySrc.get(s); return `<a href="${rel("", p.out)}">${p.numberText}　${p.title.replace(/[：:].*$/, "")}${icon("arrowR", 14)}</a>`; }).join("")}</p></div></div>`).join("");
   const offline = config.offline.map((o) => `<div class="off-item"><p class="off-name">${o.name}</p><p class="off-note">${o.note}</p><p class="off-links">${o.chapters.map((s) => { const p = bySrc.get(s); return `<a href="${rel("", p.out)}">第 ${p.label} 章</a>`; }).join("")}</p></div>`).join("");
   const comps = config.companions.map((c, i) => { const p = bySrc.get(c.page); return `<a class="comp" href="${rel("", p.out)}"><span class="comp-idx">${pad(i + 1)}</span><span class="comp-name">${c.label}</span><span class="comp-note">${c.note}</span>${icon("arrowUR", 16)}</a>`; }).join("");
-  const stages = [...config.parts.map((p) => ({ name: p.name, range: p.range, lede: p.lede, id: p.id, href: `#part-${p.id}` })),
-    { name: config.nextStage.name, range: config.nextStage.range, lede: config.nextStage.lede, id: "next", href: rel("", bySrc.get(config.nextStage.link).out), future: true }];
-  const roman = ["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ"];
-  const stageHtml = stages.map((s, i) => `<li class="stage${s.future ? " is-future" : ""}"><a href="${s.href}"><span class="stage-no">${roman[i]}</span><span class="stage-range">${s.range}</span><span class="stage-name">${s.name}</span><span class="stage-lede">${s.lede}</span>${s.future ? `<span class="stage-meter"><span class="pm-text">尚未开写</span></span>` : `<span class="stage-meter" data-part-meter="${s.id}" data-total="${config.parts[i].pages.length}"><span class="pm-text"></span><span class="pm-bar"><i></i></span></span>`}</a></li>`).join("");
   const first = bySrc.get(config.parts[0].pages[0]);
 
   return `${head(shell, { title: `${config.site.name} · ${config.site.tagline}`, description: config.site.description, out: "" })}
@@ -354,61 +366,46 @@ export function homePage(shell, qs) {
 ${topbar(shell, null, "")}
 <main id="main" tabindex="-1">
 <section class="hero">
-  <div class="hero-strip"><span>一本开放的教材</span><span>写给会 Python、懂一些 AI 的读者</span><span>2026 版 · 持续修订</span></div>
-  <div class="hero-inner">
-    <div class="hero-text">
-      <h1 class="hero-title"><span>具身智能</span><span>入门</span></h1>
-      <p class="hero-tag">${config.site.tagline}</p>
-      <p class="hero-lede">机器人不是“输入一张图、输出一个答案”。它的每个动作都会改变下一刻看到的世界。这本书先帮你看清整个闭环，再一个问题一个问题地打开：东西在哪、先做什么、怎样过去、怎样用对力，这些能力又从哪里学来。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="${rel("", first.out)}" data-continue><span data-continue-text>从第 1 章开始</span>${icon("arrowR", 17)}</a>
-        <a class="btn btn-line" href="${rel("", bySrc.get("knowledge-map.md").out)}">先看知识地图</a>
-      </div>
-      <p class="hero-continue" data-continue-note hidden></p>
-      <dl class="hero-stats">
-        <div><dd>${pad(chapters.length)}</dd><dt>章</dt></div>
-        <div><dd>${pad(list.filter((p) => p.kind === "appendix").length)}</dd><dt>附录</dt></div>
-        <div><dd>${figures}</dd><dt>张图</dt></div>
-        <div><dd>01</dd><dt>每章必做</dt></div>
-      </dl>
+  <div class="pour" data-pour="assets/media/ch08-droid-pour.mp4"><canvas aria-hidden="true"></canvas><noscript><img src="assets/fig-8-1-regrasp.jpg" alt="真机抓杯子的五个时刻"></noscript></div>
+  <div class="hero-text">
+    <h1 class="hero-title"><span>具身智能</span><span>入门</span></h1>
+    <p class="hero-lede">夹爪张开，黄杯子还留在桌上。第二次，它终于把杯子拿了起来。是谁决定再抓一次的？沿着这个动作，看看人怎样教、机器怎样学，又怎样知道自己做到了。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="${rel("", first.out)}" data-continue><span data-continue-text>从第 1 章开始</span>${icon("arrowR", 17)}</a>
+      <a class="btn btn-line" href="#chapters">全书 20 章</a>
+      <a class="btn btn-line" href="${rel("", guide.out)}">按兴趣选读</a>
     </div>
-    <figure class="hero-plate">
-      <div class="plate-head"><span>图 0</span><span>一次“把杯子拿来”</span><span class="plate-live" data-arm-phase>Q1 感知与状态估计</span></div>
-      ${armPlate(qs)}
-      <figcaption class="plate-cap"><span data-arm-caption>${qs[0].question.replace(/<[^>]+>/g, "")}</span><a href="#six">六个问题详解 ${icon("arrowR", 14)}</a></figcaption>
-    </figure>
+    <p class="hero-continue" data-continue-note hidden></p>
   </div>
-</section>
-
-<section class="band stages-band">
-  <div class="wrap">
-    <header class="band-head"><span class="band-idx">§1</span><h2>先建立全景，再逐层打开</h2><p>每一章都先说清它在全局中的位置、为什么值得学，再展开原理。每章一道必做题，是判断题，不用跑代码。</p></header>
-    <ol class="stages">${stageHtml}</ol>
-  </div>
+  <p class="pour-note"><span class="live-note">真机录像，逐格转成网点，只有杯子保留颜色。<strong>移入鼠标或按住画面，看原片。</strong></span><span class="still-note">真机抓杯子的五个时刻。</span>取自 DROID 公开数据集，CC BY 4.0</p>
 </section>
 
 <section class="band six" id="six">
   <div class="wrap">
-    <header class="band-head"><span class="band-idx">§2</span><h2>一句“把杯子拿来”，<br>背后有六个问题</h2>
-    <p>不管机器人是写死的脚本、模块化系统、学出来的策略还是语言模型 agent，这六个问题都得有人回答。哪个问题没答好，机器人就会以对应的方式失败。</p></header>
+    <header class="band-head"><h2>一句“把杯子拿来”，<br>背后有六个问题</h2>
+    <p>相机拍到的是杯子刚才的位置，手指合上时它可能已经滑走。选一个问题，看看该去哪里找证据。</p></header>
     <div class="six-grid">
-      <div class="six-tabs" role="tablist" aria-label="六个问题">${sixTabs}</div>
-      <div class="six-panels">${sixPanels}</div>
+      <figure class="hero-plate">${armPlate(qs)}</figure>
+      <div class="six-list">${six}</div>
     </div>
-    <div class="offline"><p class="mono-label">另外两条线，不在机器人运行时发生</p><div class="offline-items">${offline}</div></div>
+    <div class="offline-items">${offline}</div>
   </div>
 </section>
 
 <section class="band catalog" id="chapters">
   <div class="wrap">
-    <header class="band-head"><span class="band-idx">§3</span><h2>目录</h2><p>每一行写着这一章要回答的中心问题。读完在章末点“标记本章”，进度就显示在这里。</p></header>
-    ${parts}
+    <header class="band-head"><h2>全书目录</h2><p>前六章先认识这个领域。接下来可以逐章读，也可以从一个感兴趣的问题进入。章节末尾可标记阅读进度。</p></header>
+    ${catalog(config.parts)}
+    <details class="old-catalog" id="original">
+      <summary>原版 15 章与三份实践附录</summary>
+      ${catalog(config.archive)}
+    </details>
   </div>
 </section>
 
 <section class="band comps-band">
   <div class="wrap">
-    <header class="band-head"><span class="band-idx">§4</span><h2>读的时候随手查</h2></header>
+    <header class="band-head"><h2>读的时候随手查</h2></header>
     <div class="comps">${comps}</div>
   </div>
 </section>

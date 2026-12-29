@@ -1,13 +1,14 @@
 """第 10、11 章最小实验：平面两连杆手臂的运动规划（第 10 章）、笛卡尔直线跟踪与接触力（第 11 章）。沿第 7 章的能力框架，独立展开第 2 章的两连杆模型。
 
-用途：为 docs/chapters/ch10.md 与 ch11.md 提供数字；figures/ch10.py 绘制图 10.2（构型空间与无碰路径）、图 10.3（采样规划的成功率），figures/ch11.py 绘制图 11.3（雅可比与奇异位形）、图 11.4（接触力）。
+用途：为 docs/chapters/ch10.md 与 ch11.md 提供数字；figures/ch10.py 绘制图 10.1、10.3–10.7（碰杯、姿态图、绕行、搜索树、百次找路与载物终点），figures/ch11.py 绘制图 11.4（雅可比与奇异位形）、图 11.6（接触力）。
 重要边界：这是纯 Python 的二维玩具模型，不是 RoboTwin 的规划器（cuRobo、mplib），也不是真实机械臂；连杆是细胶囊，障碍是圆盘，关节速度限制、刚度、力的上限都是本章设定。
 依赖：仅 Python 3 标准库；随机数由种子决定。
 运行：python3 -I experiments/ch10_arm_motion.py                       （手算例子、规划成功率、笛卡尔直线跟踪、接触力，全部打印）
-      python3 -I experiments/ch10_arm_motion.py --csv experiments/data/ch10_arm_motion.csv   （同时写汇总，图 10.3–10.5 读它）
-      python3 -I experiments/ch10_arm_motion.py --plan 300 --seeds 100      （必做：指定采样数的规划成功率）
-      python3 -I experiments/ch10_arm_motion.py --track 0.05                （必做：指定阻尼 λ 的笛卡尔直线跟踪）
-      python3 -I experiments/ch10_arm_motion.py --contact 200               （必做：指定笛卡尔刚度 K（N/m）的接触力；0 表示用关节刚度 1000 N·m/rad）
+      python3 -I experiments/ch10_arm_motion.py --csv experiments/data/ch10_arm_motion.csv   （同时写汇总，图 10.6、11.4 和 11.6 读它）
+      python3 -I experiments/ch10_arm_motion.py --plan 300 --seeds 100      （指定采样数的规划成功率）
+      python3 -I experiments/ch10_arm_motion.py --plan 400 --seed 14        （固定种子，查看首次找到路径的采样次数和路径长度）
+      python3 -I experiments/ch10_arm_motion.py --track 0.05                （指定阻尼 λ 的笛卡尔直线跟踪）
+      python3 -I experiments/ch10_arm_motion.py --contact 200               （指定笛卡尔刚度 K（N/m）的接触力；0 表示用关节刚度 1000 N·m/rad）
 输出：终端打印；--csv 写汇总。
 
 模型：
@@ -81,6 +82,12 @@ def collides(t1, t2):
     return clearance(t1, t2) <= 0.0
 
 
+def carrying_gap(q):
+    """图 10.7，手尖携带一只等大圆杯，只查这一姿态与桌上杯子的间隙。"""
+    x, y, r = OBSTACLES[0]
+    return min(clearance(*q), math.dist(fk(*q), (x, y)) - 2 * r)
+
+
 def edge_free(a, b):
     """以位移上界证明整段安全；精度不足的擦边情况保守拒绝。"""
     if collides(*a) or collides(*b):
@@ -121,7 +128,8 @@ def wrap(a):
     return (a + math.pi) % (2 * math.pi) - math.pi
 
 
-def rrt(seed, samples):
+def rrt(seed, samples, *, trace=None):
+    """可选 trace 记录每次试探的目标、出发点、候选点及整段检查结果，供图 10.5 重放。"""
     rng = random.Random(seed)
     nodes = [START]
     parent = [-1]
@@ -132,7 +140,10 @@ def rrt(seed, samples):
         d = math.hypot(target[0] - a[0], target[1] - a[1])
         s = min(1.0, STEP / d) if d > 1e-9 else 0.0
         new = (a[0] + (target[0] - a[0]) * s, a[1] + (target[1] - a[1]) * s)
-        if not edge_free(a, new):
+        safe = edge_free(a, new)
+        if trace is not None:
+            trace.append((target, a, new, safe))
+        if not safe:
             continue
         nodes.append(new)
         parent.append(i)
@@ -216,6 +227,13 @@ def ik_branch(x, y):
     t2 = math.acos(max(-1.0, min(1.0, c2)))
     t1 = math.atan2(y, x) - math.atan2(L2 * math.sin(t2), L1 + L2 * math.cos(t2))
     return t1, t2
+
+
+def box_goals(far=False):
+    """图 10.7 的两个可达位置，各有一对关于肩到手尖连线对称的解。"""
+    x, y = 0.38, 0.31 if far else 0.26
+    a, b = ik_branch(x, y)
+    return [(a, b), (2 * math.atan2(y, x) - a, -b)]
 
 
 def track(lam):
@@ -322,11 +340,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--csv")
     ap.add_argument("--plan", type=int)
-    ap.add_argument("--seeds", type=int, default=PLAN_SEEDS)
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--seeds", type=int, default=PLAN_SEEDS)
+    group.add_argument("--seed", type=int, help="与 --plan 合用，检查一条路径")
     ap.add_argument("--track", type=float)
     ap.add_argument("--contact", type=float)
     args = ap.parse_args()
-    if args.plan:
+    if args.seed is not None:
+        if args.plan is None or args.plan < 1:
+            ap.error("--seed 需要指定正整数预算 --plan")
+        path, count = rrt(args.seed, args.plan)
+        result = f"第 {count} 次找到路径，长度 {path_length(path):.2f} rad" if path else f"{count} 次内未找到路径"
+        print(f"种子 {args.seed}，{result}")
+    elif args.plan:
         ok = sum(1 for sd in range(args.seeds) if rrt(sd, args.plan)[0])
         print(f"RRT，采样 {args.plan}：成功 {ok}/{args.seeds}")
     elif args.track is not None:

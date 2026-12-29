@@ -1,0 +1,4 @@
+.first-fall.st { margin-top: 0; }
+.clocks03 .st-seg { flex-wrap: wrap; }
+.joint03 { fill: none; stroke: var(--g4); stroke-width: 12; stroke-linecap: round; }
+.knob03 { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }

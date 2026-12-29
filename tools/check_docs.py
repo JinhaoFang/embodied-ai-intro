@@ -12,8 +12,7 @@
    同一句里前面有斜体书名（例如 *Modern Robotics* 第 8 章、11.4 节）的引用指外部书籍，跳过。
    “附录 A 第 3 节”指 docs/chapters/appendix-a.md 的第 3 节；附录文件里不带前缀的引用指本附录。
 3. 章节结构（仍是骨架、含“_待写_”的章节跳过）：
-   有“自测题”和“参考答案”两节，自测题至少 3 道；
-   恰好有一个以“必做”开头的小标题；
+   题目不是必需项；以“必做”开头的小标题最多一个，有“自测题”或“必做”就要有“参考答案”一节；
    正文没有行内证据标注：[S]、[R]、[?]、[R12] 这类方括号来源编号。
 """
 
@@ -23,7 +22,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MIN_SELF_TEST = 3
 
 NUM = r"\d+(?:\.\d+)?"
 SEP = r" ?[、和与及] ?"
@@ -80,7 +78,7 @@ def check_paths(errors):
 
 def chapter_headings():
     result = {}
-    for path in (ROOT / "docs" / "chapters").glob("*.md"):
+    for path in (ROOT / "docs" / "chapters").rglob("*.md"):
         key = own_chapter(path)
         if key is None:
             continue
@@ -92,6 +90,9 @@ def own_chapter(path):
     a = re.match(r"docs/chapters/appendix-([a-z])\.md$", rel(path))
     if a:
         return a.group(1).upper()
+    pilot = re.match(r"docs/chapters/pilot/ch(\d+)\.md$", rel(path))
+    if pilot:
+        return f"pilot-{int(pilot[1])}"
     m = re.match(r"docs/chapters/ch(\d+)\.md$", rel(path)) or re.match(r"experiments/ch(\d+)_", rel(path))
     return int(m.group(1)) if m else None
 
@@ -110,6 +111,8 @@ def check_section_refs(errors):
                     continue
                 if named:
                     ch = int(m.group("ch")) if m.group("ch") else m.group("app")
+                    if isinstance(ch, int) and str(default_ch).startswith("pilot-"):
+                        ch = f"pilot-{ch}"
                 elif last_ch is not None and not SENTENCE_BREAK.search(line[last_end:m.start()]):
                     ch = last_ch
                 else:
@@ -123,6 +126,8 @@ def check_section_refs(errors):
                 raw = m.group("list1") or m.group("list2") or m.group("sec")
                 for sec in re.split(SEP, raw):
                     name = f"附录 {ch}" if isinstance(ch, str) else f"第 {ch} 章"
+                    if str(ch).startswith("pilot-"):
+                        name = f"新版第 {ch[6:]} 章"
                     if ch not in headings:
                         errors.append(f"{rel(path)}:{no}  引用了不存在的{name}")
                     elif sec not in headings[ch]:
@@ -138,21 +143,19 @@ def section(lines, title):
 
 
 def check_chapters(errors):
-    for path in sorted((ROOT / "docs" / "chapters").glob("ch[0-9]*.md")):
+    for path in sorted((ROOT / "docs" / "chapters").rglob("ch[0-9]*.md")):
         text = path.read_text(encoding="utf-8")
         if "_待写_" in text:
             continue
         lines = text.splitlines()
         tests = section(lines, "自测题")
-        if tests is None:
-            errors.append(f"{rel(path)}  缺少“自测题”一节")
-        elif sum(bool(re.match(r"^\d+\. ", l)) for l in tests) < MIN_SELF_TEST:
-            errors.append(f"{rel(path)}  自测题少于 {MIN_SELF_TEST} 道")
-        if section(lines, "参考答案") is None:
-            errors.append(f"{rel(path)}  缺少“参考答案”一节")
+        if tests is not None and not any(re.match(r"^\d+\. ", l) for l in tests):
+            errors.append(f"{rel(path)}  “自测题”一节里没有题目")
         count = sum(bool(re.match(r"^#{3,4} 必做", l)) for l in lines)
-        if count != 1:
-            errors.append(f"{rel(path)}  应恰好有 1 个以“必做”开头的小标题，现有 {count} 个")
+        if count > 1:
+            errors.append(f"{rel(path)}  以“必做”开头的小标题最多 1 个，现有 {count} 个")
+        if (tests is not None or count) and section(lines, "参考答案") is None:
+            errors.append(f"{rel(path)}  有题目却缺少“参考答案”一节")
         for no, line in enumerate(lines, 1):
             for m in INLINE_MARK.finditer(line):
                 errors.append(f"{rel(path)}:{no}  正文里有行内证据标注 {m.group(0)}，核验状态记在 docs/resources.md")

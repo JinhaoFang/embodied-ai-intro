@@ -36,6 +36,14 @@ export function parsePage(md) {
   }
   const page = { title, sections: sections.map((s) => ({ heading: s.heading, lines: s.lines })), pre };
   page.status = extractStatus(page);
+  // 只提取开场前的独立段落。章节原文在 GitHub 上也能直接阅读和跳转。
+  for (const [key, label] of [["overview", "本章概览"], ["basis", "读前基础"]]) {
+    const i = pre.findIndex(l => l.text.trim());
+    const prefix = `**${label}**`;
+    if (i >= 0 && !pre[i].code && pre[i].text.startsWith(prefix)) {
+      page[key] = pre.splice(i, 1)[0].text.slice(prefix.length).trim();
+    }
+  }
   return page;
 }
 
@@ -48,7 +56,7 @@ function extractStatus(page) {
   page.pre.splice(idx, j - idx);
   const text = block.join(" ").replace(/^状态[:：]\s*/, "");
   const head = text.split(/[。]/)[0];
-  const version = (head.match(/(草稿|已审阅|教学结构修订草稿)[^（(，,]*/) || [""])[0].trim();
+  const version = (head.match(/(全书修订版|草稿|已审阅|教学结构修订草稿)[^（(，,]*/) || [""])[0].trim();
   const date = (text.match(/\d{4}-\d{2}-\d{2}/) || [""])[0];
   const pending = /待学习者审阅|待审阅/.test(text);
   return { text, version: version || "草稿", date, pending };
@@ -68,7 +76,7 @@ export function classify(heading) {
   return "body";
 }
 
-const LABELED = /^(?:- )?\*\*([^*]+?)\*\*\s*(（[^）]*）)?[:：]\s*(.*)$/;
+const LABELED = /^(?:- )?\*\*([^*]+?)\*\*[ \t]*(（[^）]*）)?(?:[:：]|　)\s*(.*)$/;
 
 export function parseIntro(section) {
   const items = [];

@@ -1,115 +1,201 @@
+"""第 12 章图 12.3–12.7。单章重画用 python3 -IB figures/ch12.py [输出目录]。
+图 12.1 与 12.8 是第三方录像截帧、论文图片拼图，来源和重排方法见配图登记表。
 """
-第 12 章的图：图 12.2 两种模仿策略的轨迹（选一种与取平均）；图 12.3 两种补救的效果与代价（DAgger 轮数、动作块长度）。
-图 12.2 现算（调用 experiments/ch12_imitation.py 的 rollout，种子 1–12）；图 12.3 读 experiments/data/ch12_imitation.csv（脚本 --csv 生成），数字与正文一致。
-这是二维点机器人的玩具模型，最近邻与核加权平均代替神经网络，不是 ACT、扩散策略或真实机器人，边界见实验脚本文件头。
-"""
-
+import csv
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "experiments"))
-from figstyle import Figure, INK, INK_2, INK_3, PANEL, RULE, ROLES, SERIES  # noqa: E402
-import ch12_imitation as m  # noqa: E402
-
-BLUE, VERMILION, GREEN, ORANGE = SERIES[0], SERIES[1], SERIES[2], SERIES[3]
-NEUTRAL = ROLES["neutral"][1]
-COLORS = {"success": BLUE, "collision": VERMILION, "timeout": ORANGE}
-SEEDS = range(1, 13)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "experiments")]
+from figstyle import Figure, CUP, CUP_SHADE, WORLD, INK, INK_2, INK_3, WHITE, RULE  # noqa: E402
+import ch12_imitation as sim  # noqa: E402
+import ch12_recovery as rec  # noqa: E402
+import ch12_pusht as push  # noqa: E402
 
 
-def read_rows():
-    lines = (ROOT / "experiments" / "data" / "ch12_imitation.csv").read_text(encoding="utf-8").strip().split("\n")
-    head = lines[0].split(",")
-    return [dict(zip(head, ln.split(","))) for ln in lines[1:]]
+def circle(f, pos, r, fill, stroke="none", width=1.5, layer="body"):
+    x, y = pos
+    getattr(f, layer).append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" '
+                             f'stroke="{stroke}" stroke-width="{width}"/>')
 
 
-def world_panel(f, top, policy, label):
-    left, pw, ph = 70, 820, 230
-    x0, x1, y0, y1 = -0.5, 19.0, -3.0, 3.0
-    sx, sy = pw / (x1 - x0), ph / (y1 - y0)
-
-    def P(x, y):
-        return left + (x - x0) * sx, top + (y1 - y) * sy
-    f.back.append(f'<rect x="{left}" y="{top}" width="{pw}" height="{ph}" fill="{PANEL}" stroke="{RULE}" stroke-width="1"/>')
-    f.text(left, top - 10, label, 14, INK, bold=True)
-    ox, oy = P(*m.OBST)
-    f.back.append(f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="{m.OBST_R * sx:.1f}" fill="{INK_3}" fill-opacity="0.35" stroke="{INK_3}"/>')
-    gx, gy = P(*m.GOAL)
-    f.back.append(f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="{m.GOAL_TOL * sx:.1f}" fill="none" stroke="{GREEN}" stroke-width="2"/>')
-    f.text(gx, gy + m.GOAL_TOL * sx + 16, "终点", 12, INK_2, "middle")
-    f.text(ox, oy + m.OBST_R * sx + 16, "障碍", 12, INK_2, "middle")
-    bx, _ = P(m.BRANCH_X, 0)
-    f.back.append(f'<path d="M{bx:.1f},{top} L{bx:.1f},{top + ph}" stroke="{INK_3}" stroke-dasharray="4 4" stroke-width="1"/>')
-    f.text(bx + 4, top + 14, "专家在这里分岔", 12, INK_2)
-    counts = {"success": 0, "collision": 0, "timeout": 0}
-    for s in SEEDS:
-        trace = []
-        rng_start = m.random.Random(s)
-        start = (0.0, rng_start.uniform(-0.3, 0.3))
-        result, _ = m.rollout(policy, s, trace=trace)
-        counts[result] += 1
-        pts = [P(*start)] + [P(x, max(y0, min(y1, y))) for x, y in trace if x <= x1]
-        f.polyline(pts, COLORS[result], 1.8)
-        if trace and trace[-1][0] <= x1:
-            f.outcome(*pts[-1], result if result == "success" else ("fail" if result == "collision" else "fail_other"))
-    return counts
+def bar(f, x, y, w, h, color):
+    f.body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="2" fill="{color}"/>')
 
 
-def trajectory_figure():
-    demos = m.collect_demos()
-    W, H = 920, 700
-    f = Figure("fig-12-2-trajectories", W, H,
-               title="取平均把两种绕法平均成直行，撞上障碍；照抄一条示范能绕过去，冲过头却不会回头",
-               subtitle=f"各 {len(SEEDS)} 局（种子 1–{len(SEEDS)}）；蓝线成功，朱红线撞障碍，橙线超时；示范 {m.N_DEMOS} 局，部署时执行误差更大",
-               evidence="计算 · 二维点机器人玩具模型",
-               alt=("两幅俯视轨迹图。上图是照抄最近示范的策略：多数轨迹从障碍上方或下方绕过去到达终点，少数轨迹从终点旁边偏过去后一直往右走，最后超时。"
-                    "下图是对示范取平均的策略：在专家分岔处轨迹几乎直行，许多条撞上障碍。"))
-    c1 = world_panel(f, 130, m.NearestPolicy(demos, k=1), "选一种：照抄离当前位置最近的示范动作")
-    c2 = world_panel(f, 420, m.KernelPolicy(demos), "取平均：把附近示范的动作按距离加权平均")
-    f.text(24, H - 24, "示范在终点就结束，从来没有“冲过头”的状态；取平均在分岔处同时看到往上和往下的示范", 13, INK_2)
+def projection(x0, y0, scale):
+    return lambda p: (x0 + p[0] * scale, y0 - p[1] * scale)
+
+
+def field(f, point, scale, demos):
+    circle(f, point(sim.OBST), sim.OBST_R * scale, WORLD[0], WORLD[1])
+    circle(f, point(sim.GOAL), sim.GOAL_TOL * scale, "none", WORLD[4], 1.8)
+    f.text(*point((5, -.08)), "障碍", 13, INK_2, "middle")
+    for t in demos:
+        for p, _ in t:
+            circle(f, point(p), 1.35, WORLD[2])
+
+
+def neighbor():
+    demos = sim.collect_demos()
+    policy = sim.NearestPolicy(demos)
+    code, path = rec.play(3, policy)
+    t = next(j for j, p in enumerate(path) if p[0] > sim.GOAL[0] + sim.GOAL_TOL)
+    pos = path[t]
+    q, a, _, _ = policy.nearest(pos)[0]
+    assert t == 50 and code == 0
+    f = Figure("fig-12-3-neighbor", 900, 466,
+               title="走过终点以后，最近的示范还在教它往右",
+               subtitle="灰点是 20 局示范，实线是模仿者到第 50 步走过的路，虚线是它此后走的路。",
+               alt="种子 3 的机器人从终点下方错过了小圈，越过右缘后最近的示范仍在圈左边，箭头指向右上。它继续往右，走满 80 步超时。",
+               evidence="计算 · 点机器人 · 种子 3")
+    scale = 43
+    P = projection(79, 179, scale)
+    field(f, P, scale, demos)
+    f.polyline([P(p) for p in path[:t + 1]], WORLD[4], 2.8)
+    f.polyline([P(p) for p in path[t:]], WORLD[3], 2.2, "5 5")
+    for p in (path[0], path[t], path[-1]):
+        circle(f, P(p), 6, CUP if p == pos else WHITE, INK, 1.8)
+    for pt, label in [((0, .5), "起点"), ((10, .7), "终点圈"), ((16.4, .7), "80 步 · 超时")]:
+        f.text(*P(pt), label, 14, INK, "middle", bold=True)
+    f.text(*P((11.5, -1.6)), "第 50 步", 14, INK, "middle", bold=True)
+    f.polyline([(24, 300), (876, 300)], RULE, 1)
+    f.text(25, 335, "放大终点附近", 15, INK, bold=True)
+    f.text(25, 366, "箭头只表示指令方向。", 13, INK_2)
+    f.text(25, 390, "实际位移还受执行误差影响。", 13, INK_2)
+    Z = projection(455 - 10 * 105, 364, 105)
+    circle(f, Z(sim.GOAL), sim.GOAL_TOL * 105, "none", WORLD[3])
+    f.text(*Z((10.06, .15)), "终点", 13, INK_2, "middle")
+    f.polyline([Z(q), Z(pos)], WORLD[2], 1.3, "3 4")
+    for p, fill in [(q, WORLD[2]), (pos, CUP)]:
+        x, y = Z(p)
+        f.arrow([(x, y), (x + a[0] * 42, y - a[1] * 42)], width=2.5, kind="focus")
+        circle(f, (x, y), 6, fill, INK)
+    f.text(396, 390, "最近的示范", 14, INK, "end")
+    f.text(564, 432, "现在的位置", 14, INK, bold=True)
+    f.text(618, 350, "借用的示范位置", 14, INK_2)
+    f.text(618, 375, f"横坐标 {q[0]:.2f} m", 15, INK, bold=True)
+    f.text(618, 403, f"模仿者已走到 {pos[0]:.2f} m", 14, INK_2)
     return f
 
 
-def remedies_figure():
-    rows = read_rows()
-    W, H = 920, 500
-    f = Figure("fig-12-3-remedies", W, H,
-               title="补上偏离状态的专家标注，成功率回到专家水平；动作块越长，越久不看位置，越容易偏",
-               subtitle="每点 200 局；左：DAgger 每轮用当前策略跑 20 局并请专家标注；右：照抄策略一次连续执行 n 步",
-               evidence="计算 · 二维点机器人玩具模型 · 每点 200 局",
-               alt=("左图：DAgger 第 0 轮成功率 88%，第 1 轮升到 99%，之后保持 98% 到 99%，虚线是专家的 98%。"
-                    "右图：动作块长 1 和 2 时 88%，4 时 83%，8 时 66%，16 时 51%。"))
-    dag = [r for r in rows if r["experiment"] == "DAgger"]
-    chunk = [r for r in rows if r["experiment"] == "动作块"]
-    expert = next(r for r in rows if r["setting"] == "专家")
-    exp_rate = int(expert["success"]) / int(expert["episodes"]) * 100
-    left, top, pw, ph = 96, 130, 320, 260
-    P = f.axes(left, top, pw, ph, (-0.4, len(dag) - 0.6), (0, 100), list(range(len(dag))), [0, 25, 50, 75, 100],
-               xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}%", xlabel="DAgger 轮数", ylabel="成功率")
-    f.polyline([P(-0.4, exp_rate), P(len(dag) - 0.6, exp_rate)], INK_3, 1.5, "6 4")
-    f.text(P(len(dag) - 0.6, exp_rate)[0], P(0, exp_rate)[1] + 18, f"专家 {exp_rate:.0f}%", 12, INK_2, "end")
-    pts = [P(i, int(r["success"]) / int(r["episodes"]) * 100) for i, r in enumerate(dag)]
-    f.polyline(pts, BLUE, 3)
-    for (x, y), r in zip(pts, dag):
-        f.dot(x, y, 5, BLUE)
-        f.text(x, y - 12, f"{int(r['success']) / int(r['episodes']) * 100:.0f}%", 12, INK, "middle")
-    l2 = 540
-    lens = [int(r["setting"].split()[-1]) for r in chunk]
-    P2 = f.axes(l2, top, pw, ph, (-0.4, len(lens) - 0.6), (0, 100), list(range(len(lens))), [0, 25, 50, 75, 100],
-                xfmt=lambda v: f"{lens[int(v)]}" if 0 <= int(v) < len(lens) else "", yfmt=lambda v: f"{v:g}%", xlabel="动作块长度 n（步）", ylabel="成功率")
-    pts2 = [P2(i, int(r["success"]) / int(r["episodes"]) * 100) for i, r in enumerate(chunk)]
-    f.polyline(pts2, ORANGE, 3)
-    for (x, y), r in zip(pts2, chunk):
-        f.dot(x, y, 5, ORANGE)
-        f.text(x, y - 12, f"{int(r['success']) / int(r['episodes']) * 100:.0f}%", 12, INK, "middle")
-    f.text(24, H - 24, "本玩具只建模了动作块的代价；它减少查询次数的好处来自 ACT 论文的论证，这里没有复现", 13, INK_2)
+def recovery():
+    with (rec.DATA / "ch12_recovery.csv").open(encoding="utf-8") as fp:
+        rows = [r for r in csv.DictReader(fp) if int(r["seed"]) <= 200]
+    partial = [r for r in rows if int(r["restart_step"]) >= 0]
+    f = Figure("fig-12-4-recovery", 900, 369,
+               title="从起点一样能走到，走过头却未必回得来",
+               subtitle="同一批 200 个开局。右栏只取原策略超时的 22 局，在越过终点圈的同一位置换上新策略。",
+               alt="两种补标后，从起点出发分别成功 196 和 197 局。让它们从原策略超时的 22 局中途续跑，分别只救回 1 局和救回全部 22 局。",
+               evidence="计算 · 点机器人 · 种子 1–200")
+    for x, label in [(25, "新增的标注位置"), (212, "从起点走 · 成功局数"), (563, "越过终点圈再走 · 救回局数")]:
+        f.text(x, 108, label, 15, INK, bold=True)
+    f.polyline([(24, 120), (873, 120)], RULE, 1)
+    for i, (key, label) in enumerate([("base", "原策略，未补标"), ("expert", "专家自己走的 80 个"),
+                                      ("learner", "模仿者走的 80 个"), ("replace", "把其中 6 个换回去")]):
+        y = 148 + i * 49
+        f.text(25, y + 5, label, 14, INK, bold=(i == 2))
+        w = sum(int(r[key]) == 1 for r in rows)
+        z = sum(int(r["restart_" + key]) == 1 for r in partial)
+        bar(f, 212, y - 6, 225, 12, WORLD[0])
+        bar(f, 212, y - 6, 225 * w / len(rows), 12, WORLD[3])
+        f.text(450, y + 5, f"{w}/{len(rows)}", 14, INK, mono=True)
+        for j, r in enumerate(partial):
+            active = int(r["restart_" + key]) == 1
+            circle(f, (566 + 10.7 * j, y), 4.1, CUP if active else WHITE, CUP_SHADE if active else WORLD[1], 1)
+        f.text(809, y + 5, f"{z:2}/{len(partial)}", 14, INK, mono=True, bold=(i == 2))
+    f.text(25, 344, "右栏同一列代表同一局，实心为救回，空心为超时。", 13, INK_2)
+    return f
+
+
+def fork():
+    trials = rec.branch_trials()
+    f = Figure("fig-12-5-fork", 900, 407,
+               title="上绕下绕都能到，混在一起学出的方向却指向障碍",
+               subtitle="同一个分岔位置，始终按距离给动作加权。虚线只参考一种绕法，实线同时参考两种。",
+               alt="从同一个分岔位置出发，只用上绕示范或只用下绕示范都能到。把所有动作按距离加权平均再取方向，轨迹几乎直行，撞上障碍。",
+               evidence="计算 · 点机器人 · 种子 2003 · 执行误差为零")
+    P = projection(40, 223, 55)
+    field(f, P, 55, sim.collect_demos())
+    p = trials["all"]
+    b = p["step"]
+    point = p["path"][b]
+    for k, offset, label in [("up", .5, "只用上绕示范"), ("down", -.53, "只用下绕示范")]:
+        path = trials[k]["path"]
+        f.polyline([P(q) for q in path[b:]], WORLD[3], 2.5, "6 4")
+        f.text(*P((5, (2 if offset > 0 else -2) + offset)), label, 13, INK, "middle")
+    f.polyline([P(q) for q in p["path"]], INK, 3)
+    circle(f, P(point), 5.5, CUP, INK)
+    f.cross(*P(p["path"][-1]), 5, INK)
+    f.text(*P((1.35, .42)), "到达分岔线", 13, INK, "middle")
+    f.text(*P((10, .74)), "终点", 13, INK, "middle")
+    f.text(753, 119, "分岔后的第一步", 15, INK, "middle", bold=True)
+    for k, label, dy in [("up", "上绕", -10), ("all", "全部", 5), ("down", "下绕", 17)]:
+        x, y = 673, 215
+        u, v = trials[k]["direction"]
+        f.arrow([(x, y), (x + u * 106, y - v * 106)], kind="focus" if k == "all" else "data",
+                width=3 if k == "all" else 2)
+        f.text(x + u * 106 + 12, y - v * 106 + dy, label, 14, INK, bold=k == "all")
+    circle(f, (673, 215), 6, CUP, INK)
+    f.text(753, 329, "两边都用，几乎直走", 13, INK_2, "middle")
+    return f
+
+
+def queue():
+    f = Figure("fig-12-6-queue", 900, 355,
+               title="每步都收到新画面，第 9 步才重新生成",
+               subtitle="例子从一段的第 1 步开始编号。第 3 步前出现偏差，每步更新观测，只保留最近两帧。",
+               alt="采样窗口从上一拍算起，共 16 格。从当前开始取 8 个目标，执行时每步都更新观测。第 9 步重新生成时只用第 8 和第 9 步前的画面。",
+               evidence="源码 · LeRobot 0.7.1 · 推演")
+    X = lambda i: 159 + 45 * i
+    for y, label in [(103, "对应动作"), (154, "第一次生成"), (208, "执行的目标"), (262, "下次用的画面")]:
+        f.text(24, y, label, 14, INK_2)
+    for i in range(push.HORIZON):
+        x = X(i)
+        f.text(x, 103, "上拍" if i == 0 else str(i), 13, INK, "middle", bold=i in (1, 8, 9))
+        bar(f, x - 19.5, 130, 39, 36, WORLD[0])
+        f.text(x, 153, "跳过" if i == 0 else ("取用" if i <= 8 else "舍弃"), 12, INK, "middle")
+        if 1 <= i <= 8:
+            bar(f, x - 19.5, 184, 39, 35, CUP)
+            f.text(x, 207, str(i), 14, INK, "middle", bold=True)
+        if i in (8, 9):
+            circle(f, (x, 257), 14, WORLD[4])
+            f.text(x, 262, str(i), 13, WHITE, "middle", bold=True)
+    f.polyline([(X(9) - 22, 173), (X(9) - 22, 227)], INK_3, 1.5, "3 3")
+    f.text(X(9) - 12, 207, "队列空了，重新生成", 14, INK, bold=True)
+    circle(f, (X(3), 257), 14, "none", WORLD[3])
+    f.text(X(3), 262, "3", 13, INK, "middle")
+    f.text(X(3) - 26, 262, "偏差出现", 13, INK_2, "end")
+    f.text(X(3) + 27, 262, "这帧已被挤出", 13, INK_2)
+    f.text(X(9) + 28, 262, "只剩这两帧", 13, INK, bold=True)
+    f.text(24, 330, "16 格从上拍算起，可执行的最多 15 格，这里用 8 格。", 13, INK_2)
+    return f
+
+
+def prefix():
+    rows = push.recorded()
+    f = Figure("fig-12-7-prefix", 900, 399,
+               title="由 2 步改成 4 步，平均最高奖励上升，成功局数却少了",
+               subtitle="固定预训练权重、16 格采样窗口、DDIM 去噪 10 次。每组沿用同一批开局，组内统计每局曾达到的成绩。",
+               alt="同样 100 个开局，连续执行 1、2、4、8、15 步后重新生成，分别成功 30、34、28、61、52 局。执行 4 步的平均最高奖励高于 2 步，成功局数却更少。",
+               evidence="实测 · PushT-v0 · LeRobot 0.7.1 · 每组 100 局")
+    for x, label in [(24, "连续执行"), (163, "成功局数 / 100 局"), (528, "平均最高奖励 / 满分 1")]:
+        f.text(x, 105, label, 15, INK, bold=True)
+    f.polyline([(24, 119), (871, 119)], RULE, 1)
+    for i, row in enumerate(rows):
+        y = 148 + i * 44
+        f.text(100, y + 5, f"{row['exec_steps']} 步", 15, INK, "end", bold=True)
+        for x, value, label in [(163, row["success"] / row["episodes"], str(row["success"])),
+                                (528, row["mean_max_reward"], f"{row['mean_max_reward']:.3f}")]:
+            bar(f, x, y - 8, 269, 16, WORLD[0])
+            bar(f, x, y - 8, 269 * value, 16, CUP if x == 163 else WORLD[3])
+            f.text(x + 280, y + 5, label, 14, INK, mono=True)
+    f.text(24, 374, "数字是已记录的五组汇总，不能从中找回某一局。", 13, INK_2)
     return f
 
 
 def build(out_dir):
-    return [trajectory_figure().save(out_dir), remedies_figure().save(out_dir)]
+    return [fn().save(out_dir) for fn in (neighbor, recovery, fork, queue, prefix)]
 
 
 if __name__ == "__main__":

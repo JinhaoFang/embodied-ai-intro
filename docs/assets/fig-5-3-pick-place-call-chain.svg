@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 724" width="920" height="724" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
 <title id="t">控制器说“完成”不等于成功：判分读真值，写在控制器外面</title>
-<desc id="d">调用链图。开局：搭场景，设物理步长 1/60 秒并开始仿真，controller.reset() 把方块和目标坐标抄进控制器，之后不再更新。每一圈四件事：app.update() 世界往前走一步，read_robot_state() 只读机器人自己，controller.forward() 按 8 个阶段决定怎么动，apply_robot_state() 下发关节目标。8 个阶段走完后进入判分：关 1 控制器完成，关 2 方块被举起过，关 3 方块在目标上连续 30 圈放稳，三关全过才算成功。某阶段超时或任何一关不过，判为失败，并报出原因。</desc>
+<desc id="d">调用链图。开局：搭场景，设物理步长 1/60 秒并开始仿真，controller.reset() 把方块和目标坐标抄进控制器，之后不再更新。每一圈四件事：simulation_app.update() 世界往前走一步，read_robot_state() 只读机器人自己，controller.forward() 按 8 个阶段决定怎么动，apply_robot_state() 下发关节目标。8 个阶段走完后进入判分：关 1 控制器完成，关 2 方块被举起过，关 3 方块在目标上连续 30 圈放稳，三关全过才算成功。某阶段超时或任何一关不过，判为失败，并报出原因。</desc>
 <rect width="920" height="724" fill="#FFFFFF"/>
 <text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">控制器说“完成”不等于成功：判分读真值，写在控制器外面</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">左：开局只做一次；中：每圈仿真时间 +1/60 秒，转到控制器说完成或失败；右：结束后的三道关</text>
@@ -19,7 +19,7 @@
 <path d="M122.0,162.0 L122.0,190.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M122.0,250.0 L122.0,278.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="262.0" y="116.0" width="344.0" height="72.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
-<text x="434.0" y="138.2" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">1 app.update()</text>
+<text x="434.0" y="138.2" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">1 simulation_app.update()</text>
 <text x="434.0" y="156.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">世界往前走一步：</text>
 <text x="434.0" y="174.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">物理引擎按上一圈的关节目标推进</text>
 <rect x="262.0" y="212.0" width="344.0" height="72.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
@@ -47,8 +47,8 @@
 <text x="680.0" y="162.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">走完了 8 个阶段</text>
 <rect x="668.0" y="200.0" width="228.0" height="72.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
 <text x="680.0" y="222.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">关 2 方块被举起过</text>
-<text x="680.0" y="240.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">整局最高点比起点</text>
-<text x="680.0" y="258.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">高出 5 cm 以上</text>
+<text x="680.0" y="240.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">方块中心最高位置</text>
+<text x="680.0" y="258.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">比起点至少高 5 cm</text>
 <rect x="668.0" y="296.0" width="228.0" height="94.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
 <text x="680.0" y="329.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">关 3 方块放稳在目标上</text>
 <text x="680.0" y="347.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">水平 ≤ 5 cm、高度差 ≤ 3 cm、</text>
@@ -58,10 +58,10 @@
 <path d="M782.0,176.0 L782.0,198.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M782.0,272.0 L782.0,294.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M782.0,390.0 L782.0,412.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M606.0,338.0 L632.0,338.0 L632.0,140.0 L666.0,140.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M606.0,480.0 L632.0,480.0 L632.0,140.0 L666.0,140.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="302.0" y="602.0" width="264.0" height="52.0" rx="8" fill="#F9E8DB" stroke="#D55E00" stroke-width="1.5"/>
-<text x="434.0" y="631.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">失败：报出哪个阶段、差多少</text>
-<path d="M576.0,420.0 L576.0,430.0 L632.0,430.0 L632.0,620.0 L568.0,620.0" fill="none" stroke="#D55E00" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="434.0" y="631.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">失败：报出首先未满足的条件</text>
+<path d="M576.0,420.0 L576.0,430.0 L616.0,430.0 L616.0,620.0 L568.0,620.0" fill="none" stroke="#D55E00" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M896.0,156.0 L908.0,156.0" fill="none" stroke="#D55E00" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M896.0,252.0 L908.0,252.0" fill="none" stroke="#D55E00" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M896.0,366.0 L908.0,366.0" fill="none" stroke="#D55E00" stroke-width="1.5" stroke-linejoin="round"/>
@@ -74,7 +74,7 @@
 <path d="M434.0,308.0 L438.5,299.0 L429.5,299.0 Z" fill="#57606A"/>
 <path d="M434.0,444.0 L438.5,435.0 L429.5,435.0 Z" fill="#57606A"/>
 <path d="M262.0,152.0 L253.0,147.5 L253.0,156.5 Z" fill="#57606A"/>
-<text x="266.0" y="556.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">回到 1，下一圈</text>
+<text x="266.0" y="556.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">阶段未走完时，回到 1</text>
 <path d="M262.0,134.0 L253.0,129.5 L253.0,138.5 Z" fill="#57606A"/>
 <text x="668.0" y="90.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">③ 判分（结束后）</text>
 <path d="M782.0,200.0 L786.5,191.0 L777.5,191.0 Z" fill="#57606A"/>
@@ -85,7 +85,7 @@
 <text x="668.0" y="494.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">关 2、关 3 读方块的真实位置和速度，</text>
 <text x="668.0" y="512.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">由脚本作者写在控制器外面</text>
 <path d="M566.0,620.0 L575.0,624.5 L575.0,615.5 Z" fill="#D55E00"/>
-<text x="626.0" y="594.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#D55E00" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">某阶段超时</text>
+<text x="610.0" y="594.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#D55E00" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">某阶段超时</text>
 <path d="M566.0,640.0 L575.0,644.5 L575.0,635.5 Z" fill="#D55E00"/>
 <text x="902.0" y="632.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#D55E00" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">任何一关不过</text>
 <rect x="24" y="695" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>

@@ -1,0 +1,61 @@
+/* 第 12 章。原录像与实机照片沿用作者的颜色，计算场景只用杯黄标出机器人或当下取用的值。 */
+.imit { --i-dark: var(--g5); }
+[data-theme="dark"] .imit { --i-dark: var(--g1); }
+.imit .st-extra, .imit .st-bar { font-variant-numeric: tabular-nums; }
+.imit .st-extra { margin: 8px auto; max-width: var(--measure); }
+.imit .st-extra:empty { margin: 0; }
+.imit .st-ask { margin-bottom: 14px !important; }
+.imit .st-say { min-height: 3.6em; }
+.imit .st-seg { flex-wrap: wrap; }
+.imit .st-seg button { padding-inline: 12px; }
+.imit .i-row, .imit .i-time { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.imit .i-row + .i-row { margin-top: 10px; }
+.imit .i-time { max-width: var(--measure); margin: 12px auto; flex-wrap: nowrap; }
+.imit .i-time input { flex: 1; min-width: 56px; height: 32px; accent-color: var(--accent-ink); cursor: ew-resize; }
+.imit .i-time output { font: 600 14px var(--mono); min-width: 74px; text-align: right; }
+.imit .i-time button { min-width: 70px; }
+.imit button:disabled { opacity: .42; cursor: default; }
+.imit .i-clips { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 24px; align-items: center; }
+.imit .i-clips canvas { display: block; width: 100%; max-width: 350px; margin: 0 auto; }
+.imit .i-guide { display: grid; gap: 6px; }
+.imit .i-guide button { background: none; display: flex; align-items: baseline; border: 0; cursor: pointer; text-align: left; color: var(--ink-2); padding: 9px 0; font: 500 15px/1.4 var(--sans); }
+.imit .i-guide button span { min-width: 76px; color: var(--ink-3); font: 500 14px var(--mono); }
+.imit .i-guide button:is(:hover, [aria-current="true"]) { font-weight: 700; color: var(--ink); }
+.imit .i-guide button[aria-current="true"] span { color: var(--accent-ink); }
+.imit .i-guide button[aria-current="true"] span::before { content: "● "; }
+.imit .i-note { color: var(--ink-2); font-size: 13px; line-height: 1.8; }
+.imit .i-fallback { width: 100%; height: auto; }
+.imit .i-arrow { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.imit .i-heading { font-size: 15px; }
+.imit .i-images { display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 15px; }
+.imit .i-crop { overflow: hidden; position: relative; }
+.imit .i-crop img { position: absolute; max-width: none; height: auto; margin: 0; }
+.imit .i-setup { aspect-ratio: 466 / 312; }
+.imit .i-setup img { width: calc(900 / 466 * 100%); top: calc(-34 / 312 * 100%); left: 0; }
+.imit .i-inputs { aspect-ratio: 434 / 230; }
+.imit .i-inputs img { width: calc(900 / 434 * 100%); left: calc(-466 / 434 * 100%); top: 0; }
+.imit .i-inputs.is-ssd { aspect-ratio: 434 / 150; }
+.imit .i-inputs.is-ssd img { top: calc(-230 / 150 * 100%); }
+.imit .i-photo-label { display: block; text-align: center; font-weight: 600; margin-bottom: 6px; }
+.imit .i-camera { min-height: 255px; display: grid; align-content: center; }
+.imit .i-hide { display: none; }
+@container (max-width: 580px) {
+  .imit .i-clips { display: block; }
+  .imit .i-clips canvas { max-width: 270px; }
+  .imit .i-guide { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; }
+  .imit .i-guide button { justify-content: center; flex-wrap: wrap; font-size: 13px; padding: 6px 0; }
+  .imit .i-guide button span { min-width: 0; width: 100%; text-align: center; font-size: 12px; }
+  .imit .i-guide .i-note { grid-column: 1/-1; text-align: center; }
+  .imit .i-images { grid-template-columns: 1fr; gap: 4px; }
+  .imit .i-setup { max-width: 340px; margin: auto; }
+  .imit .i-camera { min-height: 0; }
+  .imit .i-inputs { width: 100%; max-width: 320px; margin: auto; }
+  .imit .st-seg button { padding-inline: 9px; }
+}
+@container (max-width: 355px) {
+  .imit .st-seg button { padding-inline: 7px; font-size: 12.5px; }
+  .imit .i-time { gap: 6px; }
+}
+@container (max-width: 310px) {
+  .imit .i-model-list .st-seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}

@@ -13,6 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "figures"))
 
 import ch01  # noqa: E402
+import pilot  # noqa: E402
+import pilot_ground  # noqa: E402
+import fieldwork  # noqa: E402
+import panorama  # noqa: E402
+import principles  # noqa: E402
+import methods  # noqa: E402
 import ch02  # noqa: E402
 import ch02_extra  # noqa: E402
 import ch03  # noqa: E402
@@ -64,8 +70,9 @@ def scripts(out):
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "assets"
     out.mkdir(parents=True, exist_ok=True)
-    for mod in (roadmap, ch01, ch02, ch02_extra, ch03, ch03_shapes, ch04, ch04_extra, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15):
+    for mod in (roadmap, ch01, pilot, pilot_ground, fieldwork, panorama, principles, methods, ch02, ch02_extra, ch03, ch03_shapes, ch04, ch04_extra, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15):
         mod.build(out)
+    ch10.tree("fig-11-1-sampling").save(out)
     scripts(out)
     print(f"已重画到 {out}")
 

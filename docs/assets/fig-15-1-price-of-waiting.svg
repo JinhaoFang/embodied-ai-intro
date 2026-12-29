@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 329" width="750" height="329" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">提示分超过晚拿一步的损失，等就更划算</title>
+<desc id="d">马上拿起得十分。先等一步再拿，若等待给一分，折扣为零点九五时回报十点五分，折扣为零点九时打平，零点八时只得九分。</desc>
+<rect width="750" height="329" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">提示分超过晚拿一步的损失，等就更划算</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">横向长度是从杯子格出发的回报。深灰是拿起杯子的折后得分，黄色是等待这一步的提示分。</text>
+<rect x="188.0" y="97.0" width="420.0" height="22.0" fill="#6E6B61" rx="2"/>
+<rect x="188.0" y="144.0" width="42.0" height="22.0" fill="#F0BE00" rx="2"/>
+<rect x="230.0" y="144.0" width="399.0" height="22.0" fill="#6E6B61" rx="2"/>
+<rect x="188.0" y="191.0" width="42.0" height="22.0" fill="#F0BE00" rx="2"/>
+<rect x="230.0" y="191.0" width="378.0" height="22.0" fill="#6E6B61" rx="2"/>
+<rect x="188.0" y="238.0" width="42.0" height="22.0" fill="#F0BE00" rx="2"/>
+<rect x="230.0" y="238.0" width="336.0" height="22.0" fill="#6E6B61" rx="2"/>
+<text x="24.0" y="112.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">马上拿起</text>
+<text x="715.0" y="113.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">10 分</text>
+<text x="24.0" y="159.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步，折扣 0.95</text>
+<text x="715.0" y="160.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">10.5 分</text>
+<text x="24.0" y="206.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步，折扣 0.90</text>
+<text x="715.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">10 分</text>
+<text x="24.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步，折扣 0.80</text>
+<text x="715.0" y="254.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">9 分</text>
+<polyline points="608.0,79.0 608.0,268.0" fill="none" stroke="#1F2328" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="24.0" y="304.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">每等一步得 1 分，拿起得 10 分并结束。</text>
+<text x="730" y="304" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 网格奖励，两步手算，其他折扣为对照</text>
+</svg>

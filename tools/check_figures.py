@@ -27,7 +27,7 @@ import figstyle  # noqa: E402
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 CAPTION = re.compile(r"^\*图 (\d+)\.(\d+)　\S.*\*$")
 MAP_CAPTION = re.compile(r"^\*课程地图　\S.*\*$")
-ASSET_NAME = re.compile(r"fig-(\d+)(?:-(\d+))?-[a-z0-9-]+\.(svg|png)$")
+ASSET_NAME = re.compile(r"fig-(\d+)(?:-(\d+))?-[a-z0-9-]+\.(svg|png|jpg)$")
 MENTION = re.compile(r"图 ?(\d+)\.(\d+)")
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 FONT_SIZE = re.compile(r'font-size="([\d.]+)"')
@@ -84,7 +84,7 @@ def check_markdown(errors):
                     continue
                 if (cm.group(1), cm.group(2)) != (am.group(1), am.group(2)):
                     errors.append(f"{rel(path)}:{no}  图注编号 {cm.group(1)}.{cm.group(2)} 与文件名 {name} 不一致")
-                if chapter and am.group(1) == chapter.group(1) and int(am.group(2)) not in own_seen:
+                if chapter and int(am.group(1)) == int(chapter.group(1)) and int(am.group(2)) not in own_seen:
                     own_seen.append(int(am.group(2)))
             for m in MENTION.finditer(line):
                 if not any(n.startswith(f"fig-{m.group(1)}-{m.group(2)}-") for n in existing):

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 336" width="850" height="336" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同样想停在原地，八档没有零，九档有</title>
+<desc id="d">同样请求零位移，左右各 20 mm 的范围切成 8 档，最近的中心在正负 2.5 mm。切成 9 档，中间就有零。</desc>
+<rect width="850" height="336" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同样想停在原地，八档没有零，九档有</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每小段是一档，圆点是可以请求的位移。黑点是零位移经过分档后选到的中心。</text>
+<polyline points="452.0,85.0 452.0,285.0" fill="none" stroke="#A6A296" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<polyline points="136.0,137.0 208.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="216.0,137.0 288.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="296.0,137.0 368.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="376.0,137.0 448.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="456.0,137.0 528.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="536.0,137.0 608.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="616.0,137.0 688.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="696.0,137.0 768.0,137.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="136.0,241.0 199.1,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="207.1,241.0 270.2,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="278.2,241.0 341.3,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="349.3,241.0 412.4,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="420.4,241.0 483.6,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="491.6,241.0 554.7,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="562.7,241.0 625.8,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="633.8,241.0 696.9,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="704.9,241.0 768.0,241.0" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="33.0" y="142.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">8 档</text>
+<circle cx="172.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="252.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="332.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="412.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="492.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="572.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="652.0" cy="137.0" r="5" fill="#6E6B61"/>
+<circle cx="732.0" cy="137.0" r="5" fill="#6E6B61"/>
+<text x="132.0" y="167.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">-20 mm</text>
+<text x="772.0" y="167.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">+20 mm</text>
+<circle cx="492.0" cy="137.0" r="7" fill="#1F2328"/>
+<text x="492.0" y="116.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+2.5 mm</text>
+<text x="33.0" y="246.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">9 档</text>
+<circle cx="167.6" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="238.7" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="309.8" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="380.9" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="452.0" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="523.1" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="594.2" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="665.3" cy="241.0" r="5" fill="#6E6B61"/>
+<circle cx="736.4" cy="241.0" r="5" fill="#6E6B61"/>
+<text x="132.0" y="271.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">-20 mm</text>
+<text x="772.0" y="271.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">+20 mm</text>
+<circle cx="452.0" cy="241.0" r="7" fill="#1F2328"/>
+<text x="452.0" y="220.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0 mm</text>
+<text x="830" y="311" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 一维等宽分档 · 位移单位 mm</text>
+</svg>

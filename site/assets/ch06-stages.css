@@ -1,0 +1,14 @@
+#groups06 { margin-top: 0; }
+#groups06 .blank06 { fill: none; stroke: var(--g4); stroke-width: 1.4; stroke-dasharray: 3 2; }
+:is(#groups06, #fig-6-3, #late06) .row06 { cursor: pointer; }
+:is(#fig-6-3, #late06) .target06 { fill: none; stroke: var(--ink); stroke-width: 2; }
+#fig-6-3 .grab:is(:focus-visible, :hover) .target06 { stroke: var(--accent-ink); stroke-width: 3; }
+#fig-6-4 .wash06 { fill: var(--wash); }
+#interval06 .band06 { stroke: var(--cup); stroke-width: 12; }
+:is(#fig-6-2, #fig-6-4, #late06, #fig-6-5) .st-bar { max-width: 100%; }
+#fig-6-2 .st-seg:last-child { border: 0; flex-wrap: wrap; gap: 6px; }
+#fig-6-2 .st-seg:last-child button { border: 1px solid var(--rule-2); }
+@container (max-width: 490px) {
+  :is(#groups06, #interval06, #fig-6-2, #fig-6-3, #fig-6-4, #late06, #fig-6-5) :is(.st-btn, .st-seg button) { font-size: 13px; padding-inline: 8px; }
+  #fig-6-2 .st-seg:last-child { gap: 4px; }
+}

@@ -1,0 +1,34 @@
+/* 第 9 章玩具屋的专用样式，共用部分在 stage.css */
+.toy-line { fill: none; stroke: #6d5200; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bot-base { fill: var(--g5); }
+.bot-wheel { fill: var(--paper); stroke: var(--g5); stroke-width: 3; }
+.bot-mast, .bot-arm { fill: none; stroke: var(--g3); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.bot-arm { stroke-width: 7; }
+.bot-claw { fill: none; stroke: var(--g5); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.bot-joint { fill: var(--g5); }
+.box-body { fill: var(--g1); fill-opacity: .72; stroke: var(--g5); stroke-width: 3; stroke-linejoin: round; }
+.box-lid { stroke: var(--g5); stroke-linecap: round; }
+.chair-line { fill: none; stroke: var(--g4); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; max-width: var(--measure); min-height: 74px; align-content: flex-start; margin: 10px auto 4px !important; padding: 0 !important; }
+.chips li { margin: 0 !important; padding: 4px 11px; border: 1px solid var(--rule-2); border-radius: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-3); transition: color .2s, border-color .2s, background-color .2s; }
+.chips li::marker { content: ""; }
+.chips .is-now { background: var(--accent); border-color: var(--accent); color: #1e1d19; font-weight: 600; }
+.chips .is-ok { border-color: transparent; background: var(--g1); color: var(--ink-2); }
+.chips .is-no { border-color: var(--ink); border-style: dashed; color: var(--ink); text-decoration: line-through; }
+.chips.is-new li { animation: chip .35s var(--ease); }
+@keyframes chip { from { opacity: 0; transform: translateY(5px); } }
+.acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-width: var(--measure); margin: 12px auto 6px; }
+.acts button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 10px; background: none; color: var(--ink); font: 600 14px/1.35 var(--sans); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.acts button:hover { background: var(--accent); border-color: var(--accent); color: #1e1d19; }
+.acts small { font-size: 12px; font-weight: 400; }
+.acts .is-off, .acts .is-off:hover { border: 1px dashed var(--rule-2); background: none; color: var(--ink-3); font-weight: 500; }
+.field { display: block; width: 100%; }
+.tally { max-width: var(--measure); margin: 8px auto 0; }
+.tally p { margin: 6px 0 0 !important; font-size: 14px; color: var(--ink-2); }
+.tally .bar { display: flex; gap: 2px; height: 12px; }
+.tally i { display: block; border-radius: 3px; }
+.t-success { background: var(--cup); }
+.t-finished { background: var(--g5); }
+.t-timeout { background: var(--g3); }
+.t-nowhere { background: repeating-linear-gradient(135deg, var(--g4) 0 3px, transparent 3px 6px); }
+.st-pair { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }

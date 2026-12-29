@@ -1,0 +1,26 @@
+/* 第 8 章场景的专用样式，共用部分在 stage.css */
+.tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px; }
+.tri > div, .duo > div { position: relative; }
+.tri canvas, .duo canvas { display: block; width: 100%; height: auto; background: var(--g1); }
+.tri span { position: absolute; left: 8px; bottom: 6px; font: 500 12px/1.4 var(--sans); color: #fff; text-shadow: 0 0 4px rgba(0, 0, 0, .8); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: var(--measure); margin: 12px auto 6px; }
+.duo p { margin: 6px 0 0 !important; font-size: 14px; font-variant-numeric: tabular-nums; }
+@container (max-width: 332px) {
+  .duo { gap: 8px; }
+  .duo p { font-size: 13px; }
+}
+.p1 circle { fill: var(--g3); }
+.p2 circle { fill: var(--g5); }
+.pm circle { fill: var(--belief); }
+.topcup { transition: transform .3s var(--ease); }
+.mini { fill: none; stroke: var(--g3); stroke-width: 7; transition: fill .25s, stroke .25s, transform .35s var(--ease); transform-box: fill-box; transform-origin: 50% 100%; }
+.mini.is-ok { fill: var(--cup); stroke: var(--cup); }
+.mini.is-hit { fill: var(--g3); transform: rotate(78deg); }
+.stop { cursor: pointer; }
+.board .bd { fill: var(--sheet); stroke: var(--g4); stroke-width: 1; }
+.board .sq { fill: var(--g5); }
+.board { transition: opacity .3s; }
+.board.is-done .bd { stroke: var(--cup); stroke-width: 7; }
+.st-lab { font-size: 13.5px; color: var(--ink-2); margin-left: 6px; }
+.st-btn.is-down { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+[data-hold] { touch-action: none; user-select: none; -webkit-user-select: none; }

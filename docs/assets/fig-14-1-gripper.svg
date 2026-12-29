@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 380" width="850" height="380" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同样的夹爪输出，漏掉最后一次取反，合拢就成了张开</title>
+<desc id="d">同一个夹爪输出 0.2，缩放后取符号得到 −1，直接发送会请求张开。按 OpenVLA 的 LIBERO 评测脚本再取反，发出 +1 才请求合拢。</desc>
+<rect width="850" height="380" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同样的夹爪输出，漏掉最后一次取反，合拢就成了张开</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">假设模型最后一项为 0.2。两边都先乘 2 减 1，再取符号，得到 −1。画的是指令方向。</text>
+<rect x="211" y="120" width="18" height="44" fill="#CBC8BD" rx="1.5"/>
+<rect x="179" y="155" width="82" height="18" fill="#383630" rx="1.5"/>
+<polyline points="190.0,165.0 164.0,192.0 164.0,253.0" fill="none" stroke="#383630" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="150.0,197.0 126.0,197.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="132.0,191.0 126.0,197.0 132.0,203.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="250.0,165.0 276.0,192.0 276.0,253.0" fill="none" stroke="#383630" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="290.0,197.0 314.0,197.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="308.0,191.0 314.0,197.0 308.0,203.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="62.0,285.0 378.0,285.0" fill="none" stroke="#A6A296" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="120" width="18" height="44" fill="#CBC8BD" rx="1.5"/>
+<rect x="584" y="155" width="82" height="18" fill="#383630" rx="1.5"/>
+<polyline points="595.0,165.0 569.0,192.0 569.0,253.0" fill="none" stroke="#383630" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="583.0,197.0 607.0,197.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="601.0,191.0 607.0,197.0 601.0,203.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="655.0,165.0 681.0,192.0 681.0,253.0" fill="none" stroke="#383630" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="667.0,197.0 643.0,197.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="649.0,191.0 643.0,197.0 649.0,203.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="467.0,285.0 783.0,285.0" fill="none" stroke="#A6A296" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="220.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">漏掉取反</text>
+<g transform="translate(220 250)"><path d="M-32 -30L-24 34H24L32 -30Z" fill="#F0BE00"/><ellipse cy="-30" rx="32" ry="6" fill="#CC9C00"/></g>
+<text x="220.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">送入 −1，要求张开</text>
+<text x="625.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">按脚本取反</text>
+<g transform="translate(625 250)"><path d="M-32 -30L-24 34H24L32 -30Z" fill="#F0BE00"/><ellipse cy="-30" rx="32" ry="6" fill="#CC9C00"/></g>
+<text x="625.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">送入 +1，要求合拢</text>
+<text x="830" y="355" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · OpenVLA c8f03f4 · LIBERO 评测接口</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">控制开始时，画面已经旧了约 0.12 秒</title>
+<desc id="d">从估计拍摄时刻算起，41 毫秒收到画面，123 毫秒开始控制。再加上 212 毫秒反馈滞后，推算为 335 毫秒，未测闭合时刻。</desc>
+<rect width="920" height="300" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">控制开始时，画面已经旧了约 0.12 秒</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">从估计拍摄时刻算起。前两项取全程中位数，最后一段借用两次合爪的平均反馈滞后</text>
+<rect x="60.0" y="161" width="267.7" height="18" fill="#D55E00" fill-opacity="0.45"/>
+<rect x="327.7" y="161" width="461.4" height="18" fill="#8C959F" fill-opacity="0.45"/>
+<polyline points="60.0,154.0 60.0,186.0" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="149.2,154.0 149.2,186.0" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="327.7,154.0 327.7,186.0" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="789.1,154.0 789.1,186.0" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193.9" y="144.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">此时画面有多旧</text>
+<text x="558.4" y="144.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">反馈滞后约 212 毫秒，手指还未合拢</text>
+<text x="60.0" y="210.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">估计拍摄</text>
+<text x="60.0" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">0 ms</text>
+<text x="149.2" y="210.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">收到画面</text>
+<text x="149.2" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">41 ms</text>
+<text x="327.7" y="210.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">控制开始</text>
+<text x="327.7" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">123 ms</text>
+<text x="789.1" y="210.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">反馈变化（推算）</text>
+<text x="789.1" y="230.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">约 335 ms</text>
+<text x="900" y="275" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">DROID 一局记录与推算</text>
+</svg>

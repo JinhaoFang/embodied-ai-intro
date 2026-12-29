@@ -1,0 +1,14 @@
+.arm-basics.reach-intro { margin-top: 0; }
+.arm02-link, .arm02-core, .arm02-coin { stroke: var(--g4); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.arm02-core { stroke: var(--g2); stroke-width: 8; }
+.arm02-coin { stroke: var(--g5); stroke-width: 2.8; }
+.arm02-goal, .arm02-fixed { fill: var(--cup); stroke: var(--ink); stroke-width: 2; }
+.arm02-fixed { fill: var(--paper); }
+.arm-basics .st-btn:disabled { opacity: .55; cursor: default; }
+.arm-basics .st-bar, .arm-sim .st-bar { row-gap: 7px; }
+.arm-sim .st-seg { flex-wrap: wrap; }
+.arm-sim .st-seg button { padding-inline: 11px; }
+@container (max-width: 400px) {
+  .arm-sim .st-seg button { padding-inline: 7px; }
+  .arm-basics .st-btn { padding-inline: 10px; }
+}

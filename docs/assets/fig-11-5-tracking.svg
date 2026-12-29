@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 418" width="920" height="418" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">速度被截断的次数少了，终点误差未必也小了</title>
+<desc id="d">同一截止时刻，直接求解再限速的手尖误差为 13.6 毫米。速度惩罚参数取 0.02 时误差为 3.4 毫米，取 0.2 时为 45.6 毫米。</desc>
+<rect width="920" height="418" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">速度被截断的次数少了，终点误差未必也小了</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每个参数值做一次确定性计算。横条为 1.99 秒时手与目标点的平面距离，各行同一把尺</text>
+<polyline points="502.0,138.0 588.6,138.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,172.0 580.7,172.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,206.0 560.9,206.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,240.0 523.8,240.0" fill="none" stroke="#F0BE00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,274.0 559.7,274.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,308.0 634.7,308.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502.0,342.0 791.3,342.0" fill="none" stroke="#A6A296" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">速度惩罚 λ</text>
+<text x="170.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">最高请求速度</text>
+<text x="365.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">发生限速</text>
+<text x="502.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">末端误差</text>
+<text x="32.0" y="143.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0</text>
+<text x="170.0" y="143.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">3.90 rad/s</text>
+<text x="365.0" y="143.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">有</text>
+<text x="604.6" y="143.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">13.6 mm</text>
+<text x="32.0" y="177.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.005</text>
+<text x="170.0" y="177.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">3.73 rad/s</text>
+<text x="365.0" y="177.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">有</text>
+<text x="596.7" y="177.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">12.4 mm</text>
+<text x="32.0" y="211.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.01</text>
+<text x="170.0" y="211.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">3.32 rad/s</text>
+<text x="365.0" y="211.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">有</text>
+<text x="576.9" y="211.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">9.3 mm</text>
+<text x="32.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.02</text>
+<text x="170.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">2.42 rad/s</text>
+<text x="365.0" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">有</text>
+<text x="539.8" y="245.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">3.4 mm</text>
+<text x="32.0" y="279.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.05</text>
+<text x="170.0" y="279.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">1.33 rad/s</text>
+<text x="365.0" y="279.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">无</text>
+<text x="575.7" y="279.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">9.1 mm</text>
+<text x="32.0" y="313.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.1</text>
+<text x="170.0" y="313.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">0.88 rad/s</text>
+<text x="365.0" y="313.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">无</text>
+<text x="650.7" y="313.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">20.9 mm</text>
+<text x="32.0" y="347.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">0.2</text>
+<text x="170.0" y="347.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">0.60 rad/s</text>
+<text x="365.0" y="347.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">无</text>
+<text x="807.3" y="347.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">45.6 mm</text>
+<text x="900" y="393" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 两连杆平面模型</text>
+</svg>

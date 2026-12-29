@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 324" width="850" height="324" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">晚一步拿，能多得一笔分，也要少拿一部分未来的分</title>
+<desc id="d">立刻拿起得 10 分。每步逗留得 1 分，折扣 0.95 时先等再拿多 0.5 分，折扣 0.8 时少 1 分。</desc>
+<rect width="850" height="324" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">晚一步拿，能多得一笔分，也要少拿一部分未来的分</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">站在杯子格，撞一次边界得 1 分，拿起得 10 分并结束。所有长条用同一把尺。</text>
+<rect x="195" y="94.5" width="450.0" height="17" fill="#6E6B61"/>
+<rect x="195" y="142.5" width="45" height="17" fill="#F0BE00"/>
+<rect x="240" y="142.5" width="427.5" height="17" fill="#6E6B61"/>
+<rect x="195" y="190.5" width="45" height="17" fill="#F0BE00"/>
+<rect x="240" y="190.5" width="405.0" height="17" fill="#6E6B61"/>
+<rect x="195" y="238.5" width="45" height="17" fill="#F0BE00"/>
+<rect x="240" y="238.5" width="360.0" height="17" fill="#6E6B61"/>
+<text x="40.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">现在就拿</text>
+<text x="702.0" y="108.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">10 分</text>
+<text x="40.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步　γ = 0.95</text>
+<text x="702.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">10.5 分</text>
+<text x="40.0" y="204.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步　γ = 0.9</text>
+<text x="702.0" y="204.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">10 分</text>
+<text x="40.0" y="252.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">等一步　γ = 0.8</text>
+<text x="702.0" y="252.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">9 分</text>
+<polyline points="645.0,80.0 645.0,269.0" fill="none" stroke="#383630" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="40.0" y="299.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">黄段是逗留的 1 分，灰段是折算后的拿起奖励。</text>
+<text x="830" y="299" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 网格奖励 · 按各行折扣折算</text>
+</svg>

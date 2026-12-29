@@ -1,6 +1,6 @@
 """第 15 章最小实验：延迟怎样限制反馈。离散时间的位置反馈，命令依据的是 d 步之前的测量，比较不同增益与延迟下能否稳定、多快稳定。
 
-用途：为 docs/chapters/ch15.md 提供数字；figures/ch15.py 调用本脚本的函数，绘制图 15.2（同一增益在不同延迟下的响应）与图 15.3（最大稳定增益与最快修正时间）。
+用途：为 docs/chapters/ch15.md 提供数字；figures/ch15.py 调用本脚本的函数，绘制图 15.4（左图用模拟响应，右图读汇总 CSV）。
 重要边界：这是纯 Python 的一维线性玩具模型，不是任何机器人的控制器；它只隔离“测量延迟”一个因素，说明延迟与增益的关系，不给出真实系统的参数。
 依赖：仅 Python 3 标准库。
 运行：python3 -I experiments/ch15_delay.py
@@ -8,7 +8,7 @@
 
 模型：
 - 偏差 e 表示离目标还差多少，初值 1。每一步 e ← e − g × e(d 步之前)，g 是每步的修正比例（增益），d 是测量延迟（步）。
-- 稳定：200 步后 |e| < 0.01 且没有发散。修正时间：|e| 此后一直小于 0.05 的第一步。
+- 历史偏差恒为 1。修正时间取 |e| 从该步到第 200 步都小于 0.05 的首步，至少观察 5 个样本。
 - 解析界：这个方程稳定的条件是 0 < g < 2 sin(π / (2(2d + 1)))；d = 0 时上限 2，d = 1 时上限 1。脚本同时用数值模拟核对。
 """
 
@@ -33,7 +33,7 @@ def simulate(g, d, steps=STEPS):
 
 
 def settle_step(traj, band=0.05):
-    for k in range(len(traj)):
+    for k in range(len(traj) - 4):
         if all(abs(v) < band for v in traj[k:]):
             return k
     return None
@@ -74,14 +74,14 @@ def main():
     for d in DELAYS:
         g_star, s_star = best_settle(d)
         rows.append((d, bound(d), numeric_bound(d), g_star, s_star))
-        print(f"延迟 {d} 步：最大稳定增益 解析 {bound(d):.3f} / 数值 {numeric_bound(d):.3f}；最快修正 增益 {g_star:.3f} 时 {s_star} 步")
+        print(f"延迟 {d} 步：渐近稳定增益上界（不含）解析 {bound(d):.3f} / 数值 {numeric_bound(d):.3f}；网格内最快修正 增益 {g_star:.3f} 时 {s_star} 步")
     print()
     for g in GAINS:
         cells = []
         for d in DELAYS:
             tr = simulate(g, d)
             s = settle_step(tr)
-            cells.append("发散" if len(tr) <= STEPS else ("不稳" if s is None else f"{s} 步"))
+            cells.append("非渐近稳定" if g >= bound(d) else ("窗口不足" if s is None else f"{s} 步"))
         print(f"增益 {g:<4g}" + "".join(f"  d={d}:{c:>6s}" for d, c in zip(DELAYS, cells)))
     if args.csv:
         with open(args.csv, "w", encoding="utf-8") as fh:

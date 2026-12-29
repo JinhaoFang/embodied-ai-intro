@@ -1,6 +1,6 @@
 /*
 站点交互，无依赖。功能：深浅色与字号（localStorage），移动端导航抽屉，阅读进度与目录高亮，
-“标记本章”与各处进度显示，继续阅读，全站搜索（/ 或 Ctrl/⌘+K，按需加载 search.json），
+“标记本章”与各处进度显示，继续阅读，全站搜索（/ 或 Ctrl/⌘+K，按需加载索引），
 代码复制，图片放大，自测“展开全部答案”，配套页表格筛选，首页六个问题切换，打印前展开所有折叠。
 首页主图：两连杆机械臂用解析逆运动学求关节角，按时间轴依次走过六个问题（感知→任务→运动→控制→执行→检查）；
 悬停标注可锁定某个问题，点击跳到下方详解；减少动态效果时停在“抬起确认”这一帧；不在视口内时暂停。
@@ -15,6 +15,71 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
   const base = ($(".topbar") || {}).dataset?.base || "./";
+  const offline = root.hasAttribute("data-offline");
+
+  // 双击版使用构建时生成的同源副本，避免 file:// 下被拦截的 fetch 和画布像素读取。
+  function payload(url) {
+    return new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.onload = () => { tag.remove(); resolve(tag.payload); };
+      tag.onerror = () => { tag.remove(); reject(new Error("无法读取随书文件 " + url)); };
+      tag.src = url + ".js";
+      document.head.append(tag);
+    });
+  }
+
+  function unpack(encoded) {
+    const bytes = atob(encoded), data = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) data[i] = bytes.charCodeAt(i);
+    return data;
+  }
+
+  // file:// 的 download 属性可能被忽略。用同一份字节另存，保留原链接供右键打开。
+  if (offline) {
+    const book = new URL(base, document.baseURI).href;
+    let files;
+    document.addEventListener("click", async e => {
+      const link = e.target.closest?.("a[download]");
+      if (!link) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !link.href.startsWith(book)) return;
+      e.preventDefault();
+      try {
+        files ??= payload(base + "static/downloads");
+        const path = link.href.slice(book.length).split("#")[0];
+        const data = unpack((await files)[path]);
+        const save = document.createElement("a");
+        save.download = path.split("/").pop();
+        save.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+        save.click();
+        setTimeout(() => URL.revokeObjectURL(save.href), 5000);
+      } catch {
+        files = null;
+        toast("无法另存，可在读本目录中打开原文件");
+      }
+    });
+  }
+
+  async function videoURL(href) {
+    const ext = document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"') ? "mp4" : "webm";
+    const url = new URL(href.replace(/mp4$/, ext), document.baseURI).href;
+    let data;
+    if (offline) {
+      if (!url.startsWith(new URL(base + "assets/media/", document.baseURI).href)) throw new Error("非随书录像");
+      data = unpack(await payload(url));
+    } else {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(response.status);
+      data = await response.blob();
+    }
+    return URL.createObjectURL(new Blob([data], { type: "video/" + ext }));
+  }
+
+  // 整段取回便于跳转。多个场景共用同一段录像，离开页面时由浏览器释放。
+  const clips = new Map();
+  window.courseFootage = href => {
+    if (!clips.has(href)) clips.set(href, videoURL(href));
+    return clips.get(href);
+  };
 
   $('[data-action="theme"]')?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -98,7 +163,7 @@
   paintDone();
 
   const article = $(".article");
-  const bar = $(".read-progress span");
+  const bar = $(".read-progress");
   const pct = $("[data-pct]");
   const tocLinks = $$(".toc-list a");
   const targets = tocLinks.map((a) => document.getElementById(a.dataset.target)).filter(Boolean);
@@ -109,6 +174,7 @@
       const total = r.height - innerHeight + 120;
       const p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
       bar?.style.setProperty("--p", p.toFixed(4));
+      bar?.classList.toggle("is-got", p > .985); // 读到底，夹爪拿起杯子
       if (pct) pct.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
     }
     if (targets.length) {
@@ -136,17 +202,22 @@
 
   function saveLast() {
     if (!document.body.classList.contains("page-chapter")) return;
-    const no = $(".kicker-no")?.textContent || "";
-    const title = $(".ch-title")?.textContent || document.title;
+    const no = (document.body.dataset.page?.startsWith("chapters-ch") ? "原版 " : "") + ($(".kicker-no")?.textContent || "");
+    const title = [...document.querySelectorAll(".ch-title > span")].map((x) => x.textContent.trim()).join("：") || document.title;
     const sec = $(".toc-list a.is-active span:last-child")?.textContent || "";
-    store.set("eai:last", { path: location.pathname, hash: activeId, label: no, title, sec, t: Date.now() });
+    // 还在看开场时，目录已高亮第一项。此时继续阅读应保留开场画面。
+    const inOpening = activeId === "brief" && !$("#brief")?.open && $(".ch-overview");
+    // 双击版只记章节编号，移动整本书后仍可继续阅读。
+    const target = offline ? { page: document.body.dataset.page } : { path: location.pathname };
+    store.set("eai:last", { ...target, hash: inOpening ? "" : activeId, label: no, title, sec: inOpening ? "本章概览" : sec, t: Date.now() });
   }
   if (document.body.classList.contains("page-chapter")) saveLast();
 
   const cont = $("[data-continue]");
   const last = store.get("eai:last", null);
-  if (cont && last && last.path) {
-    cont.href = last.path + (last.hash ? `#${last.hash}` : "");
+  const lastPath = offline ? $$("a[data-page]").find(el => el.dataset.page === last?.page)?.href : last?.path;
+  if (cont && lastPath) {
+    cont.href = lastPath + (last.hash ? `#${last.hash}` : "");
     $("[data-continue-text]", cont).textContent = `继续阅读 ${last.label}`;
     const note = $("[data-continue-note]");
     if (note) { note.hidden = false; note.textContent = `上次读到：${last.title.trim()}${last.sec ? ` · ${last.sec}` : ""}`; }
@@ -163,12 +234,16 @@
   let lastFocus = null;
   $$(".fig-zoom").forEach((btn) => btn.addEventListener("click", () => {
     const img = $("img", btn);
+    const svg = $("svg", btn);
     const cap = btn.parentElement.querySelector("figcaption");
-    $("img", lb).src = img.currentSrc || img.src;
-    $("img", lb).alt = img.alt;
+    $("svg", lb)?.remove();
+    $("img", lb).hidden = !img;
+    if (img) { $("img", lb).src = img.currentSrc || img.src; $("img", lb).alt = img.alt; }
+    else $("img", lb).after(svg.cloneNode(true));
     $("figcaption", lb).innerHTML = cap ? cap.innerHTML : "";
     lastFocus = btn;
     lb.hidden = false;
+    $(".lightbox-fig", lb).scrollTo(0, 0);
     document.body.style.overflow = "hidden";
     $(".lightbox-close", lb).focus();
   }));
@@ -218,11 +293,11 @@
 
   const tabs = $$(".six-tab");
   function selectQ(id, focus) {
-    tabs.forEach((t) => { const on = t.dataset.q === id; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); if (on && focus) t.focus(); });
+    tabs.forEach((t) => { const on = t.dataset.q === id; t.classList.toggle("is-active", on); t.setAttribute("aria-expanded", String(on)); if (on && focus) t.focus(); });
     $$(".six-panel").forEach((p) => { const on = p.dataset.q === id; p.hidden = !on; p.classList.toggle("is-active", on); });
   }
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => selectQ(t.dataset.q));
+    t.addEventListener("click", () => { selectQ(t.dataset.q); dispatchEvent(new CustomEvent("eai:q", { detail: t.dataset.q })); });
     t.addEventListener("keydown", (e) => {
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (d) { e.preventDefault(); selectQ(tabs[(i + d + tabs.length) % tabs.length].dataset.q, true); }
@@ -347,10 +422,14 @@
       a.addEventListener("focus", on);
       a.addEventListener("mouseleave", off);
       a.addEventListener("blur", off);
-      const go = () => { selectQ(a.dataset.q); $("#six")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+      const go = () => selectQ(a.dataset.q);
       a.addEventListener("click", go);
       a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
+
+    // 点右边的问题，线稿上对应的部件亮 4 秒
+    let hold = 0;
+    addEventListener("eai:q", (e) => { manual = e.detail; paintFocus(manual); clearTimeout(hold); hold = setTimeout(() => { manual = ""; }, 4000); });
 
     if (reduce) {
       frame(7800);
@@ -370,6 +449,7 @@
   }
 
   const modal = $(".search-modal");
+  if (!modal) return;
   const input = $(".search-input input", modal);
   const results = $(".search-results", modal);
   const stat = $(".search-stat", modal);
@@ -392,10 +472,15 @@
     if (docs) return Promise.resolve(docs);
     if (!loading) {
       results.innerHTML = `<div class="search-empty">正在载入索引…</div>`;
-      loading = fetch(base + "search.json").then((r) => r.json()).then((d) => {
+      const index = offline ? payload(base + "search") : fetch(base + "search.json").then(r => r.json());
+      loading = index.then((d) => {
         docs = d.map((x) => ({ ...x, lp: x.p.toLowerCase(), lh: x.h.toLowerCase(), lx: x.x.toLowerCase() }));
         return docs;
-      }).catch(() => { results.innerHTML = `<div class="search-empty">索引载入失败。直接打开文件时浏览器会拦截，请通过站点地址访问。</div>`; return []; });
+      }).catch(() => {
+        loading = null;
+        const tip = offline ? "请保留整份读本，包括首页旁的 search.js。" : "请从站点地址访问，或使用双击版。";
+        results.innerHTML = `<div class="search-empty">索引载入失败。${tip}</div>`;
+      });
     }
     return loading;
   }
@@ -477,9 +562,17 @@
   addEventListener("beforeprint", () => $$("details").forEach((d) => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; }));
   addEventListener("afterprint", () => $$("details").forEach((d) => { d.open = d.dataset.wasOpen === "1"; }));
 
-  if (location.hash) {
-    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  function openSection() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const t = document.getElementById(id);
     const d = t?.closest("details");
     if (d) { d.open = true; t.scrollIntoView(); }
   }
+  openSection();
+  addEventListener("hashchange", openSection);
+  $$('.toc-list a[href="#brief"]').forEach(link => link.addEventListener("click", () => {
+    if (location.hash === link.hash) openSection();
+  }));
 })();

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 384" width="840" height="384" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">最后一步合格的 182 局里，有 35 局在此前四步中超差</title>
+<desc id="d">在 128 档、容差 0.25 mm 时，200 局里第 40 步合格的有 182 局，第 36–40 步都合格的有 147 局。种子 70 在第 38 步超差，末步合格。</desc>
+<rect width="840" height="384" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">最后一步合格的 182 局里，有 35 局在此前四步中超差</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">128 档，容差 0.25 mm。下图是种子 70 的最后五步，圆点表示实际采样到的绝对误差。</text>
+<polyline points="96.0,295.0 776.0,295.0" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.0,196.5 776.0,196.5" fill="none" stroke="#6E6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="146.0,295.0 146.0,247.6" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="291.0,295.0 291.0,272.2" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="436.0,295.0 436.0,162.1" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="581.0,295.0 581.0,216.6" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="726.0,295.0 726.0,252.5" fill="none" stroke="#CBC8BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48.0" y="99.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">第 40 步合格　182/200</text>
+<text x="486.0" y="99.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">第 36–40 步全合格　147/200</text>
+<text x="82.0" y="201.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="end">0.25 mm</text>
+<text x="82.0" y="300.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="end">0</text>
+<circle cx="146.0" cy="247.6" r="6" fill="#383630"/>
+<text x="146.0" y="229.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.120</text>
+<text x="146.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">第 36 步</text>
+<circle cx="291.0" cy="272.2" r="6" fill="#383630"/>
+<text x="291.0" y="254.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.058</text>
+<text x="291.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">第 37 步</text>
+<circle cx="436.0" cy="162.1" r="6" fill="#383630"/>
+<circle cx="436.0" cy="162.1" r="10" fill="#FFFFFF" stroke="#383630" stroke-width="2.5"/>
+<text x="436.0" y="144.1" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.337</text>
+<text x="436.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">第 38 步</text>
+<circle cx="581.0" cy="216.6" r="6" fill="#383630"/>
+<text x="581.0" y="240.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.199</text>
+<text x="581.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">第 39 步</text>
+<circle cx="726.0" cy="252.5" r="6" fill="#383630"/>
+<text x="726.0" y="234.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.108</text>
+<text x="726.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">第 40 步</text>
+<text x="820" y="359" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 一维分档实验 · 种子 1–200</text>
+</svg>

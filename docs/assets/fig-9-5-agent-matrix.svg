@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 464" width="920" height="464" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">拿掉任何一样本事，机器人都会坏，坏法各不相同</title>
+<desc id="d">五种智能体在四种初始情形下的成功率。全部具备在四种情形都是 100%。固定脚本在标准情形只有 60%，其余情形为 0。规划但不监控在标准和手里已有玩具时约 60%，有玩具被挡时为 0。监控但不用失败原因在玩具被挡时全部超时。没有 clear 动作在玩具被挡时全部因规划无解而放弃。</desc>
+<rect width="920" height="464" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">拿掉任何一样本事，机器人都会坏，坏法各不相同</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">收 3 个玩具，成功率，每格 300 局；条的长度是所有玩具真正进了盒子的比例，小字是主要失败方式或代价</text>
+<path d="M24,140 L896,140" stroke="#D0D7DE" stroke-width="1"/>
+<path d="M24,196 L896,196" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="156" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="156" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="400" y="156" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="400" y="156" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="568" y="156" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="568" y="156" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="736" y="156" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="736" y="156" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="232" y="208" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="208" width="60.0" height="16" rx="3" fill="#D55E00"/>
+<rect x="400" y="208" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="568" y="208" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="736" y="208" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="260" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="260" width="60.0" height="16" rx="3" fill="#D55E00"/>
+<rect x="400" y="260" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="400" y="260" width="58.7" height="16" rx="3" fill="#D55E00"/>
+<rect x="568" y="260" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="736" y="260" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="312" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="312" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="400" y="312" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="400" y="312" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="568" y="312" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="736" y="312" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="364" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="232" y="364" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="400" y="364" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="400" y="364" width="100.0" height="16" rx="3" fill="#0072B2"/>
+<rect x="568" y="364" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="736" y="364" width="100" height="16" rx="3" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="24" y="430" width="26" height="14" rx="3" fill="#0072B2"/>
+<rect x="178" y="430" width="26" height="14" rx="3" fill="#D55E00"/>
+<text x="232.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">标准</text>
+<text x="400.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">手里已有玩具</text>
+<text x="568.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">有玩具被挡</text>
+<text x="736.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">两者都有</text>
+<text x="24.0" y="172.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">全部具备</text>
+<text x="340.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="232.0" y="190.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 14.5 个动作</text>
+<text x="508.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="400.0" y="190.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 13.6 个动作</text>
+<text x="676.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="568.0" y="190.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 17.6 个动作</text>
+<text x="844.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="736.0" y="190.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 16.4 个动作</text>
+<text x="24.0" y="224.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">固定脚本</text>
+<text x="340.0" y="221.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">60%</text>
+<text x="232.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 120/300</text>
+<text x="508.0" y="221.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="400.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 300/300</text>
+<text x="676.0" y="221.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="568.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 300/300</text>
+<text x="844.0" y="221.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="736.0" y="242.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 300/300</text>
+<text x="24.0" y="276.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">规划但不监控</text>
+<text x="340.0" y="273.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">60%</text>
+<text x="232.0" y="294.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 120/300</text>
+<text x="508.0" y="273.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">59%</text>
+<text x="400.0" y="294.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 124/300</text>
+<text x="676.0" y="273.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="568.0" y="294.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 300/300</text>
+<text x="844.0" y="273.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="736.0" y="294.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">步骤走完却没成功 300/300</text>
+<text x="24.0" y="328.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">监控但不用失败原因</text>
+<text x="340.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="232.0" y="346.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 14.5 个动作</text>
+<text x="508.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="400.0" y="346.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 13.6 个动作</text>
+<text x="676.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="568.0" y="346.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">超时 300/300</text>
+<text x="844.0" y="325.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="736.0" y="346.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">超时 300/300</text>
+<text x="24.0" y="380.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">没有 clear 动作</text>
+<text x="340.0" y="377.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="232.0" y="398.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 14.5 个动作</text>
+<text x="508.0" y="377.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">100%</text>
+<text x="400.0" y="398.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">平均 13.6 个动作</text>
+<text x="676.0" y="377.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="568.0" y="398.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">放弃 300/300</text>
+<text x="844.0" y="377.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0%</text>
+<text x="736.0" y="398.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="start">放弃 300/300</text>
+<text x="58.0" y="442.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 ≥ 90%</text>
+<text x="212.0" y="442.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">成功率 &lt; 90%</text>
+<text x="900" y="439" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 符号玩具模型 · 每格 300 局</text>
+</svg>

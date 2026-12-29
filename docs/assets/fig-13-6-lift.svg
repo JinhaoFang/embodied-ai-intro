@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 407" width="860" height="407" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">先到位再滑落，重置时仍记作曾经成功</title>
+<desc id="d">方块高于世界坐标 4 cm 即可得举起分。某一步同时离目标不到 5 cm 后，即使随后滑落，重置时仍计作曾成功。</desc>
+<rect width="860" height="407" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">先到位再滑落，重置时仍记作曾经成功</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">假设沿竖直线接近世界高度 30 cm 的目标，标出同一局的三个时刻。图中只算举起一项。</text>
+<circle cx="230" cy="106.0" r="23" fill="none" stroke="#6E6B61" stroke-dasharray="3 4"/>
+<circle cx="471" cy="106.0" r="23" fill="none" stroke="#6E6B61" stroke-dasharray="3 4"/>
+<circle cx="712" cy="106.0" r="23" fill="none" stroke="#6E6B61" stroke-dasharray="3 4"/>
+<polyline points="145.0,106.0 823.0,106.0" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<polyline points="145.0,225.6 823.0,225.6" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<polyline points="145.0,267.0 823.0,267.0" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="28.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">目标　30 cm</text>
+<text x="28.0" y="230.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">举起线　4 cm</text>
+<text x="28.0" y="272.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">掉落线　−5 cm</text>
+<rect x="220" y="178.8" width="20" height="20" fill="#F0BE00"/>
+<text x="249.0" y="193.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">12 cm</text>
+<text x="230.0" y="318.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">抬起　+0.30</text>
+<text x="230.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">未到位，继续</text>
+<rect x="461" y="105.20000000000002" width="20" height="20" fill="#F0BE00"/>
+<text x="490.0" y="120.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">28 cm</text>
+<text x="471.0" y="318.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">进目标区　+0.30</text>
+<text x="471.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">曾到位，继续</text>
+<rect x="702" y="266.2" width="20" height="20" fill="#F0BE00"/>
+<text x="731.0" y="281.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">-7 cm</text>
+<text x="712.0" y="318.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">滑落　+0.00</text>
+<text x="712.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">曾到位，重置</text>
+<text x="840" y="382" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">源码 · Isaac Lab ae37b02 · 位置为假设</text>
+</svg>

@@ -1,21 +1,15 @@
-"""
-第 10 章的图：图 10.2 工作空间与构型空间里的障碍和路径；图 10.3 采样规划的成功率。雅可比与接触力的图在 figures/ch11.py。
-图 10.2 现算（调用 experiments/ch10_arm_motion.py 的碰撞检测、直线插值与 RRT；RRT 路径取种子 0–39 在 400 个采样下成功路径里长度居中的一条，连杆宽度按半径 0.02 m 画半透明带）；图 10.3 读 experiments/data/ch10_arm_motion.csv
-（脚本 --csv 生成），数字与正文一致。这是二维玩具模型里的计算结果，不是 RoboTwin 的规划器或真实机械臂，边界见实验脚本文件头。
-"""
+"""第 10 章。图 10.1、10.3–10.7 直接用两连杆实验，图 10.6 另读公开汇总。"""
 
 import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "experiments"))
-from figstyle import Figure, INK, INK_2, INK_3, PANEL, RULE, ROLES, SERIES, WHITE, tint  # noqa: E402
+from figstyle import Figure, CUP, CUP_SHADE, BELIEF, INK, INK_2, WORLD  # noqa: E402
 import ch10_arm_motion as m  # noqa: E402
-
-BLUE, VERMILION, GREEN, ORANGE = SERIES[0], SERIES[1], SERIES[2], SERIES[3]
-NEUTRAL = ROLES["neutral"][1]
 
 
 def read_rows():
@@ -36,146 +30,218 @@ def interp_path(path, per_edge=20):
     pts.append(path[-1])
     return pts
 
-
-def first_collision(a, b, n=400):
-    for i in range(n + 1):
-        q = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)
-        if m.collides(*q):
-            return q
-    return None
+def panel(name, title, subtitle, alt):
+    return Figure("fig-10-" + name, 920, 506, title=title, subtitle=subtitle,
+                  evidence="计算 · 两连杆平面模型", alt=alt)
 
 
-def mid_poses(path):
-    total = m.path_length(path)
-    out, acc, want = [], 0.0, [total / 3, 2 * total / 3]
-    for a, b in zip(path[:-1], path[1:]):
-        seg = math.hypot(b[0] - a[0], b[1] - a[1])
-        while want and acc + seg >= want[0]:
-            u = (want[0] - acc) / seg
-            out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
-            want.pop(0)
-        acc += seg
-    return out
+def desk(f, cx, path, pose=None):
+    scale = 460
+    def point(p):
+        return cx + (p[0] - .25) * scale, 328 - p[1] * scale
+
+    x, y, r = m.OBSTACLES[0]
+    u, v = point((x, y))
+    f.body.append(f'<circle cx="{u}" cy="{v}" r="{r*scale}" fill="{CUP}"/>'
+                  f'<circle cx="{u}" cy="{v}" r="{r*scale*.77}" fill="none" stroke="{CUP_SHADE}" stroke-width="3"/>')
+    trail = [point(m.fk(*q)) for q in interp_path(path, 80)]
+    f.polyline(trail, WORLD[3], 2, "5 5" if len(path) == 2 else None)
+    for i, name in [(0, "起点"), (-1, "终点")]:
+        x, y = trail[i]
+        f.dot(x, y, 5, INK, i == -1)
+        f.text(x + 11, y + 5, name, 14)
+    if pose:
+        arm = [point((0, 0)), point(m.elbow(pose[0])), point(m.fk(*pose))]
+        f.polyline(arm, WORLD[2], 2 * m.LINK_R * scale)
+        f.polyline(arm, WORLD[0], 2 * m.LINK_R * scale - 4)
+        for p in arm:
+            f.dot(*p, 6, WORLD[4])
 
 
-def space_figure():
-    W, H = 920, 560
-    f = Figure("fig-10-2-config-space", W, H,
-               title="工作空间里的一个障碍，在构型空间里是一条宽带：直线插值闯进去，RRT 绕过去",
-               subtitle="左：俯视工作空间，两连杆手臂 L1 = 0.30 m、L2 = 0.25 m；右：关节角 (θ1, θ2) 的构型空间，阴影是会撞上障碍的角度组合",
-               evidence="计算 · 二维两连杆玩具模型",
-               alt=("左图是工作空间：基座在左下，手臂从起点姿态转到终点姿态，一个圆盘障碍挡在中间。关节空间直线插值走到一半时前臂（连同连杆宽度）碰到障碍（红色姿态）；RRT 的路径绕开障碍，末端轨迹绕了一大圈。"
-                    "右图是构型空间，横轴 θ1、纵轴 θ2，阴影是碰撞的角度组合，是一条斜着的宽带；起点与终点之间的直线（红色虚线）穿过这条带，RRT 的折线（蓝色）从带的上端绕过去。"))
-    path = m.median_rrt_path()
-    straight = [m.START, m.GOAL]
-    hit = first_collision(m.START, m.GOAL)
-    s = 420.0
-    top = 104.0
-    ox = 60.0
-
-    def W2(x, y):
-        return ox + (x + 0.10) * s, top + (0.62 - y) * s
-
-    x0, y0 = W2(-0.10, 0.62)
-    f.back.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{0.90 * s:.1f}" height="{0.92 * s:.1f}" rx="6" fill="{PANEL}" stroke="{RULE}" stroke-width="1.2"/>')
-    cx, cy = W2(0, 0)
-    f.back.append(f'<path d="M{W2(0, 0.55)[0]:.1f},{W2(0, 0.55)[1]:.1f} A{(m.L1 + m.L2) * s:.1f},{(m.L1 + m.L2) * s:.1f} 0 0 1 {W2(0.55 * math.cos(math.radians(-33)), 0.55 * math.sin(math.radians(-33)))[0]:.1f},{W2(0.55 * math.cos(math.radians(-33)), 0.55 * math.sin(math.radians(-33)))[1]:.1f}" fill="none" stroke="{INK_3}" stroke-width="1.2" stroke-dasharray="5 4"/>')
-    f.text(W2(-0.085, -0.27)[0], W2(-0.085, -0.27)[1], "虚线：手臂够得到的边界（半径 0.55 m）", 12, INK_2)
-    f.text(W2(-0.085, 0.585)[0], W2(-0.085, 0.585)[1], "浅色宽带：连杆实际占的宽度（半径 0.02 m）", 12, INK_2)
-    f.text(W2(-0.085, -0.235)[0], W2(-0.085, -0.235)[1], "浅蓝细线：RRT 路径上的两个中间姿态", 12, INK_2)
-    for obx, oby, r in m.OBSTACLES:
-        x, y = W2(obx, oby)
-        f.body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * s:.1f}" fill="{NEUTRAL}" fill-opacity="0.35" stroke="{NEUTRAL}" stroke-width="2"/>')
-        f.text(x, y + 5, "障碍", 13, INK, "middle")
-
-    def halo(pose, color):
-        el, tip = m.elbow(pose[0]), m.fk(*pose)
-        pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (W2(0, 0), W2(*el), W2(*tip)))
-        f.back.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-opacity="0.22" stroke-width="{2 * m.LINK_R * s:.1f}" '
-                      f'stroke-linecap="round" stroke-linejoin="round"/>')
-
-    def arm(pose, color, width=5):
-        el, tip = m.elbow(pose[0]), m.fk(*pose)
-        f.polyline([W2(0, 0), W2(*el), W2(*tip)], color, width)
-        f.dot(*W2(*el), 5, color)
-
-    for pose, color in ((m.START, INK_2), (m.GOAL, BLUE), (hit, VERMILION)):
-        halo(pose, color)
-    for q in mid_poses(path):
-        arm(q, SERIES[5], 3)
-    arm(m.START, INK_2)
-    arm(m.GOAL, BLUE)
-    arm(hit, VERMILION, 4)
-    f.dot(*W2(0, 0), 7, INK)
-    sx, sy = W2(*m.fk(*m.START))
-    gx, gy = W2(*m.fk(*m.GOAL))
-    hx, hy = W2(*m.fk(*hit))
-    f.text(sx - 4, sy - 10, "起点姿态", 13, INK, "end")
-    f.text(gx + 10, gy - 6, "终点姿态", 13, BLUE)
-    f.text(hx + 10, hy + 4, "直线插值撞在这里", 13, VERMILION)
-
-    left, ptop, pw, ph = 560, 130, 320, 340
-    P = f.axes(left, ptop, pw, ph, (-180, 180), (-180, 180), [-180, -90, 0, 90, 180], [-180, -90, 0, 90, 180],
-               xfmt=lambda v: f"{v:g}°", yfmt=lambda v: f"{v:g}°", xlabel="θ1", ylabel="θ2")
-    res = 120
-    grid = m.cspace_map(res)
-    cw = pw / res
-    ch = ph / res
+@lru_cache(None)
+def band(carry=False):
+    # 同一行的碰撞区间合并为一条横带。仅作定位，路径按连续几何检查。
+    parts = []
+    grid = m.cspace_map(360)
     for j, row in enumerate(grid):
-        i = 0
-        while i < res:
-            if row[i]:
-                k = i
-                while k < res and row[k]:
-                    k += 1
-                f.back.append(f'<rect x="{left + i * cw:.1f}" y="{ptop + (res - 1 - j) * ch:.1f}" width="{(k - i) * cw:.1f}" height="{ch:.1f}" fill="{NEUTRAL}" fill-opacity="0.35" shape-rendering="crispEdges"/>')
-                i = k
-            else:
-                i += 1
-    f.text(*P(60, -150), "阴影：会撞上障碍的角度", 12, INK_2)
-    f.polyline([P(math.degrees(q[0]), math.degrees(q[1])) for q in straight], VERMILION, 3, "8 5")
-    f.polyline([P(math.degrees(q[0]), math.degrees(q[1])) for q in path], BLUE, 3)
-    f.dot(*P(math.degrees(m.START[0]), math.degrees(m.START[1])), 6, INK)
-    f.dot(*P(math.degrees(m.GOAL[0]), math.degrees(m.GOAL[1])), 6, BLUE)
-    f.dot(*P(math.degrees(hit[0]), math.degrees(hit[1])), 6, VERMILION)
-    f.series_key(24, H - 30, VERMILION, "关节空间直线插值（走到红点撞上）", width=4, dash="8 5")
-    f.series_key(340, H - 30, BLUE, f"RRT 中位长度路径（400 采样，{m.path_length(path):.1f} rad；直线 {m.path_length(straight):.1f} rad）", width=4)
+        if carry:
+            row = [m.carrying_gap((math.radians(i - 179.5), math.radians(j - 179.5))) <= 0
+                   for i in range(360)]
+        start = None
+        for i, hit in enumerate(row + [False]):
+            if hit and start is None:
+                start = i
+            if not hit and start is not None:
+                parts.append(f"M{start} {359-j}H{i}v1H{start}Z")
+                start = None
+    return "".join(parts)
+
+
+def chart(f, cx, labels=True, *, carry=False, goals=None):
+    ticks = [-180, 0, 180]
+    size = 254 if goals else 312
+    left = cx - size/2
+    xy = f.axes(left, 100, size, size, (-180, 180), (-180, 180), ticks, ticks,
+                xlabel="肩角（度）", ylabel="肘角（度）")
+    f.body.append(f'<path transform="translate({left:g} 100) scale({size/360})" d="{band(carry)}" fill="{CUP}"/>')
+
+    def point(q):
+        return xy(*map(math.degrees, q))
+
+    if goals:
+        for q, name in zip(goals, ["甲", "乙"]):
+            x, y = point(q)
+            f.dot(x, y, 3, INK)
+            f.text(x + 12, y, name, 15, INK, bold=True, halo=True)
+        return point
+    for q, name, side in [(m.START, "起", -1), (m.GOAL, "终", 1)]:
+        x, y = point(q)
+        f.dot(x, y, 5, INK, side == 1)
+        if labels:
+            f.text(x + 16 * side, y + 5, name, 14, INK, "middle", True, halo=True)
+    return point
+
+
+def replay():
+    f = panel("1-replay", "手尖绕开了杯子，前臂却碰到了它", "同一趟动作，虚线是手尖中心走过的路",
+              "手尖中心画出的弧线绕开了杯子，补上同一时刻的手臂，前臂正好碰到杯沿。")
+    path = [m.START, m.GOAL]
+    qs = interp_path(path, 10000)
+    hit = next(i for i, q in enumerate(qs) if m.collides(*q))
+    x, y, r = m.OBSTACLES[0]
+    gap = min(math.dist(m.fk(*q), (x, y)) for q in qs) - r
+    desk(f, 210, path)
+    desk(f, 660, path, qs[hit])
+    f.text(210, 438, f"只看手尖中心，最近还隔着 {gap*100:.1f} 厘米", 16, INK, "middle")
+    f.text(660, 438, f"补上手臂，约 {hit/100:.0f}% 处前臂碰杯", 16, INK, "middle")
     return f
 
 
-def plan_figure():
+def poses(detour=False):
+    path = [m.START, m.GOAL]
+    mid = interp_path(path, 2)[1]
+    if detour:
+        f = panel("4-detour", "先收手再伸出去，两笔就能绕开杯子", "虚线是原来的走法，实线在肩角 −30°、肘角 150° 处拐弯",
+                  "起终点间的虚线穿过黄带，实线先竖直向上再折向终点。手臂先屈肘把手收近，再转肩伸出去。")
+        mid = (m.START[0], math.radians(150))
+        path.insert(1, mid)
+        assert all(m.edge_free(a, b) for a, b in zip(path, path[1:]))
+        note = "拐弯时，手已经收了回来"
+    else:
+        f = panel("3-poses", "桌上的一只杯子，挡住了一整片姿态", "横坐标记肩角，纵坐标记肘角。虚线连接开场的起点与终点",
+                  "同一个姿态在桌面上是两节手臂，在角度图上是一个点。前臂穿过杯子时，点落在斜着的黄带里。")
+        note = "走到一半，肩角 5°，肘角 47.5°"
+    desk(f, 202, path, mid)
+    f.text(202, 438, note, 16, INK, "middle")
+    p = chart(f, 675)
+    f.polyline([p(m.START), p(m.GOAL)], WORLD[3], 2, "5 4")
+    if detour:
+        f.polyline([p(q) for q in path], INK, 3)
+    x, y = p(mid)
+    f.dot(x, y, 6, INK)
+    f.text(x + 12, y - 10, "拐弯" if detour else "中点", 14, INK, halo=True)
+    return f
+
+
+def tree(name="fig-10-5-tree"):
+    f = panel("5-tree", "同一棵树继续长，才找到了路", "种子 0。散点是试探方向，细线是接上的树枝，粗线从终点沿原枝条倒推得到",
+              "同一棵树试到第 100 次还没有接通，第 220 次接到终点，沿树枝倒推得到绕过黄带上端的路。")
+    f.name = name
+    trace = []
+    path, count = m.rrt(0, 400, trace=trace)
+    for cx, n in [(240, 100), (690, count)]:
+        p = chart(f, cx)
+        for target, a, b, safe in trace[:n]:
+            if safe:
+                f.polyline([p(a), p(b)], WORLD[2], 1.6)
+            x, y = p(target)
+            color = WORLD[4] if m.collides(*target) else BELIEF
+            f.body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{color}"/>')
+        if n == count:
+            f.polyline([p(q) for q in path], INK, 3)
+        f.text(cx, 86, f"第 {n} 次" + ("，接通" if n == count else "，还差一段"), 15, INK, "middle", True)
+    return f
+
+
+def routes():
+    f = panel("6-routes", "先找到的路没变，后来又添了许多条", "种子 0–99，各取第一条路。起点为实心，终点为空心，平均长度只算已找到的路",
+              "同一百个种子，最多试 50 次时只有 3 条路，400 次时有 100 条。先找到的路留在原处，新添的路有些绕得很远。")
     rows = read_rows()["plan"]
-    W, H = 920, 560
-    f = Figure("fig-10-3-rrt-success", W, H,
-               title="采样越多，找到路的把握越大；找到的路不是最短的",
-               subtitle="关节空间 RRT，相同障碍与起终点，每个预算 100 个种子；横轴为实际采样数，返回路径经过独立碰撞核对",
-               evidence="计算 · 二维两连杆玩具模型 · 每点 100 个种子",
-               alt=("折线图，横轴是采样数 25、50、100、200、400，纵轴是成功率。采样 25 时 0%，50 时 3%，100 时 27%，200 时 74%，400 时 100%。"
-                    "成功路径的平均关节空间长度随采样数增加，从 4.3 rad 增加到 6.2 rad，远大于直线的 1.2 rad。"))
-    left, top, pw, ph = 96, 120, 700, 280
-    P = f.axes(left, top, pw, ph, (0, 425), (0, 100), [25, 50, 100, 200, 400], [0, 25, 50, 75, 100],
-               xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}%", xlabel="RRT 的采样数（线性刻度）", ylabel="成功率")
-    pts = [P(int(r[0]), int(r[1]) / int(r[2]) * 100) for r in rows]
-    f.polyline(pts, BLUE, 3)
-    for i, ((x, y), r) in enumerate(zip(pts, rows)):
-        f.dot(x, y, 6, BLUE)
-        label = f"{int(r[1])}%"
-        if i == 0:
-            f.text(x - 10, y - 10, label, 13, INK, "end")
-        elif i == 1:
-            f.text(x - 10, y - 18, label, 13, INK, "end")
-        else:
-            f.text(x + 10, y + 22, label, 13, INK)
-    lengths = "；".join(f"{r[0]} 采样：{float(r[3]):.1f}" for r in rows if float(r[3]) == float(r[3]))
-    f.text(24, H - 68, "成功路径平均长度（rad）　" + lengths, 13, INK_2)
-    f.text(24, H - 24, "RRT 找到可行路就停；还需平滑与时间参数化", 13, INK_2)
+    paths = [m.rrt(seed, 400) for seed in range(100)]
+    for cx, (budget, ok, total, mean) in zip([240, 690], [rows[1], rows[-1]]):
+        p = chart(f, cx, False)
+        lines = [line for line, n in paths if line and n <= int(budget)]
+        assert len(lines) == int(ok)
+        f.body.append(f'<g stroke-opacity="{.24 if len(lines) > 10 else .9}">')
+        for line in lines:
+            f.polyline([p(q) for q in line], WORLD[4], 1.7)
+        f.body.append('</g>')
+        f.text(cx, 86, f"最多 {budget} 次，{ok} 条路，平均 {float(mean):.2f} 弧度", 15, INK, "middle", True)
+    return f
+
+
+def goals():
+    f = panel("7-goals", "换个肘姿能避开前臂的碰撞，却分不开两只杯子",
+              "手尖都在桌上那只杯子后方 10 厘米。甲、乙是两种弯肘的办法",
+              "两种肘弯法把手尖送到同一位置。空手时只有一个点在黄带外，拿着另一只杯子时两个点都在带内。")
+    qs = m.box_goals()
+    assert [m.collides(*q) for q in qs] == [True, False]
+    assert all(m.carrying_gap(q) <= 0 for q in qs)
+
+    def xy(p):
+        return 28 + 465 * p[0], 336 - 465 * p[1]
+
+    for q, name in zip(qs, ["甲", "乙"]):
+        arm = [xy((0, 0)), xy(m.elbow(q[0])), xy(m.fk(*q))]
+        f.polyline(arm, WORLD[3], 2 * m.LINK_R * 465)
+        f.polyline(arm, WORLD[0], 2 * m.LINK_R * 465 - 4)
+        f.dot(*arm[1], 5, INK)
+        f.text(arm[1][0] - 22, arm[1][1] - 15, name, 15, INK, bold=True, halo=True)
+    x, y, r = m.OBSTACLES[0]
+    for i, center in enumerate([(x, y), m.fk(*qs[0])]):
+        u, v = xy(center)
+        fill = "none" if i else CUP
+        f.body.append(f'<circle cx="{u}" cy="{v}" r="{465*r}" fill="{fill}" stroke="{CUP_SHADE}" stroke-width="2"/>')
+    f.dot(u, v, 5, INK)
+    f.text(135, 398, "实心是桌上的杯子", 14, INK, "middle")
+    f.text(135, 422, "空心是手里的杯子", 14, INK, "middle")
+    for cx, carry in [(436, False), (765, True)]:
+        f.text(cx, 85, "拿杯，两个点都在带内" if carry else "空手，乙在带外", 15, INK, "middle", True)
+        chart(f, cx, carry=carry, goals=qs)
+    return f
+
+
+def stops():
+    f = Figure("fig-10-8-stops", 920, 404,
+               title="四次都报 Fail，停的地方却不同",
+               subtitle="每行是一次去盒边的请求。黄点标出问题出现的地方，虚线是没走到的部分",
+               evidence="归纳 · RoboTwin ea8b211 与 cuRobo v0.7.7，执行偏差为假设",
+               alt="沿七站对照五次去盒边的请求。四次 Fail 分别停在起点、反解、优化和排时间，另一次规划成功，手臂却没跟上。")
+    stations = ["查起点", "反解终点", "出初稿", "优化", "排时间", "逐点下发", "手臂跟上"]
+    cases = [(0, "Fail", "出发时就碰到了桌子"), (1, "Fail", "没解出可用的关节角"),
+             (3, "Fail", "第一遍优化就没通过"), (4, "Fail", "所需时间步达到上限"),
+             (6, "Success", "肘慢了半拍，擦到杯子")]
+    xs = [142 + 91 * i for i in range(len(stations))]
+    for x, label in zip([58, *xs, 801], ["外层结果", *stations, "里面发生了什么"]):
+        f.text(x, 98, label, 15, INK, "middle", True)
+    for row, (stop, status, reason) in enumerate(cases):
+        y = 137 + 52 * row
+        f.text(58, y + 5, status, 15, INK, "middle", True, mono=True)
+        f.polyline([(xs[0] - 35, y), (xs[stop], y)], WORLD[3], 2.5)
+        if stop < len(xs) - 1:
+            f.polyline([(xs[stop], y), (xs[-1], y)], WORLD[2], 1.6, "4 6")
+        for i, x in enumerate(xs):
+            if i == stop:
+                f.dot(x, y, 10, CUP)
+            else:
+                f.dot(x, y, 4, WORLD[3] if i < stop else WORLD[2], hollow=i > stop)
+        f.text(724, y + 5, reason, 15, INK)
     return f
 
 
 def build(out_dir):
-    return [space_figure().save(out_dir), plan_figure().save(out_dir)]
+    return [f.save(out_dir) for f in (replay(), poses(), poses(True), tree(), routes(), goals(), stops())]
 
 
 if __name__ == "__main__":
-    for path in build(sys.argv[1] if len(sys.argv) > 1 else ROOT / "docs" / "assets"):
-        print(path)
+    build(sys.argv[1] if len(sys.argv) > 1 else ROOT / "docs" / "assets")

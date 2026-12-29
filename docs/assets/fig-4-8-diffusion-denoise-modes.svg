@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
-<title id="t">扩散策略从随机动作出发反复去噪，每次落在某一种做法上，不会取平均</title>
-<desc id="d">左面板：三个小图依次表示一串动作，从完全随机，经过若干步去噪，到平滑、像示范的动作序列。右面板：从起点到终点绕过中间的障碍，示范里左绕和右绕两种都有；对两种做法取平均得到直直撞向障碍的路线，朱红虚线；扩散策略每次生成落在左绕或右绕其中一条。</desc>
+<title id="t">扩散策略从随机动作出发反复去噪，可以生成不同的绕法</title>
+<desc id="d">左面板：三个小图依次表示一串动作，从完全随机，经过若干步去噪，到平滑、像示范的动作序列。右面板：从起点到终点绕过中间的障碍，示范里左绕和右绕两种都有；对两种做法取平均得到直直撞向障碍的路线，朱红虚线；扩散策略可生成不同绕法，仍需检验是否避障。</desc>
 <rect width="920" height="520" fill="#FFFFFF"/>
-<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">扩散策略从随机动作出发反复去噪，每次落在某一种做法上，不会取平均</text>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">扩散策略从随机动作出发反复去噪，可以生成不同的绕法</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">左：同一串动作在去噪过程中的三个阶段；右：以绕过障碍为例，两种示范都对时取平均与去噪生成的区别</text>
 <rect x="24.0" y="134.0" width="128.0" height="120.0" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
 <polyline points="34.0,211.6 41.2,228.9 48.4,178.9 55.6,236.8 62.8,190.4 70.0,207.4 77.2,238.2 84.4,193.3 91.6,240.3 98.8,200.6 106.0,237.0 113.2,234.9 120.4,201.5 127.6,161.3 134.8,231.6 142.0,221.7" fill="none" stroke="#57606A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -38,7 +38,7 @@
 <text x="560.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#0072B2" text-anchor="end" font-weight="700">示范：左绕</text>
 <text x="816.0" y="258.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#0072B2" text-anchor="start" font-weight="700">示范：右绕</text>
 <text x="688.0" y="342.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#D55E00" text-anchor="middle" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">取平均：直直撞向障碍</text>
-<text x="484.0" y="438.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">扩散策略每次从不同的随机起点去噪，会落在左绕或右绕其中一条</text>
-<text x="484.0" y="460.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">论文用推 T 形积木做这个对比：两种绕法都学会，每局只坚持一种</text>
+<text x="484.0" y="438.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">从不同的噪声出发，可以生成左绕或右绕的动作序列</text>
+<text x="484.0" y="460.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">生成的路径能否避开障碍，仍需逐条检验</text>
 <text x="900" y="495" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · 依据扩散策略论文第 2、4.1 节，示意非实测</text>
 </svg>

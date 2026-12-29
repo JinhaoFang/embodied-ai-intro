@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 345" width="850" height="345" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同一条路走三遍，起点才第一次学到拿杯子的好处</title>
+<desc id="d">只奖励拿起时，第一次走完三格，只有拿起的 Q 值升到 5。重复同一段走法，第二次前一格才升到 2.375，第三次起点才升到约 1.13。</desc>
+<rect width="850" height="345" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同一条路走三遍，起点才第一次学到拿杯子的好处</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">从左到右依次更新。每行是这一遍结束后的动作价值，黑点的面积代表估计值。</text>
+<text x="235.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">还差两格，向右</text>
+<text x="460.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">还差一格，向右</text>
+<text x="685.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">到了，拿起</text>
+<g transform="translate(753 94) scale(0.7916666666666666)"><path d="M-12 -12L-9 11Q0 14 9 11L12 -12Z" fill="#F0BE00"/><ellipse cy="-12" rx="12" ry="3" fill="#CC9C00"/></g>
+<text x="46.0" y="143.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">出发前</text>
+<circle cx="193.0" cy="138.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="235.0" y="143.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<circle cx="418.0" cy="138.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="460.0" y="143.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<circle cx="643.0" cy="138.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="685.0" y="143.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<text x="46.0" y="191.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">第 1 遍</text>
+<circle cx="193.0" cy="186.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="235.0" y="191.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<circle cx="418.0" cy="186.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="460.0" y="191.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<circle cx="643.0" cy="186.0" r="11.180339887498949" fill="#383630"/>
+<text x="685.0" y="191.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">5</text>
+<text x="46.0" y="239.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">第 2 遍</text>
+<circle cx="193.0" cy="234.0" r="3" fill="#FFFFFF" stroke="#CBC8BD" stroke-width="2.5"/>
+<text x="235.0" y="239.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0</text>
+<circle cx="418.0" cy="234.0" r="7.70551750371122" fill="#383630"/>
+<text x="460.0" y="239.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">2.375</text>
+<circle cx="643.0" cy="234.0" r="13.693063937629153" fill="#383630"/>
+<text x="685.0" y="239.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">7.5</text>
+<text x="46.0" y="287.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">第 3 遍</text>
+<circle cx="193.0" cy="282.0" r="5.310661446562" fill="#383630"/>
+<text x="235.0" y="287.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">1.128</text>
+<circle cx="418.0" cy="282.0" r="10.897247358851684" fill="#383630"/>
+<text x="460.0" y="287.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">4.75</text>
+<circle cx="643.0" cy="282.0" r="14.79019945774904" fill="#383630"/>
+<text x="685.0" y="287.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">8.75</text>
+<text x="830" y="320" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 三格 Q 学习 · 学习率 0.5 · 折扣 0.95</text>
+</svg>

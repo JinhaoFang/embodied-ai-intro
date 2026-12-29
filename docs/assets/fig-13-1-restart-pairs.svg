@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 388" width="796" height="388" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">从头重跑，两种教法打平。让它们接手同一批残局，差距才显出来</title>
+<desc id="d">同一批走过头的二十二局，三种教法从起点重跑分别成功二十一、二十二、二十二局，从走偏处继续分别成功一、二十二、六局。</desc>
+<rect width="796" height="388" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">从头重跑，两种教法打平。让它们接手同一批残局，差距才显出来</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每列对应原来超时的一局，两种起点按同一顺序排列。圆点表示成功，叉号表示超时。</text>
+<g class="bc-episodes" data-pairs="3,50,1,1,1,0,1,0;5,42,1,1,1,1,1,1;12,44,1,1,1,0,1,0;15,45,1,1,1,0,1,1;23,50,1,1,1,0,1,1;32,54,1,1,1,0,1,0;35,47,1,1,1,0,1,0;53,48,1,1,1,0,1,0;58,46,1,1,1,0,1,1;83,46,1,1,1,0,1,0;92,46,1,1,1,0,1,1;107,46,1,1,1,0,1,0;110,44,1,1,1,0,1,0;130,49,1,1,1,0,1,0;131,50,1,1,1,0,1,0;143,47,1,1,1,0,1,0;149,49,1,1,1,0,1,0;158,47,1,1,1,0,1,0;159,44,0,1,1,0,1,0;175,52,1,1,1,0,1,1;177,50,1,1,1,0,1,0;191,54,1,1,1,0,1,0"></g>
+<text x="24.0" y="95.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">从起点重跑</text>
+<text x="746.0" y="95.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">成功局数</text>
+<text x="24.0" y="129.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">补专家的位置</text>
+<circle cx="166.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="190.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="214.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="238.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="262.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="286.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="310.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="334.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="358.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="382.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="406.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="430.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="454.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="478.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="502.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="526.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="550.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="574.0" cy="124.0" r="5" fill="#0072B2"/>
+<path d="M593,119 L603,129 M593,129 L603,119" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="622.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="646.0" cy="124.0" r="5" fill="#0072B2"/>
+<circle cx="670.0" cy="124.0" r="5" fill="#0072B2"/>
+<text x="746.0" y="129.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">21 / 22</text>
+<text x="24.0" y="157.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">补模仿者的位置</text>
+<circle cx="166.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="190.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="214.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="238.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="262.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="286.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="310.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="334.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="358.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="382.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="406.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="430.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="454.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="478.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="502.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="526.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="550.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="574.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="598.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="622.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="646.0" cy="152.0" r="5" fill="#0072B2"/>
+<circle cx="670.0" cy="152.0" r="5" fill="#0072B2"/>
+<text x="746.0" y="157.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">22 / 22</text>
+<text x="24.0" y="185.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">换掉其中六条</text>
+<circle cx="166.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="190.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="214.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="238.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="262.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="286.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="310.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="334.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="358.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="382.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="406.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="430.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="454.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="478.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="502.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="526.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="550.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="574.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="598.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="622.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="646.0" cy="180.0" r="5" fill="#0072B2"/>
+<circle cx="670.0" cy="180.0" r="5" fill="#0072B2"/>
+<text x="746.0" y="185.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">22 / 22</text>
+<text x="24.0" y="231.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">从走过头处接手</text>
+<text x="746.0" y="231.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">成功局数</text>
+<text x="24.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">补专家的位置</text>
+<path d="M161,255 L171,265 M161,265 L171,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="190.0" cy="260.0" r="5" fill="#0072B2"/>
+<path d="M209,255 L219,265 M209,265 L219,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M233,255 L243,265 M233,265 L243,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M257,255 L267,265 M257,265 L267,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M281,255 L291,265 M281,265 L291,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M305,255 L315,265 M305,265 L315,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M329,255 L339,265 M329,265 L339,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M353,255 L363,265 M353,265 L363,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M377,255 L387,265 M377,265 L387,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M401,255 L411,265 M401,265 L411,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M425,255 L435,265 M425,265 L435,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M449,255 L459,265 M449,265 L459,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M473,255 L483,265 M473,265 L483,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M497,255 L507,265 M497,265 L507,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M521,255 L531,265 M521,265 L531,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M545,255 L555,265 M545,265 L555,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M569,255 L579,265 M569,265 L579,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M593,255 L603,265 M593,265 L603,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M617,255 L627,265 M617,265 L627,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M641,255 L651,265 M641,265 L651,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M665,255 L675,265 M665,265 L675,255" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="746.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">1 / 22</text>
+<text x="24.0" y="293.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">补模仿者的位置</text>
+<circle cx="166.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="190.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="214.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="238.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="262.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="286.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="310.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="334.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="358.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="382.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="406.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="430.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="454.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="478.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="502.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="526.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="550.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="574.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="598.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="622.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="646.0" cy="288.0" r="5" fill="#0072B2"/>
+<circle cx="670.0" cy="288.0" r="5" fill="#0072B2"/>
+<text x="746.0" y="293.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">22 / 22</text>
+<text x="24.0" y="321.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start">换掉其中六条</text>
+<path d="M161,311 L171,321 M161,321 L171,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="190.0" cy="316.0" r="5" fill="#0072B2"/>
+<path d="M209,311 L219,321 M209,321 L219,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="238.0" cy="316.0" r="5" fill="#0072B2"/>
+<circle cx="262.0" cy="316.0" r="5" fill="#0072B2"/>
+<path d="M281,311 L291,321 M281,321 L291,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M305,311 L315,321 M305,321 L315,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M329,311 L339,321 M329,321 L339,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="358.0" cy="316.0" r="5" fill="#0072B2"/>
+<path d="M377,311 L387,321 M377,321 L387,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="406.0" cy="316.0" r="5" fill="#0072B2"/>
+<path d="M425,311 L435,321 M425,321 L435,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M449,311 L459,321 M449,321 L459,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M473,311 L483,321 M473,321 L483,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M497,311 L507,321 M497,321 L507,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M521,311 L531,321 M521,321 L531,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M545,311 L555,321 M545,321 L555,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M569,311 L579,321 M569,321 L579,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M593,311 L603,321 M593,321 L603,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="622.0" cy="316.0" r="5" fill="#0072B2"/>
+<path d="M641,311 L651,321 M641,321 L651,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M665,311 L675,321 M665,321 L675,311" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+<text x="746.0" y="321.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">6 / 22</text>
+<text x="776" y="363" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · ch12_recovery.csv，编号 1–200 中原策略超时的 22 局</text>
+</svg>

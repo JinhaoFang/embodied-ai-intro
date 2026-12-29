@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 349" width="794" height="349" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">整段动作能相互参考，改写动作却不影响前面的图文和状态</title>
+<desc id="d">π0 的图文只能查看图文，本体状态还能查看自己，动作能查看三组。修改候选动作时，前两组的内容不受影响。</desc>
+<rect width="794" height="349" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">整段动作能相互参考，改写动作却不影响前面的图文和状态</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每行选一组计算中的输入，每列是它要查阅的内容。实心点表示能读，短横表示看不见。</text>
+<rect x="148.0" y="121.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<rect x="258.0" y="121.0" width="104.0" height="46.0" fill="#FFFFFF" rx="2"/>
+<polyline points="303.0,144.0 317.0,144.0" fill="none" stroke="#A6A296" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="368.0" y="121.0" width="104.0" height="46.0" fill="#FFFFFF" rx="2"/>
+<polyline points="413.0,144.0 427.0,144.0" fill="none" stroke="#A6A296" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="148.0" y="173.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<rect x="258.0" y="173.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<rect x="368.0" y="173.0" width="104.0" height="46.0" fill="#FFFFFF" rx="2"/>
+<polyline points="413.0,196.0 427.0,196.0" fill="none" stroke="#A6A296" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="148.0" y="225.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<rect x="258.0" y="225.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<rect x="368.0" y="225.0" width="104.0" height="46.0" fill="#E1DFD6" rx="2"/>
+<text x="25.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">谁在计算</text>
+<text x="532.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">下一轮只换动作候选和进度</text>
+<text x="200.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">图像与指令</text>
+<text x="310.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">本体状态</text>
+<text x="420.0" y="104.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">候选动作</text>
+<text x="25.0" y="149.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">图像与指令</text>
+<circle cx="200.0" cy="144.0" r="6" fill="#1F2328"/>
+<text x="532.0" y="149.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">可复用，代码缓存</text>
+<text x="25.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">本体状态</text>
+<circle cx="200.0" cy="196.0" r="6" fill="#1F2328"/>
+<circle cx="310.0" cy="196.0" r="6" fill="#1F2328"/>
+<text x="532.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start">可复用，这版仍重算</text>
+<text x="25.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">候选动作</text>
+<circle cx="200.0" cy="248.0" r="6" fill="#1F2328"/>
+<circle cx="310.0" cy="248.0" r="6" fill="#1F2328"/>
+<circle cx="420.0" cy="248.0" r="6" fill="#1F2328"/>
+<text x="532.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">整段一起重算</text>
+<text x="25.0" y="324.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">前两组的观测固定。只画各组间的注意力。</text>
+<text x="774" y="324" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · π0 v1 附录 A-B 与 openpi 215abfb 的 π0 分支</text>
+</svg>

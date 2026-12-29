@@ -1,0 +1,32 @@
+.vla .vla-progress, .vla .st-extra { max-width: var(--measure); margin: 0 auto; }
+.vla .st-seg button { padding-inline: 11px; }
+.vla .st-bar .st-btn:disabled { opacity: .55; cursor: default; }
+.vla .vla-difference { stroke: var(--cup-shade); stroke-width: 3; fill: none; stroke-linejoin: round; }
+.vla .vla-progress { display: flex; align-items: center; gap: 12px; font: 13px var(--sans); color: var(--ink-2); }
+.vla .vla-progress input { min-height: 36px; min-width: 0; flex: 1; cursor: ew-resize; accent-color: var(--ink); }
+.vla .vla-progress output { font: 13px var(--mono); min-width: 56px; text-align: right; }
+.vla .vla-opts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.vla .vla-opts .st-seg:last-child { margin-left: auto; }
+.vla .vla-stats { margin-bottom: 15px; text-align: center; font-size: 14px; }
+.vla .vla-stats b { font: 700 18px var(--serif); font-variant-numeric: tabular-nums; }
+.vla .vla-samples { display: grid; grid-template-columns: repeat(20, 1fr); max-width: 510px; margin: 0 auto; }
+.vla .vla-samples button { appearance: none; cursor: pointer; color: var(--ink); border: 0; position: relative; padding: 0; margin: 0; height: 22px; background: transparent; display: grid; place-items: center; }
+.vla .vla-samples button::before, .vla .vla-legend span::before { content: ""; display: inline-block; background: var(--g5); width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+.vla .vla-samples button.only::before, .vla .vla-legend span:nth-child(2)::before { background: transparent; border: 1.4px solid var(--ink); width: 10px; height: 10px; }
+.vla .vla-samples button.miss::before, .vla .vla-legend span:last-child::before { background: var(--g3); width: 5px; height: 5px; }
+.vla .vla-samples button[aria-pressed=true]::after, .vla .vla-samples button:hover::after { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cup-shade); position: absolute; }
+.vla .vla-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 15px; margin: 10px 0; color: var(--ink-2); font-size: 12px; }
+.vla .vla-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.vla .vla-stem { fill: none; stroke: var(--g2); stroke-width: 3; }
+@container (max-width: 580px) {
+  .vla .st-seg button { padding-inline: 9px; font-size: 13px; }
+  .vla .vla-opts .st-seg:last-child { margin-left: 0; }
+}
+@container (max-width: 356px) {
+  .vla .st-seg button { padding-inline: 7px; font-size: 12.5px; }
+  .vla .vla-legend { gap: 4px 8px; }
+  .vla .vla-stats b { font-size: 16px; }
+  .vla-results .t { font-size: 12px; }
+  .vla .vla-samples button[aria-pressed=true]::after, .vla .vla-samples button:hover::after { width: 12px; height: 12px; }
+}
+.vla .vla-history { fill: none; stroke: var(--ink); stroke-dasharray: 2 4; stroke-width: 1.4; }

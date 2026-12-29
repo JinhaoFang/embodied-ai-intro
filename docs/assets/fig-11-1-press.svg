@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">停在同一个高度，手上的力可以相差好几倍</title>
+<desc id="d">两只手的目标都在桌面下方 5 毫米，手都停在桌面上。左手下压力为 10 牛，右手约为 35 牛。</desc>
+<rect width="920" height="350" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">停在同一个高度，手上的力可以相差好几倍</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">两边都是硬桌面，目标都比桌面低 5 毫米。弹簧表示手偏离目标时控制器会把它拉回去</text>
+<polyline points="23.0,226.0 396.0,226.0" fill="none" stroke="#CBC8BD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="23.0,222.0 396.0,222.0" fill="none" stroke="#6E6B61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="158.0,123.0 158.0,135.0 175.0,140.0 141.0,146.0 175.0,152.0 141.0,158.0 175.0,164.0 141.0,170.0 175.0,176.0 141.0,182.0 175.0,188.0 141.0,194.0 158.0,199.0 158.0,210.0" fill="none" stroke="#383630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="123.0,215.0 193.0,215.0" fill="none" stroke="#F0BE00" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="123.0,215.0 193.0,215.0" fill="none" stroke="#CC9C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="95.0,260.0 219.0,260.0" fill="none" stroke="#C69500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/>
+<polyline points="463.0,226.0 836.0,226.0" fill="none" stroke="#CBC8BD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="463.0,222.0 836.0,222.0" fill="none" stroke="#6E6B61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="598.0,123.0 598.0,135.0 615.0,140.0 581.0,146.0 615.0,152.0 581.0,158.0 615.0,164.0 581.0,170.0 615.0,176.0 581.0,182.0 615.0,188.0 581.0,194.0 598.0,199.0 598.0,210.0" fill="none" stroke="#383630" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="563.0,215.0 633.0,215.0" fill="none" stroke="#F0BE00" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="563.0,215.0 633.0,215.0" fill="none" stroke="#CC9C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535.0,260.0 659.0,260.0" fill="none" stroke="#C69500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/>
+<text x="158.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">软一些</text>
+<text x="158.0" y="283.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">目标</text>
+<text x="310.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#1F2328" text-anchor="middle" font-weight="700">10 牛</text>
+<text x="310.0" y="187.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">每毫米 2.00 牛</text>
+<text x="598.0" y="106.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">硬一些</text>
+<text x="598.0" y="283.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">目标</text>
+<text x="750.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#1F2328" text-anchor="middle" font-weight="700">35 牛</text>
+<text x="750.0" y="187.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="middle">每毫米 7.03 牛</text>
+<text x="900" y="325" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 单个接触点的静态估算</text>
+</svg>

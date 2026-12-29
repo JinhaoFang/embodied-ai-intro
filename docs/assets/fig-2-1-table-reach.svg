@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">小车停在哪里，决定了手能伸到桌上的什么地方</title>
+<desc id="d">侧面看小车和餐桌，车身中央离桌边四十厘米时还差十厘米才够到杯心，往前开十厘米就刚好够到。</desc>
+<rect width="820" height="360" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">小车停在哪里，决定了手能伸到桌上的什么地方</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">侧面看，横杆末端的圆点是手能伸到的最远位置。手臂从车身中央向前伸 55 厘米。</text>
+<g transform="translate(246 282) scale(2.8)">
+<path d="M-74 0H51" fill="none" stroke="#A6A296" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="0" y="-34" width="51" height="34" rx="0" fill="#E1DFD6"/>
+<rect x="0" y="-34" width="51" height="4" rx="0" fill="#A6A296"/>
+<path d="M0 -34V0" fill="none" stroke="#6E6B61" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(-40 0)">
+<g class="pan-cart" data-reach="55" data-nose="20"><rect x="-4" y="-58" width="8" height="43" rx="1" fill="#6E6B61"/><rect x="-3" y="-56" width="2" height="40" rx="0" fill="#CBC8BD"/><rect x="-8" y="-24" width="16" height="7" rx="2" fill="#383630"/><rect x="-20" y="-18" width="40" height="14" rx="3" fill="#383630"/><rect x="-20" y="-18" width="40" height="9" rx="3" fill="#CBC8BD"/><path d="M-19 -11H19V-9H-19Z" fill="#A6A296" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-16" y="-16" width="10" height="3" rx="1" fill="#6E6B61"/><path d="M-14 -14.5H-10" fill="none" stroke="#E1DFD6" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="-16" width="5" height="4" rx="1" fill="#383630"/><circle cx="-13" cy="-5.5" r="5.5" fill="#383630"/><circle cx="-13" cy="-5.5" r="4.4" fill="#6E6B61"/><circle cx="-13" cy="-5.5" r="3.575" fill="#383630"/><circle cx="-13" cy="-5.5" r="1.155" fill="#A6A296"/><circle cx="13" cy="-5.5" r="5.5" fill="#383630"/><circle cx="13" cy="-5.5" r="4.4" fill="#6E6B61"/><circle cx="13" cy="-5.5" r="3.575" fill="#383630"/><circle cx="13" cy="-5.5" r="1.155" fill="#A6A296"/><path d="M0 -58H55" fill="none" stroke="#6E6B61" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -58H34" fill="none" stroke="#A6A296" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -58H17" fill="none" stroke="#383630" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -59H17" fill="none" stroke="#6E6B61" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-58" r="5" fill="#383630"/><circle cx="0" cy="-58" r="4.0" fill="#6E6B61"/><circle cx="0" cy="-58" r="3.25" fill="#383630"/><circle cx="0" cy="-58" r="1.05" fill="#A6A296"/><circle cx="55" cy="-58" r="2.3" fill="#383630"/><circle cx="55" cy="-58" r="1" fill="#FFFFFF"/></g>
+</g>
+<path d="M-40 -65V-68H25V-65M0 -70V-36" fill="none" stroke="#A6A296" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 -65V-50" fill="none" stroke="#6E6B61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 1.4"/>
+<g transform="translate(25 -34) scale(.32)">
+<path d="M-20 -42L-15 -2Q-15 0 -12 0H12Q15 0 15 -2L20 -42Z" fill="#F0BE00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 -41L8 0H12Q15 0 15 -2L20 -42Z" fill="#CC9C00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/><ellipse cx="0" cy="-42" rx="20" ry="3.5" fill="#CC9C00"/><ellipse cx="0" cy="-41.5" rx="16.5" ry="2" fill="#F0BE00"/>
+</g>
+<path d="M15 -54H25M15 -56V-52M25 -56V-52" fill="none" stroke="#383630" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(646 282) scale(2.8)">
+<path d="M-74 0H51" fill="none" stroke="#A6A296" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="0" y="-34" width="51" height="34" rx="0" fill="#E1DFD6"/>
+<rect x="0" y="-34" width="51" height="4" rx="0" fill="#A6A296"/>
+<path d="M0 -34V0" fill="none" stroke="#6E6B61" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(-30 0)">
+<g class="pan-cart" data-reach="55" data-nose="20"><rect x="-4" y="-58" width="8" height="43" rx="1" fill="#6E6B61"/><rect x="-3" y="-56" width="2" height="40" rx="0" fill="#CBC8BD"/><rect x="-8" y="-24" width="16" height="7" rx="2" fill="#383630"/><rect x="-20" y="-18" width="40" height="14" rx="3" fill="#383630"/><rect x="-20" y="-18" width="40" height="9" rx="3" fill="#CBC8BD"/><path d="M-19 -11H19V-9H-19Z" fill="#A6A296" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-16" y="-16" width="10" height="3" rx="1" fill="#6E6B61"/><path d="M-14 -14.5H-10" fill="none" stroke="#E1DFD6" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="-16" width="5" height="4" rx="1" fill="#383630"/><circle cx="-13" cy="-5.5" r="5.5" fill="#383630"/><circle cx="-13" cy="-5.5" r="4.4" fill="#6E6B61"/><circle cx="-13" cy="-5.5" r="3.575" fill="#383630"/><circle cx="-13" cy="-5.5" r="1.155" fill="#A6A296"/><circle cx="13" cy="-5.5" r="5.5" fill="#383630"/><circle cx="13" cy="-5.5" r="4.4" fill="#6E6B61"/><circle cx="13" cy="-5.5" r="3.575" fill="#383630"/><circle cx="13" cy="-5.5" r="1.155" fill="#A6A296"/><path d="M0 -58H55" fill="none" stroke="#6E6B61" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -58H34" fill="none" stroke="#A6A296" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -58H17" fill="none" stroke="#383630" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -59H17" fill="none" stroke="#6E6B61" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-58" r="5" fill="#383630"/><circle cx="0" cy="-58" r="4.0" fill="#6E6B61"/><circle cx="0" cy="-58" r="3.25" fill="#383630"/><circle cx="0" cy="-58" r="1.05" fill="#A6A296"/><circle cx="55" cy="-58" r="2.3" fill="#383630"/><circle cx="55" cy="-58" r="1" fill="#FFFFFF"/></g>
+</g>
+<path d="M-30 -65V-68H25V-65M0 -70V-36" fill="none" stroke="#A6A296" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 -65V-50" fill="none" stroke="#6E6B61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 1.4"/>
+<g transform="translate(25 -34) scale(.32)">
+<path d="M-20 -42L-15 -2Q-15 0 -12 0H12Q15 0 15 -2L20 -42Z" fill="#F0BE00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 -41L8 0H12Q15 0 15 -2L20 -42Z" fill="#CC9C00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/><ellipse cx="0" cy="-42" rx="20" ry="3.5" fill="#CC9C00"/><ellipse cx="0" cy="-41.5" rx="16.5" ry="2" fill="#F0BE00"/>
+</g>
+</g>
+<text x="190.0" y="82.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">40 厘米</text>
+<text x="281.0" y="82.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">25 厘米</text>
+<text x="316.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">杯心</text>
+<text x="204.0" y="308.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">还差 10 厘米</text>
+<text x="604.0" y="82.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">30 厘米</text>
+<text x="681.0" y="82.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">25 厘米</text>
+<text x="716.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">杯心</text>
+<text x="604.0" y="308.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">刚好够到</text>
+<text x="800" y="335" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 车心、桌边和杯心在同一条线上</text>
+</svg>

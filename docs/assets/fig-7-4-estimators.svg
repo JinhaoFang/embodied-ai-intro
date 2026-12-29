@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
-<title id="t">记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次</title>
-<desc id="d">估计误差随时间变化的折线图。第 5 秒前：只看当前一眼约 0.25 米且不随时间变小；三条累积估计都降到 0.04 到 0.07 米，遗忘越快越高。第 5 秒杯子被挪走后误差都跳到约 1 米：从不遗忘的估计只缓慢下降，到第 10 秒仍约 0.6 米；慢慢遗忘的约 3 秒降到 0.3 米；较快遗忘的 3 秒内回到 0.08 米以内；只看当前一眼始终约 0.27 米。</desc>
+<title id="t">杯子静止时多记几次更准，挪动后旧读数反而拖慢了更新</title>
+<desc id="d">估计误差随时间变化的折线图。第 5 秒前：只看当前一眼约 0.25 米且不随时间变小；三条累积估计都降到 0.04 到 0.07 米，遗忘越快越高。第 5 秒杯子被挪走后，三种累积估计的误差都跳到约 1 米。从不遗忘的估计只缓慢下降，到第 9.9 秒仍约 0.6 米；慢慢遗忘的约 3 秒降到 0.3 米；较快遗忘的 3 秒内回到 0.08 米以内；只看当前一眼始终约 0.27 米。</desc>
 <rect width="920" height="560" fill="#FFFFFF"/>
-<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">记得越牢越准，也越难相信世界变了：估计的记忆长度要看世界多久变一次</text>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">杯子静止时多记几次更准，挪动后旧读数反而拖慢了更新</text>
 <text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">机器人在离杯子 1.5 m 处不动，第 5 s 杯子被挪走 1.2 m；纵轴是估计位置与真实位置的距离，200 个种子的平均</text>
 <path d="M96.0,430.0 L796.0,430.0" stroke="#D0D7DE" stroke-width="1"/>
 <text x="88.0" y="434.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">0</text>

@@ -1,106 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" width="920" height="504" role="img" aria-labelledby="t d">
 <!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
-<title id="t">第 2 章打开“动作 → 物理运动”这一段</title>
-<desc id="d">第 2 章章首路线图。全书固定的闭环地图：策略、控制器、物理与仿真器、传感器与观测、成功判定、评测、任务规则、示范与训练。本章强调：控制器、物理 / 仿真器。下方步骤条列出本章各节：第 1 节动作的旅程、第 2 节自由度、第 3 节两种空间、第 4 节正逆运动学、第 5 节PD 控制器、第 6 节动力学、第 7 节接触。</desc>
-<rect width="920" height="560" fill="#FFFFFF"/>
-<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">第 2 章打开“动作 → 物理运动”这一段</text>
-<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">章首路线图 · 本章加粗，已学实线，后续点线</text>
-<rect x="188.0" y="156.0" width="560.0" height="210.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
-<text x="202.0" y="180.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">环境：reset 开局，step 推进一步</text>
-<rect x="24.0" y="386.0" width="872.0" height="104.0" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="24.0" y="92.0" width="146.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="2 4"/>
-<text x="97.0" y="113.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#8C959F" text-anchor="middle" font-weight="700">示范 → 训练</text>
-<text x="97.0" y="131.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#8C959F" text-anchor="middle">第 4 章</text>
-<rect x="584.0" y="92.0" width="146.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
-<text x="657.0" y="113.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">任务与成功规则</text>
-<text x="657.0" y="131.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
-<rect x="24.0" y="204.0" width="146.0" height="60.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
-<text x="97.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">策略</text>
-<text x="97.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、4、5 章</text>
-<rect x="206.0" y="204.0" width="146.0" height="60.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="3"/>
-<text x="279.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">控制器</text>
-<text x="279.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2、5 章</text>
-<rect x="388.0" y="204.0" width="176.0" height="60.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="3"/>
-<text x="476.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">物理 / 仿真器</text>
-<text x="476.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 2、3、5 章</text>
-<rect x="614.0" y="204.0" width="116.0" height="60.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
-<text x="672.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">成功判定</text>
-<text x="672.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
-<rect x="206.0" y="300.0" width="146.0" height="50.0" rx="8" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
-<text x="279.0" y="320.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">传感器与观测</text>
-<text x="279.0" y="338.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、5 章</text>
-<rect x="766.0" y="204.0" width="134.0" height="60.0" rx="8" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
-<text x="833.0" y="229.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">评测与能力边界</text>
-<text x="833.0" y="247.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">第 1、6 章</text>
-<path d="M170.0,234.0 L204.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M352.0,234.0 L386.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M564.0,234.0 L612.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M730.0,234.0 L764.0,234.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M476.0,264.0 L476.0,325.0 L354.0,325.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M206.0,325.0 L97.0,325.0 L97.0,266.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M672.0,144.0 L672.0,202.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
-<path d="M97.0,144.0 L97.0,202.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>
-<rect x="40.0" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="161.1" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="282.3" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="403.4" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="524.6" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="645.7" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="766.9" y="426.0" width="113.1" height="52.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-<rect x="301.5" y="188.0" width="40.5" height="22" rx="11" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
-<text x="321.8" y="203.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">本章</text>
-<rect x="513.5" y="188.0" width="40.5" height="22" rx="11" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
-<text x="533.8" y="203.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">本章</text>
-<path d="M206.0,234.0 L197.0,229.5 L197.0,238.5 Z" fill="#57606A"/>
-<text x="188.0" y="225.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">动作</text>
-<path d="M388.0,234.0 L379.0,229.5 L379.0,238.5 Z" fill="#57606A"/>
-<text x="370.0" y="225.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">力矩</text>
-<path d="M614.0,234.0 L605.0,229.5 L605.0,238.5 Z" fill="#57606A"/>
-<text x="589.0" y="225.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">真值</text>
-<path d="M766.0,234.0 L757.0,229.5 L757.0,238.5 Z" fill="#57606A"/>
-<text x="748.0" y="225.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">成败</text>
-<path d="M352.0,325.0 L361.0,329.5 L361.0,320.5 Z" fill="#57606A"/>
-<text x="446.0" y="317.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">读数、画面</text>
-<path d="M97.0,264.0 L92.5,273.0 L101.5,273.0 Z" fill="#57606A"/>
-<text x="133.0" y="317.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">观测</text>
-<path d="M672.0,204.0 L676.5,195.0 L667.5,195.0 Z" fill="#57606A"/>
-<text x="664.0" y="188.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">规则</text>
-<path d="M97.0,204.0 L101.5,195.0 L92.5,195.0 Z" fill="#57606A"/>
-<text x="105.0" y="188.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">参数</text>
-<text x="40.0" y="412.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">本章 7 步（对应第 1–7 节，圈里是节号）</text>
-<circle cx="60.0" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="60.0" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">1</text>
-<text x="78.0" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">动作的旅程</text>
-<circle cx="181.1" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="181.1" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">2</text>
-<text x="199.1" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">自由度</text>
-<circle cx="302.3" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="302.3" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">3</text>
-<text x="320.3" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">两种空间</text>
-<circle cx="423.4" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="423.4" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">4</text>
-<text x="441.4" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">正逆运动学</text>
-<circle cx="544.6" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="544.6" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">5</text>
-<text x="562.6" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">PD 控制器</text>
-<circle cx="665.7" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="665.7" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">6</text>
-<text x="683.7" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">动力学</text>
-<circle cx="786.9" cy="452.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="786.9" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">7</text>
-<text x="804.9" y="456.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">接触</text>
-<rect x="24" y="527" width="26" height="16" rx="4" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5"/>
-<text x="58.0" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">已学</text>
-<rect x="110.52" y="527" width="26" height="16" rx="4" fill="#FFFFFF" stroke="#57606A" stroke-width="3"/>
-<text x="144.5" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">本章</text>
-<rect x="197.03999999999996" y="527" width="26" height="16" rx="4" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="2 4"/>
-<text x="231.0" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">后续章节</text>
-<rect x="310.0799999999999" y="527" width="26" height="16" rx="4" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
-<text x="344.1" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">策略</text>
-<rect x="396.5999999999999" y="527" width="26" height="16" rx="4" fill="#DBF1EB" stroke="#009E73" stroke-width="1.5"/>
-<text x="430.6" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">环境与物理</text>
-<rect x="522.8999999999999" y="527" width="26" height="16" rx="4" fill="#FCF2DB" stroke="#E69F00" stroke-width="1.5"/>
-<text x="556.9" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">真值与判分</text>
-<rect x="649.1999999999998" y="527" width="26" height="16" rx="4" fill="#F8ECF3" stroke="#CC79A7" stroke-width="1.5"/>
-<text x="683.2" y="539.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">数据与训练</text>
+<title id="t">关节目标经过控制与接触，才变成运动</title>
+<desc id="d">控制器将策略的动作转成力矩，物理世界产生的测量经传感器反馈给策略。仿真真值与任务规则用于判定成败，评测汇总结果。训练为策略提供参数。本章重点为控制器、物理 / 仿真器。本章路线为第 1 节动作的旅程、第 2 节自由度、第 3 节两种空间、第 4 节正逆运动学、第 5 节PD 控制器、第 6 节动力学、第 7 节接触。</desc>
+<rect width="920" height="504" fill="#FAF8F3"/>
+<style>@media (prefers-color-scheme: dark) {[fill="#FAF8F3"] {fill:#1C1C19}[stroke="#FAF8F3"] {stroke:#1C1C19}[fill="#F2EFE7"] {fill:#252520}[stroke="#F2EFE7"] {stroke:#252520}[fill="#171612"] {fill:#ECE8DD}[stroke="#171612"] {stroke:#ECE8DD}[fill="#4A4740"] {fill:#C6C1B5}[stroke="#4A4740"] {stroke:#C6C1B5}[fill="#BAB4A5"] {fill:#868176}[stroke="#BAB4A5"] {stroke:#868176}[fill="#B0391A"] {fill:#FF8B65}[stroke="#B0391A"] {stroke:#FF8B65}}</style>
+<rect x="181" y="151" width="558" height="266" rx="4" fill="#F2EFE7" stroke="#BAB4A5" stroke-width="1"/>
+<polyline points="20.0,59.0 900.0,59.0" fill="none" stroke="#BAB4A5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="20.0,59.0 66.0,59.0" fill="none" stroke="#B0391A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="76" width="184" height="60" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5" stroke-dasharray="2 4"/>
+<path d="M29 86h13" stroke="#CC79A7" stroke-width="4"/>
+<path d="M4 9 20 2 36 9 20 16Z M4 16 20 23 36 16 M4 23 20 30 36 23" transform="translate(29 92)" fill="none" stroke="#4A4740" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="556" y="76" width="184" height="60" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5"/>
+<path d="M565 86h13" stroke="#8C959F" stroke-width="4"/>
+<path d="M8 30V3 M8 5Q14 1 21 5T34 5V20Q28 24 21 20T8 20" transform="translate(565 92)" fill="none" stroke="#171612" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="190" width="128" height="98" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5"/>
+<path d="M29 200h13" stroke="#0072B2" stroke-width="4"/>
+<path d="M7 16H14Q19 16 19 11V7H33 M19 12V21Q19 26 24 26H33 M29 3 33 7 29 11 M29 22 33 26 29 30 M3 14H7V18H3Z" transform="translate(64.0 199)" fill="none" stroke="#171612" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="208" y="190" width="128" height="98" rx="3" fill="#171612" stroke="#171612" stroke-width="3"/>
+<path d="M217 200h13" stroke="#009E73" stroke-width="4"/>
+<path d="M4 6H12 M18 6H36 M12 3H18V9H12Z M4 16H24 M30 16H36 M24 13H30V19H24Z M4 26H9 M15 26H36 M9 23H15V29H9Z" transform="translate(252.0 199)" fill="none" stroke="#FAF8F3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="396" y="190" width="128" height="98" rx="3" fill="#171612" stroke="#171612" stroke-width="3"/>
+<path d="M405 200h13" stroke="#009E73" stroke-width="4"/>
+<path d="M3 30H20 M6 30V25H17V30 M10 25 5 12 M14 25 10 11 M10 6 24 2 26 6 12 10 M11 9a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0 M25 4 31 11 M28 16 33 11 38 16 M28 16V22 M38 16V22" transform="translate(440.0 199)" fill="none" stroke="#FAF8F3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="584" y="190" width="128" height="98" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5"/>
+<path d="M593 200h13" stroke="#E69F00" stroke-width="4"/>
+<path d="M6 11V3H14 M26 3H34V11 M34 21V29H26 M14 29H6V21 M12 16 18 22 29 10" transform="translate(628.0 199)" fill="none" stroke="#171612" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="208" y="306" width="128" height="98" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5"/>
+<path d="M217 316h13" stroke="#009E73" stroke-width="4"/>
+<path d="M3 9H11L14 4H25L29 9H37V29H3Z M27 18a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M30 13H33" transform="translate(252.0 315)" fill="none" stroke="#171612" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="772" y="190" width="128" height="98" rx="3" fill="#FAF8F3" stroke="#BAB4A5" stroke-width="1.5"/>
+<path d="M781 200h13" stroke="#E69F00" stroke-width="4"/>
+<path d="M4 3V29H37 M10 24V17H15V24Z M20 24V10H25V24Z M30 24V4H35V24Z" transform="translate(816.0 199)" fill="none" stroke="#171612" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 239H208" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(208 239) rotate(0)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<rect x="161" y="216" width="34" height="17" fill="#FAF8F3"/>
+<path d="M336 239H396" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(396 239) rotate(0)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<path d="M524 239H584" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(584 239) rotate(0)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<path d="M712 239H772" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(772 239) rotate(0)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<rect x="725" y="216" width="34" height="17" fill="#FAF8F3"/>
+<path d="M460 288V343Q460 355 448 355H336" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(336 355) rotate(180)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<path d="M208 355H96Q84 355 84 343V288" stroke="#4A4740" stroke-width="1.5" fill="none"/>
+<path transform="translate(84 288) rotate(-90)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<path d="M84 136V190" stroke="#4A4740" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+<path transform="translate(84 190) rotate(90)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<path d="M648 136V190" stroke="#4A4740" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+<path transform="translate(648 190) rotate(90)" d="M0 0L-8 -4V4Z" fill="#4A4740"/>
+<rect x="266" y="99" width="18" height="12" rx="1" fill="#FAF8F3" stroke="#4A4740"/>
+<rect x="353" y="99" width="18" height="12" rx="1" fill="#171612" stroke="#4A4740"/>
+<rect x="440" y="99" width="18" height="12" rx="1" fill="#FAF8F3" stroke="#4A4740" stroke-dasharray="2 2"/>
+<polyline points="500.0,346.0 511.0,346.0" fill="none" stroke="#0072B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="612.0,346.0 623.0,346.0" fill="none" stroke="#009E73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="500.0,374.0 511.0,374.0" fill="none" stroke="#E69F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="612.0,374.0 623.0,374.0" fill="none" stroke="#CC79A7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="20.0,452.0 900.0,452.0" fill="none" stroke="#BAB4A5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.9" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="208.6" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="334.3" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="460.0" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="585.7" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="711.4" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<circle cx="837.1" cy="452" r="12" stroke="#BAB4A5" fill="#FAF8F3"/>
+<text x="20.0" y="40.0" font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',STSong,serif" font-size="22" fill="#171612" text-anchor="start" font-weight="700">关节目标经过控制与接触，才变成运动</text>
+<text x="842.0" y="38.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#4A4740" text-anchor="end">入门篇</text>
+<text x="900.0" y="40.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="24" fill="#B0391A" text-anchor="end" font-weight="700">02</text>
+<text x="206.0" y="176.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#171612" text-anchor="start" font-weight="700">环境</text>
+<text x="310.0" y="176.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">reset 开局，step 推进一步</text>
+<text x="78.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#4A4740" text-anchor="start" font-weight="700">示范 → 训练</text>
+<text x="78.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">第 4 章</text>
+<text x="614.0" y="102.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="start" font-weight="700">任务与成功规则</text>
+<text x="614.0" y="124.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">第 1、5 章</text>
+<text x="84.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle" font-weight="700">策略</text>
+<text x="84.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">第 1、4、5 章</text>
+<text x="328.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#FAF8F3" text-anchor="end" font-weight="700">本章</text>
+<text x="272.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#FAF8F3" text-anchor="middle" font-weight="700">控制器</text>
+<text x="272.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#FAF8F3" text-anchor="middle">第 2、5 章</text>
+<text x="516.0" y="207.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#FAF8F3" text-anchor="end" font-weight="700">本章</text>
+<text x="460.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#FAF8F3" text-anchor="middle" font-weight="700">物理 / 仿真器</text>
+<text x="460.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#FAF8F3" text-anchor="middle">第 2、3、5 章</text>
+<text x="648.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle" font-weight="700">成功判定</text>
+<text x="648.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">第 1、5 章</text>
+<text x="272.0" y="369.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle" font-weight="700">传感器与观测</text>
+<text x="272.0" y="390.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">第 1、5 章</text>
+<text x="836.0" y="253.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle" font-weight="700">评测与能力边界</text>
+<text x="836.0" y="274.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">第 1、6 章</text>
+<text x="178.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">动作</text>
+<text x="366.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">力矩</text>
+<text x="554.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">真值</text>
+<text x="742.0" y="229.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">成败</text>
+<text x="398.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">读数、画面</text>
+<text x="145.0" y="344.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">观测</text>
+<text x="114.0" y="171.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">参数</text>
+<text x="678.0" y="171.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="middle">规则</text>
+<text x="292.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">前文</text>
+<text x="379.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">本章</text>
+<text x="466.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">后续</text>
+<text x="521.0" y="351.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">策略</text>
+<text x="633.0" y="351.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">环境与物理</text>
+<text x="521.0" y="379.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">真值与判分</text>
+<text x="633.0" y="379.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#4A4740" text-anchor="start">数据与训练</text>
+<text x="82.9" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">1</text>
+<text x="82.9" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">动作的旅程</text>
+<text x="208.6" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">2</text>
+<text x="208.6" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">自由度</text>
+<text x="334.3" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">3</text>
+<text x="334.3" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">两种空间</text>
+<text x="460.0" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">4</text>
+<text x="460.0" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">正逆运动学</text>
+<text x="585.7" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">5</text>
+<text x="585.7" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">PD 控制器</text>
+<text x="711.4" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">6</text>
+<text x="711.4" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">动力学</text>
+<text x="837.1" y="457.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#171612" text-anchor="middle">7</text>
+<text x="837.1" y="486.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#171612" text-anchor="middle">接触</text>
 </svg>

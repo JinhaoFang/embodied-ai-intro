@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 386" width="836" height="386" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">π0 用画面和指令辨认目标，还要知道手从哪里出发</title>
+<desc id="d">π0 的视觉语言主干处理画面和指令，动作专家结合图文信息、关节角和候选动作，逐轮修正一段动作。</desc>
+<rect width="836" height="386" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">π0 用画面和指令辨认目标，还要知道手从哪里出发</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">以拿黄杯为例。箭头表示信息的去向，回线是模型内部的计算。</text>
+<g transform="translate(80 114)">
+<path d="M10 -6C24 -8 24 8 10 6" fill="none" stroke="#F0BE00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="14" fill="#F0BE00"/>
+<circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+<circle cx="0" cy="0" r="9" fill="#F0BE00"/>
+</g>
+<g transform="translate(144 114)">
+<path d="M10 -6C24 -8 24 8 10 6" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="14" fill="#0072B2"/>
+<circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+<circle cx="0" cy="0" r="9" fill="#0072B2"/>
+</g>
+<rect x="268.0" y="86.0" width="242.0" height="82.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="389.0" y="122.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">视觉语言主干（VLM）</text>
+<text x="389.0" y="140.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">把指令和画面联系起来</text>
+<rect x="268.0" y="226.0" width="242.0" height="78.0" rx="8" fill="#DBEBF4" stroke="#0072B2" stroke-width="1.5"/>
+<text x="389.0" y="260.3" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">动作专家</text>
+<text x="389.0" y="278.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">估计这段动作该怎样改</text>
+<path d="M204.0,127.0 L266.0,127.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M389.0,168.0 L389.0,224.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M204.0,242.0 L266.0,242.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M204.0,286.0 L266.0,286.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M449.0,304.0 L449.0,339.0 L328.0,339.0 L328.0,306.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M510.0,264.0 L641.0,264.0" fill="none" stroke="#57606A" stroke-width="1.5" stroke-linejoin="round"/>
+<g transform="translate(692 160)">
+<path d="M10 -6C24 -8 24 8 10 6" fill="none" stroke="#F0BE00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="14" fill="#F0BE00"/>
+<circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+<circle cx="0" cy="0" r="9" fill="#F0BE00"/>
+</g>
+<g transform="translate(756 160)">
+<path d="M10 -6C24 -8 24 8 10 6" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="14" fill="#0072B2"/>
+<circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+<circle cx="0" cy="0" r="9" fill="#0072B2"/>
+</g>
+<path d="M724.0,248.0 L724.0,226.0 L692.0,194.0 L692.0,183.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M710 242V254L718 260M738 242V254L730 260M707 264H741" fill="none" stroke="#383630" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="715" y="264" width="18" height="11" rx="1" fill="#383630"/>
+<text x="112.0" y="159.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">画面与“拿黄杯”</text>
+<path d="M268.0,127.0 L259.0,122.5 L259.0,131.5 Z" fill="#57606A"/>
+<path d="M389.0,226.0 L393.5,217.0 L384.5,217.0 Z" fill="#57606A"/>
+<text x="433.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">图文信息</text>
+<text x="112.0" y="235.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">关节角</text>
+<text x="112.0" y="257.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">手从两杯之间出发</text>
+<path d="M268.0,242.0 L259.0,237.5 L259.0,246.5 Z" fill="#57606A"/>
+<text x="112.0" y="291.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">起初随机的一串数</text>
+<path d="M268.0,286.0 L259.0,281.5 L259.0,290.5 Z" fill="#57606A"/>
+<path d="M328.0,304.0 L323.5,313.0 L332.5,313.0 Z" fill="#57606A"/>
+<text x="389.0" y="364.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">改过的候选动作与生成进度</text>
+<path d="M643.0,264.0 L634.0,259.5 L634.0,268.5 Z" fill="#57606A"/>
+<text x="576.5" y="255.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">多轮修正后</text>
+<text x="724.0" y="105.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">输出一段动作</text>
+<path d="M692.0,181.0 L687.5,190.0 L696.5,190.0 Z" fill="#1F2328"/>
+<text x="724.0" y="307.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">手向左前方伸</text>
+<text x="816" y="361" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · π0 论文图 3 及第 IV 部分，路径为教学示意</text>
+</svg>

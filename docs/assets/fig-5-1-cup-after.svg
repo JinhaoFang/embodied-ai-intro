@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 330" width="796" height="330" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">预想中已经离桌的杯子，执行后可能还在原处</title>
+<desc id="d">左边用散点表示预计提起来的黄杯，右边同一时刻的相机却看见杯子留在桌上。</desc>
+<rect width="796" height="330" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">预想中已经离桌的杯子，执行后可能还在原处</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">同一条抬手指令。点状的杯子来自预测，实心的杯子来自执行后的场景。</text>
+<g transform="translate(200 155)">
+<rect x="-155" y="86" width="310" height="9" rx="0" fill="#E1DFD6"/>
+<path d="M-155 86H155" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-7" y="-74" width="14" height="28" rx="0" fill="#CBC8BD"/>
+<rect x="-30" y="-53" width="60" height="15" rx="3" fill="#383630"/>
+<path d="M-19 -39L-22 -27V1M19 -39L22 -27V1" fill="none" stroke="#383630" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-15" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="-25" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="-20" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="-15" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="-10" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="-5" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="0" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="5" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="10" r="1.6" fill="#C69500"/>
+<circle cx="-15" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="-10" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="-5" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="0" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="5" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="10" cy="15" r="1.6" fill="#C69500"/>
+<circle cx="15" cy="15" r="1.6" fill="#C69500"/>
+</g>
+<g transform="translate(596 155)">
+<rect x="-155" y="86" width="310" height="9" rx="0" fill="#E1DFD6"/>
+<path d="M-155 86H155" fill="none" stroke="#A6A296" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-7" y="-74" width="14" height="28" rx="0" fill="#CBC8BD"/>
+<rect x="-30" y="-53" width="60" height="15" rx="3" fill="#383630"/>
+<path d="M-19 -39L-22 -27V1M19 -39L22 -27V1" fill="none" stroke="#383630" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(0 86)">
+<path d="M-20 -42L-15 -2Q-15 0 -12 0H12Q15 0 15 -2L20 -42Z" fill="#F0BE00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 -41L8 0H12Q15 0 15 -2L20 -42Z" fill="#CC9C00" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/><ellipse cx="0" cy="-42" rx="20" ry="3.5" fill="#CC9C00"/><ellipse cx="0" cy="-41.5" rx="16.5" ry="2" fill="#F0BE00"/>
+</g>
+</g>
+<text x="200.0" y="278.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">预想的画面</text>
+<text x="596.0" y="278.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">执行后看到的画面</text>
+<text x="776" y="305" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">归纳 · 抬手的教学示意，未运行模型</text>
+</svg>

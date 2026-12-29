@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 343" width="840" height="343" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">同样是四次合计十二分，完整做成的次数可以从零到三</title>
+<desc id="d">两份假想记录都拿到十二分。每次各得三分时没有一次做完，三次得满分、一次零分时有三次做完。</desc>
+<rect width="840" height="343" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">同样是四次合计十二分，完整做成的次数可以从零到三</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">每一行是一次尝试，每完成一步点亮一格。四步都完成，才把红薯装好并关上炸篮。</text>
+<rect x="110" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M127 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M189 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M251 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="296" y="115" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="110" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M127 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M189 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M251 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="296" y="152" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="110" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M127 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M189 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M251 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="296" y="189" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="110" y="226" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M127 237l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172" y="226" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M189 237l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234" y="226" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M251 237l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="296" y="226" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="520" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M537 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="582" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M599 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M661 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="706" y="115" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M723 126l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="520" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M537 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="582" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M599 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M661 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="706" y="152" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M723 163l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="520" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M537 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="582" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M599 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M661 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="706" y="189" width="46" height="23" rx="4" fill="#F0BE00"/>
+<path d="M723 200l4 4l8 -8" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="520" y="226" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="582" y="226" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="644" y="226" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<rect x="706" y="226" width="46" height="23" rx="4" fill="#E1DFD6"/>
+<text x="133.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">拉开</text>
+<text x="195.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">拿起</text>
+<text x="257.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">放入</text>
+<text x="319.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">关好</text>
+<text x="94.0" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 1 次</text>
+<text x="363.0" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">3 分</text>
+<text x="94.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 2 次</text>
+<text x="363.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">3 分</text>
+<text x="94.0" y="206.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 3 次</text>
+<text x="363.0" y="206.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">3 分</text>
+<text x="94.0" y="243.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 4 次</text>
+<text x="363.0" y="243.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">3 分</text>
+<text x="220.0" y="286.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">平均进度 75%，做完 0 次</text>
+<text x="543.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">拉开</text>
+<text x="605.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">拿起</text>
+<text x="667.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">放入</text>
+<text x="729.0" y="100.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">关好</text>
+<text x="504.0" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 1 次</text>
+<text x="773.0" y="132.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">4 分</text>
+<text x="504.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 2 次</text>
+<text x="773.0" y="169.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">4 分</text>
+<text x="504.0" y="206.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 3 次</text>
+<text x="773.0" y="206.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">4 分</text>
+<text x="504.0" y="243.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="end">第 4 次</text>
+<text x="773.0" y="243.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start" font-weight="700">0 分</text>
+<text x="630.0" y="286.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">平均进度 75%，做完 3 次</text>
+<text x="820" y="318" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 教学分配，非论文实测</text>
+</svg>

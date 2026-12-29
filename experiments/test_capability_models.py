@@ -8,6 +8,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ch07_capability_bench as bench
+import ch08_pixels_to_state as pixel
+import ch09_task_planning as task
 import ch10_arm_motion as arm
 import ch13_rewards as rl
 import ch14_action_tokens as tok
@@ -15,6 +17,43 @@ import ch15_delay as delay
 
 
 class CapabilityModelTests(unittest.TestCase):
+    def test_ground_projection_respects_viewport(self):
+        self.assertAlmostEqual(pixel.blind_distance(), 1.79321, places=5)
+        self.assertGreater(pixel.project(1, 0)[1], pixel.IMG_H)
+        for d in pixel.MC_DISTANCES:
+            u, v = pixel.project(d, 0.3)
+            self.assertTrue(0 <= u < pixel.IMG_W and 0 <= v < pixel.IMG_H)
+            x, y = pixel.backproject(u, v)
+            self.assertAlmostEqual(x, d)
+            self.assertAlmostEqual(y, 0.3)
+
+    def test_bias_over_tolerance_does_not_preclude_success(self):
+        # 与图 8.9 同一批种子的子集，单次有偏测量仍可能落进容差。
+        outcomes = pixel.bench_cell((0.061, False, range(1, 13)))
+        successes = pixel.summarize(outcomes)["success"]
+        self.assertGreater(0.061, bench.GRIP_TOL)
+        self.assertGreater(successes, 0)
+        self.assertLess(successes, len(outcomes))
+
+    def test_replan_immediately_after_clear(self):
+        observe = task.World.observe
+        observations = []
+
+        def record(world, known):
+            state = observe(world, known)
+            observations.append((set(world.blocked), state))
+            return state
+
+        with patch.object(task.World, "observe", record):
+            task.run_episode("全部具备", "有玩具被挡", 1)
+        # 这一局只挡住 p0。清障后的第一帧必须允许从 home 重新规划过去。
+        index = next(i for i, (blocked, _) in enumerate(observations) if not blocked)
+        self.assertEqual(observations[index - 1][1][-1], {"p0"})
+        cleared = observations[index][1]
+        self.assertEqual(cleared[-1], set())
+        seq, _ = task.plan(cleared, task.N_TOYS, allow_clear=False)
+        self.assertIn(("goto", "p0"), seq)
+
     def test_same_command_has_same_actuation_with_or_without_feedback(self):
         # 两种控制器在第一步都命令沿 +x 走 0.6 m/s，执行误差必须相同。
         def short_path(cfg, chairs, start, goal):

@@ -1,0 +1,23 @@
+#delivery07 { margin-top: 0; }
+.route07 .floor07 { fill: none; stroke: var(--rule-2); stroke-width: 2; stroke-linecap: round; }
+.route07 .leg07 { fill: none; stroke: var(--g5); stroke-width: 1.7; stroke-linejoin: round; }
+:is(.route07, #control07) .chair07 { fill: var(--g1); stroke: var(--g3); stroke-width: 1.4; }
+:is(.route07, #control07) .trail07 { fill: none; stroke: var(--g4); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+:is(.route07, #control07, #checks07) .bot07 { fill: var(--g5); stroke: var(--paper); stroke-width: 1.5; }
+:is(.route07, #checks07) .arm07 { fill: none; stroke: var(--g5); stroke-width: 5; stroke-linecap: round; }
+.route07 .st-extra { max-width: var(--measure); margin: 4px auto 0; }
+.route07 select { color: var(--ink); background: var(--paper); border-radius: 18px; border: 1px solid var(--rule-2); padding: 7px 12px; font: inherit; }
+.route07 input[type=range] { display: block; width: min(100%, 500px); height: 32px; margin: 2px auto 0; cursor: ew-resize; accent-color: var(--ink); touch-action: pan-y; }
+.route07 .st-btn:disabled { opacity: .45; cursor: default; }
+.route07 .st-btn[hidden] { display: none; }
+.route07 .st-cap + .st-cap { margin-top: 3px; }
+#fig-7-3 .row07 { cursor: pointer; }
+#fig-7-3 .row07:hover text, #fig-7-3 .row07:focus-visible text { fill: var(--accent-ink); }
+#actual07 .won07 { fill: var(--cup); stroke: var(--cup-shade); stroke-width: .6; }
+#actual07 .lost07 { fill: var(--paper); stroke: var(--g4); stroke-width: 1.2; }
+@container (max-width: 540px) {
+  :is(.route07, #fig-7-3, #fig-7-4, #checks07, #actual07, #nav07) :is(.st-btn, .st-seg button) { padding-inline: 8px; font-size: 13px; }
+  :is(#nav07, #actual07) .st-seg { border: none; display: flex; gap: 4px; flex-wrap: wrap; }
+  :is(#nav07, #actual07) .st-seg button { border: 1px solid var(--rule-2); }
+}
+.route07 .face07 { fill: none; stroke: var(--paper); stroke-width: 1.4; stroke-linecap: round; }

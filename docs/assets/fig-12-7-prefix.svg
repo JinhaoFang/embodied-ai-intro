@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 399" width="900" height="399" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">由 2 步改成 4 步，平均最高奖励上升，成功局数却少了</title>
+<desc id="d">同样 100 个开局，连续执行 1、2、4、8、15 步后重新生成，分别成功 30、34、28、61、52 局。执行 4 步的平均最高奖励高于 2 步，成功局数却更少。</desc>
+<rect width="900" height="399" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">由 2 步改成 4 步，平均最高奖励上升，成功局数却少了</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">固定预训练权重、16 格采样窗口、DDIM 去噪 10 次。每组沿用同一批开局，组内统计每局曾达到的成绩。</text>
+<polyline points="24.0,119.0 871.0,119.0" fill="none" stroke="#D0D7DE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163.0" y="140.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="163.0" y="140.0" width="80.7" height="16.0" rx="2" fill="#F0BE00"/>
+<rect x="528.0" y="140.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="528.0" y="140.0" width="237.5" height="16.0" rx="2" fill="#6E6B61"/>
+<rect x="163.0" y="184.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="163.0" y="184.0" width="91.5" height="16.0" rx="2" fill="#F0BE00"/>
+<rect x="528.0" y="184.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="528.0" y="184.0" width="239.1" height="16.0" rx="2" fill="#6E6B61"/>
+<rect x="163.0" y="228.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="163.0" y="228.0" width="75.3" height="16.0" rx="2" fill="#F0BE00"/>
+<rect x="528.0" y="228.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="528.0" y="228.0" width="252.1" height="16.0" rx="2" fill="#6E6B61"/>
+<rect x="163.0" y="272.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="163.0" y="272.0" width="164.1" height="16.0" rx="2" fill="#F0BE00"/>
+<rect x="528.0" y="272.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="528.0" y="272.0" width="258.2" height="16.0" rx="2" fill="#6E6B61"/>
+<rect x="163.0" y="316.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="163.0" y="316.0" width="139.9" height="16.0" rx="2" fill="#F0BE00"/>
+<rect x="528.0" y="316.0" width="269.0" height="16.0" rx="2" fill="#E1DFD6"/>
+<rect x="528.0" y="316.0" width="255.0" height="16.0" rx="2" fill="#6E6B61"/>
+<text x="24.0" y="105.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">连续执行</text>
+<text x="163.0" y="105.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">成功局数 / 100 局</text>
+<text x="528.0" y="105.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">平均最高奖励 / 满分 1</text>
+<text x="100.0" y="153.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">1 步</text>
+<text x="443.0" y="153.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">30</text>
+<text x="808.0" y="153.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">0.883</text>
+<text x="100.0" y="197.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">2 步</text>
+<text x="443.0" y="197.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">34</text>
+<text x="808.0" y="197.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">0.889</text>
+<text x="100.0" y="241.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">4 步</text>
+<text x="443.0" y="241.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">28</text>
+<text x="808.0" y="241.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">0.937</text>
+<text x="100.0" y="285.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">8 步</text>
+<text x="443.0" y="285.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">61</text>
+<text x="808.0" y="285.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">0.960</text>
+<text x="100.0" y="329.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="end" font-weight="700">15 步</text>
+<text x="443.0" y="329.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">52</text>
+<text x="808.0" y="329.0" font-family="'JetBrains Mono','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" fill="#1F2328" text-anchor="start">0.948</text>
+<text x="24.0" y="374.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="start">数字是已记录的五组汇总，不能从中找回某一局。</text>
+<text x="880" y="374" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">实测 · PushT-v0 · LeRobot 0.7.1 · 每组 100 局</text>
+</svg>

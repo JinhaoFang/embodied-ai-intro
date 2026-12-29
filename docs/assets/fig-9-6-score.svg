@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">最想做的两步都做不成，真正该做的“放下”排在后面</title>
+<desc id="d">六个候选动作。放进盒子 0.45、开盖 0.25 现在做不成，乘积为 0；去积木那边和去鸭子那边各 0.10，乘积最高；放下和回起点各 0.05。</desc>
+<rect width="920" height="350" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">最想做的两步都做不成，真正该做的“放下”排在后面</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">手里拿着球，盖子关着，机器人站在盒边</text>
+<rect x="140" y="116" width="234" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 124)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#8C959F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="150" width="130" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 158)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#8C959F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="184" width="52" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 192)" d="M-6 0L-2 5L7 -5" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="184" width="52" height="16" rx="3" fill="#F0BE00"/>
+<rect x="140" y="218" width="52" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 226)" d="M-6 0L-2 5L7 -5" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="218" width="52" height="16" rx="3" fill="#F0BE00"/>
+<rect x="140" y="252" width="26" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 260)" d="M-6 0L-2 5L7 -5" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="252" width="26" height="16" rx="3" fill="#F0BE00"/>
+<rect x="140" y="286" width="26" height="16" rx="3" fill="#A6A296"/>
+<path transform="translate(500 294)" d="M-6 0L-2 5L7 -5" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="286" width="26" height="16" rx="3" fill="#F0BE00"/>
+<text x="140.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">语言模型：该不该做</text>
+<text x="500.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">现在做得成吗</text>
+<text x="640.0" y="98.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">乘起来</text>
+<text x="124.0" y="129.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">放进盒子</text>
+<text x="382.0" y="129.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.45</text>
+<text x="648.0" y="129.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.00</text>
+<text x="124.0" y="163.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">开盖</text>
+<text x="278.0" y="163.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.25</text>
+<text x="648.0" y="163.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.00</text>
+<text x="124.0" y="197.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">去积木那边</text>
+<text x="200.0" y="197.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.10</text>
+<text x="700.0" y="197.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.10</text>
+<text x="124.0" y="231.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">去鸭子那边</text>
+<text x="200.0" y="231.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.10</text>
+<text x="700.0" y="231.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.10</text>
+<text x="124.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">放下</text>
+<text x="174.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.05</text>
+<text x="674.0" y="265.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.05</text>
+<text x="124.0" y="299.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="end">回起点</text>
+<text x="174.0" y="299.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.05</text>
+<text x="674.0" y="299.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1F2328" text-anchor="start">0.05</text>
+<text x="900" y="325" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">手算 · 语言模型分数为假设</text>
+</svg>

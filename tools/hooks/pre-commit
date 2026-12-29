@@ -2,4 +2,5 @@
 root="$(git rev-parse --show-toplevel)"
 python3 -I "$root/tools/check_docs.py" &&
 python3 -I "$root/experiments/test_capability_models.py" &&
+python3 -I "$root/experiments/test_learning_evidence.py" &&
 python3 -I "$root/tools/check_figures.py"

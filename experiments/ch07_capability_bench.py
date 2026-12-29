@@ -10,26 +10,27 @@
       python3 -I experiments/ch07_capability_bench.py --run est=single control=open --scenario 椅子被挪    （自选组合，可用的写法见错误提示）
       python3 -I experiments/ch07_capability_bench.py --run control=open exec=perfect --episodes 200    （执行完全准确时，没有反馈的控制怎样）
       python3 -I experiments/ch07_capability_bench.py --estimators              （杯子被挪走后估计器的平均误差）
-      python3 -I experiments/ch07_capability_bench.py --blind [--reveal]        （第 7 章必做：三个只标了 A、B、C 的系统，每个都与“全部具备”只差一项能力；种子与上表不同）
+      python3 -I experiments/ch07_capability_bench.py --blind [--reveal]        （第 7 章选读：三个只标了 A、B、C 的系统，每个都与“全部具备”只差一项能力；种子与上表不同）
 输出：终端打印；--csv 写每个（配置，场景）的汇总。
 
 世界（单位：米、秒；步长 0.1 s，单局限时 45 s）：
-- 地面 10 × 6。机器人从 (1, 1) 出发，圆盘半径 0.3，最大速度 0.6 m/s。杯子在厨房区域随机（x 7.4–8.6，y 4.2–5.4），杯垫固定在 (1.5, 5.0)。
+- 地面 10 × 6。机器人从 (1, 1) 出发，圆盘半径 0.3，反馈控制的最大指令速度 0.6 m/s。杯子在厨房区域随机（x 7.4–8.6，y 4.2–5.4），杯垫固定在 (1.5, 5.0)。
 - 指令只告诉机器人“杯子在厨房桌上”，对应先验 (8.0, 4.8)，标准差 0.7 m。三把椅子（半径 0.45）：一把大致在出发点与杯子之间，
   一把大致在杯子与杯垫之间，一把在杯子附近、偏向出发点一侧，会挡住从那边看杯子的视线。
 - 感知：相机范围 5 m，视线被椅子挡住就看不见；测得的杯子位置带高斯噪声，每个坐标的标准差 0.08 + 0.08 × 距离（米）；椅子位置标准差 0.05。
-- 抓取：机器人停在离估计位置 0.2 m 处，随后用 1 s 尝试抓取。机械手伸向估计的位置：杯子要在手臂够得到的 0.45 m 以内，
+- 抓取：计划停在离估计位置 0.2 m 处，实际停下时估计与车位都可能已有变化，随后用 1 s 尝试抓取。机械手伸向估计的位置：杯子要在手臂够得到的 0.45 m 以内，
   估计位置离真实位置不超过 0.06 m（夹爪的容差），成功时仍有 15% 概率滑脱（与感知无关）。抓住后杯子随机器人移动，到杯垫处松手；
   松手后杯子离杯垫不超过 0.3 m 才算真正成功。
 - 机器人圆盘与椅子圆盘重叠（中心距小于 0.75 m）算碰撞，局终止。
-- 场景：静态；椅子被挪（第 6 s，一把椅子被放到机器人正前方 1.6 m）；杯子被挪（第 13 s，杯子被移动 1.2 m，落点保证离椅子至少 1.1 m）。
-  第 13 s 时基线机器人已快到杯子旁，所以这是“最后一刻杯子被挪走”。
+- 场景：静态；椅子被挪（第 6 s，一把椅子被放到机器人正前方 1.6 m）；杯子被挪（第 13 s，未拿起时尝试挪 1.2 m，找不到符合边界与椅子距离约束的落点就保留原位）。
+  第 13 s 时有些局已结束，有些局还没有新落点。记录是否实际移动见 ch07_web_traces.py。
 
 能力与降级（每行只改一项，其余保持“全部具备”）：
 - 估计器：真值（直接读环境）；只看当前一帧（看不见就退回先验）；卡尔曼估计且 q = 0（记得住、不遗忘）；卡尔曼估计且 q = 1e-4 m²/步（记得住，也会随新测量更新）。
   卡尔曼估计把先验与每次测量按方差加权：增益 K = P / (P + R)，R 是这次测量的方差、随距离增大；P 是估计的方差，每步加 q；更新后 P ← (1 − K) P。
-- 任务层：有限状态机（接近 → 抓取 → 运送 → 松手；抓取前要求估计标准差不超过 0.1 m；抓取后检查是否抓住，没抓住就重新接近）；
-  脚本（接近到位就抓，抓完直接运送，不检查、不重试）。
+- 任务层：有限状态机（接近 → 抓取 → 运送 → 松手；抓取前要求估计距离不超过 0.3 m、标准差不超过 0.1 m；抓取后检查是否抓住，没抓住就重新接近）；
+  脚本（走完接近路线就抓，抓完直接运送，不检查、不重试）。
+  另有拆开两项改动的对照。planner=no_gate 只取消出手前距离和标准差检查，planner=no_retry 只取消抓后据结果重试。
 - 运动规划：A*（栅格 0.25 m，障碍膨胀到 0.9 m）；直线（不绕障）。重新规划：地图变化或目标移动超过 0.5 m 时重算；关掉后路径只在进入这一段时算一次，
   只把终点跟着估计移动。
 - 执行模型：所有配置使用相同的速度比例误差 0.9–1.1、每局固定的朝向偏差（标准差 3°）和每步 0.01 m 的随机滑移。
@@ -87,7 +88,7 @@ TRACK_STEPS = 100
 TRACK_JUMP_STEP = 50
 
 FULL = dict(est="kalman", planner="fsm", motion="astar", replan=True, control="closed", exec="noisy")
-CHOICES = dict(est=["oracle", "single", "kalman0", "kalman"], planner=["fsm", "script"], motion=["astar", "straight"],
+CHOICES = dict(est=["oracle", "single", "kalman0", "kalman"], planner=["fsm", "script", "no_gate", "no_retry"], motion=["astar", "straight"],
                replan=["True", "False"], control=["closed", "open"], exec=["noisy", "perfect"])
 CONFIGS = [
     ("全部具备", {}),
@@ -335,6 +336,9 @@ def jump_target(cup, angle, chairs):
 def run_episode(seed, scenario, overrides, trace=None, hooks=None):
     cfg = dict(FULL)
     cfg.update(overrides)
+    # 不改变旧的八种配置。额外对照只影响抓前或抓后其中一处。
+    check_before = cfg["planner"] not in ("script", "no_gate")
+    retry_after = cfg["planner"] not in ("script", "no_retry")
     hooks = hooks or {}
     sense = hooks.get("sense", sense_cup)
     rng = random.Random(seed)
@@ -370,8 +374,12 @@ def run_episode(seed, scenario, overrides, trace=None, hooks=None):
         if scenario == "椅子被挪" and abs(t - CHAIR_T) < DT / 2:
             u = unit(robot, cup)
             chairs[0] = (min(8.8, max(1.2, robot[0] + CHAIR_AHEAD * u[0])), min(5.1, max(0.9, robot[1] + CHAIR_AHEAD * u[1])))
-        if scenario == "杯子被挪" and abs(t - CUP_T) < DT / 2 and not holding:
-            cup = jump_target(cup, jump_angle, chairs)
+        if scenario == "杯子被挪" and abs(t - CUP_T) < DT / 2:
+            before = cup
+            if not holding:
+                cup = jump_target(cup, jump_angle, chairs)
+            if "on_move" in hooks:
+                hooks["on_move"](holding, before, cup)
 
         z, sigma = sense(robot, cup, chairs, sense_rng)
         est, std = est_model.update(z, sigma, cup)
@@ -416,9 +424,9 @@ def run_episode(seed, scenario, overrides, trace=None, hooks=None):
                     arrived = not cmd_queue
 
             if arrived and mode == "approach":
-                if cfg["planner"] != "script" and dist(belief, est) > STAND_OFF + 0.1:
+                if check_before and dist(belief, est) > STAND_OFF + 0.1:
                     path = None
-                elif cfg["planner"] == "script" or std <= STD_GATE:
+                elif not check_before or std <= STD_GATE:
                     mode, grasp_timer, path, grasp_est = "grasp", GRASP_STEPS, None, est
                     grasp_attempts += 1
             elif arrived and mode == "carry":
@@ -432,7 +440,7 @@ def run_episode(seed, scenario, overrides, trace=None, hooks=None):
             grasp_timer -= 1
             if grasp_timer == 0:
                 holding = dist(robot, cup) <= ARM_REACH and dist(grasp_est, cup) <= GRIP_TOL and grasp_rng.random() > P_SLIP
-                mode = "carry" if (cfg["planner"] == "script" or holding) else "approach"
+                mode = "carry" if (not retry_after or holding) else "approach"
                 path = None
                 if hasattr(est_model, "on_grasp"):
                     est_model.on_grasp(grasp_est, cup)

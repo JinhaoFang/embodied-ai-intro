@@ -1,6 +1,6 @@
 # 第 6 章实验记录：只改方块初始位置
 
-> 执行者：Agent，2026-10-16。学习者未复核。本页是第 6 章的证据来源。第 1 节是预实验之后、正式运行之前写下的设计；运行后只改过一处：1.3 节最后一句对 B 范围的描述写错了（原写“覆盖预实验扫过的整个区域”），审查时更正，设计本身未改。正式运行前没有做版本提交，所以“先写设计、后运行”这个顺序只有 Agent 的会话记录可证，没有独立的版本证据。运行结果从第 2 节开始。
+> 执行者：Agent，2026-10-16。学习者未复核。本页是[第 6 章](../chapters/ch06.md)与[附录 C](../chapters/appendix-c.md)的证据来源。第 1 节是预实验之后、正式运行之前写下的设计；运行后只改过一处：1.3 节最后一句对 B 范围的描述写错了（原写“覆盖预实验扫过的整个区域”），审查时更正，设计本身未改。正式运行前没有做版本提交，所以“先写设计、后运行”这个顺序只有 Agent 的会话记录可证，没有独立的版本证据。复现命令在第 2 节，结果从第 3 节开始。
 >
 > 2026-10-18 起章节改称“第 N 章”，脚本随之改名（运行时的文件名是 `w06_position_sweep.py` 与 `w05_pick_place_variants.py`），运行与统计的代码未变，只有画图部分换成了全书共享的样式；日志前缀仍是 `[w05]`。下文命令已换成新文件名。
 
@@ -49,7 +49,15 @@ A 的范围借用了 Isaac Lab 举方块任务（`contrib/lift`）重置时摆�
 
 ## 2. 怎样复现
 
-在 Isaac Sim 安装目录下（Windows；Linux 把 `.bat` 换成 `.sh`），用 Isaac Sim 自带的 Python 运行批量脚本。`<仓库>` 换成本仓库的路径：
+上文设计中的高度 0.025 m 指方块中心的 z 坐标，方块边长为 0.05 m。只读已有记录时，在仓库根目录执行下列命令。用 Python 标准库即可核对两批成功率和网格结果，`--fixed` 只给固定网格报通过比例。
+
+```bash
+python3 -IB experiments/ch06_position_sweep.py summary experiments/data/ch06/A.csv
+python3 -IB experiments/ch06_position_sweep.py summary experiments/data/ch06/B.csv
+python3 -IB experiments/ch06_position_sweep.py summary --fixed experiments/data/ch06/pilot-grid.csv
+```
+
+重新运行需要 Isaac Sim。以下是 Windows 命令示例，在安装目录下执行。为这次运行选择新的结果文件和日志目录，避免与旧记录混用。`<仓库>` 换成本仓库的路径：
 
 ```bat
 python.bat <仓库>\experiments\ch06_position_sweep.py plan --seed 1 --n 50 --x 0.40 0.60 --y -0.25 0.25
@@ -63,7 +71,7 @@ python.bat <仓库>\experiments\ch06_position_sweep.py summary A.csv
 
 ## 3. 预实验结果（不计入正式结果）
 
-7×7 网格 49 局：成功 20 局；失败 29 局，其中 26 局在 APPROACH_PICK 超时，2 局在 LIFT 超时、1 局在 GRASP 超时（后 3 局都在 x = 0.75 那一排）。数据：[`pilot-grid.csv`](../../experiments/data/ch06/pilot-grid.csv)；位置图见章节图 6.2。
+7×7 网格 49 局：成功 20 局；失败 29 局，其中 26 局在 APPROACH_PICK 超时，2 局在 LIFT 超时、1 局在 GRASP 超时（后 3 局都在 x = 0.75 那一排）。数据：[`pilot-grid.csv`](../../experiments/data/ch06/pilot-grid.csv)；位置图见[图 6.3](../assets/fig-6-3-pilot-grid.svg)。
 
 离底座近的 5 个失败点（x 0.25–0.35，y −0.15–0.15）到时限时手离目标位置还差 0.22–0.36 m、朝向差 1.43–1.57 rad；其余 21 个 APPROACH_PICK 失败的位置差在 0.026–0.108 m 之间。
 
@@ -74,7 +82,7 @@ python.bat <仓库>\experiments\ch06_position_sweep.py summary A.csv
 | A | 50 | 0 | 45 | 90.0% | 78.6%–95.7% | APPROACH_PICK 超时 5 |
 | B | 50 | 0 | 22 | 44.0% | 31.2%–57.7% | APPROACH_PICK 超时 28 |
 
-数据：[`A.csv`](../../experiments/data/ch06/A.csv)、[`B.csv`](../../experiments/data/ch06/B.csv)。
+数据见 [`A.csv`](../../experiments/data/ch06/A.csv)、[`B.csv`](../../experiments/data/ch06/B.csv)，位置与判分对应[图 6.4](../assets/fig-6-4-conditions-a-b.svg)。B 独立抽样。B 中落在 A 范围内的 11 局不能和 A 逐局配对。
 
 - A 的 5 个失败位置：(0.580, −0.235)、(0.599, 0.180)、(0.576, 0.173)、(0.597, 0.047)、(0.591, −0.247)；到时限时位置差 0.065–0.088 m，朝向差 0.59–1.00 rad。
 - A 按 x 分段：x < 0.5 的 21 局全部成功；0.5 ≤ x < 0.6 的 29 局成功 24 局。
@@ -96,7 +104,7 @@ A、B 里全部 33 个在 APPROACH_PICK 超时的位置，加 `--timeout-scale 3
 | A 的失败位置 | 5 | 0 | 5 |
 | B 的失败位置 | 28 | 1 | 27 |
 
-- 唯一成功的是 B 的 (0.363, 0.338)：5 秒时位置差 0.026 m；放宽后第 328 圈（5.467 秒）走完 APPROACH_PICK，第 627 圈控制器完成，第 657 圈放稳，三道关全部通过。
+- 唯一成功的是 B 的 (0.363, 0.338)，对应 `B.csv` 的 `index=45` 和 `B-timeout3.csv` 的 `index=25`。重跑按位置配对，索引从 0 重新编号。原时限 5 秒结束时位置差 0.026 m。放宽后第 328 圈（5.467 秒）走完 APPROACH_PICK，第 627 圈控制器完成，第 657 圈放稳，三道关全部通过。
 - 其余 32 个：15 秒到时位置差 0.027–0.301 m；与 5 秒时相比，28 个变化在 ±1 cm 以内（其中 25 个略有增大），3 个缩小了 1.4–3.7 cm，1 个增大 1.07 cm，都没有进入 1.5 cm 的到位标准。
 - 结论：延长到 15 秒后 32/33 个位置仍然失败，多数终点误差变化很小，在这个时限范围内不是“时间不够”能解释的。只看了 5 秒和 15 秒两个时刻，没有记录轨迹，不能证明更长时间也到不了；原因（关节限位、运动生成器的局部平衡点或其他）未区分。
 
@@ -113,7 +121,7 @@ A、B 里全部 33 个在 APPROACH_PICK 超时的位置，加 `--timeout-scale 3
 ## 8. 局限
 
 - 全部运行由 Agent 在一台机器上完成（Isaac Sim 6.2.0，Windows 官方安装包，物理在 CPU 上算），从 WSL 调起；批量脚本没有在 Windows 原生命令行里运行过；学习者未复核。
-- 每个位置只跑一次；重复性只抽查了 5 局。
+- 正式抽样各 50 局。另有网格 49 局、重复 5 局、放宽时限后重测 33 局，合计 187 条有效记录。后两组复用原位置，不能并入两项成功率的分母。
 - 卡住的原因未诊断（见第 6 节）。
 - 条件 A 只借了 Isaac Lab 举方块任务的范围数值，场景不同。
 - 条件 B 的范围包含放置目标附近，方块开局离目标很近时任务较容易。

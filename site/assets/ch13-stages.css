@@ -1,0 +1,31 @@
+/* 每个点为一张由不同种子训练的表。实心、空心与小点各代表一种经历。 */
+.rl .rl-path { stroke: var(--g5); stroke-width: 2.4; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.rl .rl-zone { stroke: var(--g4); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+.rl .rl-grip { stroke: var(--g5); stroke-width: 1.75; fill: none; }
+.rl .rl-range, .rl .st-extra { max-width: var(--measure); margin: 0 auto; }
+.rl .rl-range { display: flex; align-items: center; gap: 14px; font: 13px var(--sans); color: var(--ink-2); }
+.rl .rl-range input { min-height: 36px; min-width: 0; flex: 1; accent-color: var(--ink); cursor: ew-resize; }
+.rl .rl-range output { width: 58px; font: 13px var(--mono); color: var(--ink); text-align: right; }
+.rl .st-bar, .rl .rl-opts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.rl .st-bar button, .rl .rl-opts button { padding-inline: 11px; }
+.rl .rl-opts { justify-content: space-between; margin: 12px 0 18px; }
+.rl .rl-group { text-align: center; margin: 12px auto; font-variant-numeric: tabular-nums; }
+.rl .rl-group b { font: 700 19px var(--serif); }
+.rl .rl-seeds { display: grid; grid-template-columns: repeat(10, 1fr); max-width: 480px; margin: 8px auto; }
+.rl .rl-seeds button { background: none; border: 0; color: var(--ink); margin: 0; padding: 0; height: 30px; position: relative; display: grid; place-items: center; cursor: pointer; }
+.rl .rl-seeds button::before, .rl .rl-key span::before { display: inline-block; box-sizing: border-box; content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--g3); }
+.rl .rl-seeds button.tried::before, .rl .rl-key span:nth-child(2)::before { width: 12px; height: 12px; background: transparent; border: 1.6px solid var(--g5); }
+.rl .rl-seeds button.picked::before, .rl .rl-key span:last-child::before { width: 12px; height: 12px; background: var(--ink); }
+.rl .rl-seeds button[aria-pressed=true]::after, .rl .rl-seeds button:hover::after { content: ""; position: absolute; border-radius: 50%; width: 21px; height: 21px; border: 2px solid var(--cup); }
+.rl .rl-key { display: flex; flex-wrap: wrap; gap: 3px 18px; justify-content: center; align-items: center; color: var(--ink-2); font-size: 12.5px; margin-bottom: 12px; }
+.rl .rl-key span { display: inline-flex; align-items: center; gap: 6px; }
+@container (max-width: 555px) {
+  .rl .st-seg button { padding-inline: 9px; font-size: 13px; }
+  .rl .rl-key { gap: 4px 12px; }
+}
+@container (max-width: 365px) {
+  .rl .st-seg button { padding-inline: 7px; font-size: 12.5px; }
+  .rl .rl-group b { font-size: 16px; }
+  .rl .rl-key { font-size: 12px; gap: 3px 9px; }
+  .rl .t.rl-detail { font-size: 12px; }
+}

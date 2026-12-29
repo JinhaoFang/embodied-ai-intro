@@ -1,0 +1,12 @@
+#shift05, #settle05, #queue05 { margin-block: 1.5em 1.8em; }
+#shift05 { margin-top: 0; }
+#fig-5-2 .st-btn:disabled { opacity: .48; cursor: default; }
+#fig-5-3 .waypoint05 { cursor: pointer; outline: none; }
+#fig-5-3 .waypoint05:is(:focus-visible, :hover) circle { stroke: var(--ink); stroke-width: 2; }
+#fig-5-4 .tick05 { stroke: var(--cup-in); stroke-width: 2; fill: none; }
+#fig-5-4 .st-svg, #fig-5-2 .st-svg { touch-action: pan-y; }
+#settle05 .st-bar, #queue05 .st-bar, #fig-5-3 .st-bar { row-gap: 8px; }
+@container (max-width: 440px) {
+  :is(#settle05, #queue05, #fig-5-3) .st-btn { font-size: 13px; padding-inline: 9px; }
+  #queue05 .st-bar { display: grid; grid-template-columns: repeat(2, 1fr); }
+}

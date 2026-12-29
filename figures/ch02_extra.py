@@ -248,14 +248,14 @@ def drive_chain():
                title="控制器输出的力矩要经过驱动器、电机和减速器，才变成关节的转动",
                subtitle="编码器把实际角度送回控制器，构成关节自己的闭环，比“观测 → 策略 → 动作”那一圈快得多",
                evidence="归纳 · Modern Robotics 8.9 节，未核对实际电机",
-               alt=("从左到右：控制器算出力矩指令，等于电流指令；驱动器调整电压使电流达到要求；电机输出力矩；减速器放大力矩、降低转速；"
+               alt=("从左到右：控制器算出力矩指令，再换算为电流指令；驱动器调整电压使电流达到要求；电机输出力矩；减速器放大力矩、降低转速；"
                     "关节转动。编码器测出实际角度和速度，送回控制器。控制器的目标来自轨迹生成。"))
     bw, gap, y, bh = 140, 43, 148, 66
     xs = [24 + i * (bw + gap) for i in range(5)]
     items = [("控制器", None, "policy"), ("驱动器", "放大器", "env"), ("电机", None, "env"), ("减速器", None, "env"), ("关节", "转动", "env")]
     for x, (label, sub, role) in zip(xs, items):
         f.box(x, y, bw, bh, label, sub=sub, role=role)
-    labels = ["力矩指令\n= 电流指令", "调电压\n让电流达标", "输出力矩\n小而转得快", "力矩放大\n转速降低"]
+    labels = ["把力矩指令\n换算为电流指令", "调电压\n让电流达标", "输出力矩\n小而转得快", "力矩放大\n转速降低"]
     for i, text in enumerate(labels):
         a, b = (xs[i] + bw, y + bh / 2), (xs[i + 1], y + bh / 2)
         f.arrow([a, b])

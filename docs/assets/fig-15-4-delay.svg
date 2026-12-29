@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 452" width="920" height="452" role="img" aria-labelledby="t d">
+<!-- 由 figures/ 或 experiments/ 中的源文件生成，改图请改源文件后运行 python3 figures/build.py；样式见 tools/figstyle.py -->
+<title id="t">纠偏用的读数越旧，能稳定使用的增益范围越小</title>
+<desc id="d">增益为 0.5 时，无延迟的偏差平滑下降，延迟 4 步时振荡越来越大。网格上最快的稳定候选在延迟 4 步和 8 步时分别用 11 步和 20 步。</desc>
+<rect width="920" height="452" fill="#FFFFFF"/>
+<text x="24" y="38" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1F2328">纠偏用的读数越旧，能稳定使用的增益范围越小</text>
+<text x="24" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A">左侧初始偏差 1，每步扣掉所读偏差的一半。右侧分别重选增益，比较候选网格上最快的修正步数</text>
+<path d="M81.0,339.0 L446.0,339.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="343.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">-2</text>
+<path d="M81.0,293.6 L446.0,293.6" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="297.6" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">-1</text>
+<path d="M81.0,248.2 L446.0,248.2" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="252.2" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">0</text>
+<path d="M81.0,202.8 L446.0,202.8" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="206.8" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">1</text>
+<path d="M81.0,157.4 L446.0,157.4" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="161.4" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">2</text>
+<path d="M81.0,112.0 L446.0,112.0" stroke="#D0D7DE" stroke-width="1"/>
+<text x="73.0" y="116.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">3</text>
+<text x="81.0" y="359.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">0</text>
+<text x="202.7" y="359.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">5</text>
+<text x="324.3" y="359.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">10</text>
+<text x="446.0" y="359.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="middle">15</text>
+<path d="M81.0,112.0 L81.0,339.0 L446.0,339.0" fill="none" stroke="#8C959F" stroke-width="1"/>
+<polyline points="81.0,202.8 105.3,225.5 129.7,236.9 154.0,242.5 178.3,245.4 202.7,246.8 227.0,247.5 251.3,247.8 275.7,248.0 300.0,248.1 324.3,248.2 348.7,248.2 373.0,248.2 397.3,248.2 421.7,248.2 446.0,248.2" fill="none" stroke="#0072B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="81.0,202.8 105.3,225.5 129.7,248.2 154.0,270.9 178.3,293.6 202.7,316.3 227.0,327.6 251.3,327.6 275.7,316.3 300.0,293.6 324.3,259.6 348.7,219.8 373.0,180.1 397.3,146.1 421.7,123.4 446.0,117.7" fill="none" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="263.5" y="381.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle">步数</text>
+<text x="37.0" y="225.5" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#57606A" text-anchor="middle" transform="rotate(-90 37.0 225.5)">偏差</text>
+<circle cx="81.0" cy="202.8" r="3" fill="#0072B2"/>
+<circle cx="105.3" cy="225.5" r="3" fill="#0072B2"/>
+<circle cx="129.7" cy="236.9" r="3" fill="#0072B2"/>
+<circle cx="154.0" cy="242.5" r="3" fill="#0072B2"/>
+<circle cx="178.3" cy="245.4" r="3" fill="#0072B2"/>
+<circle cx="202.7" cy="246.8" r="3" fill="#0072B2"/>
+<circle cx="227.0" cy="247.5" r="3" fill="#0072B2"/>
+<circle cx="251.3" cy="247.8" r="3" fill="#0072B2"/>
+<circle cx="275.7" cy="248.0" r="3" fill="#0072B2"/>
+<circle cx="300.0" cy="248.1" r="3" fill="#0072B2"/>
+<circle cx="324.3" cy="248.2" r="3" fill="#0072B2"/>
+<circle cx="348.7" cy="248.2" r="3" fill="#0072B2"/>
+<circle cx="373.0" cy="248.2" r="3" fill="#0072B2"/>
+<circle cx="397.3" cy="248.2" r="3" fill="#0072B2"/>
+<circle cx="421.7" cy="248.2" r="3" fill="#0072B2"/>
+<circle cx="446.0" cy="248.2" r="3" fill="#0072B2"/>
+<text x="95.0" y="411.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#0072B2" text-anchor="start" font-weight="700">无延迟 · 虚线</text>
+<circle cx="81.0" cy="202.8" r="3" fill="#D55E00"/>
+<circle cx="105.3" cy="225.5" r="3" fill="#D55E00"/>
+<circle cx="129.7" cy="248.2" r="3" fill="#D55E00"/>
+<circle cx="154.0" cy="270.9" r="3" fill="#D55E00"/>
+<circle cx="178.3" cy="293.6" r="3" fill="#D55E00"/>
+<circle cx="202.7" cy="316.3" r="3" fill="#D55E00"/>
+<circle cx="227.0" cy="327.6" r="3" fill="#D55E00"/>
+<circle cx="251.3" cy="327.6" r="3" fill="#D55E00"/>
+<circle cx="275.7" cy="316.3" r="3" fill="#D55E00"/>
+<circle cx="300.0" cy="293.6" r="3" fill="#D55E00"/>
+<circle cx="324.3" cy="259.6" r="3" fill="#D55E00"/>
+<circle cx="348.7" cy="219.8" r="3" fill="#D55E00"/>
+<circle cx="373.0" cy="180.1" r="3" fill="#D55E00"/>
+<circle cx="397.3" cy="146.1" r="3" fill="#D55E00"/>
+<circle cx="421.7" cy="123.4" r="3" fill="#D55E00"/>
+<circle cx="446.0" cy="117.7" r="3" fill="#D55E00"/>
+<text x="272.0" y="411.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#D55E00" text-anchor="start" font-weight="700">延迟 4 步 · 实线</text>
+<text x="531.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">延迟</text>
+<text x="628.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">稳定上界约</text>
+<text x="750.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">选中增益</text>
+<text x="845.0" y="111.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">修正</text>
+<text x="531.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">0 步</text>
+<text x="628.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">2.0000</text>
+<text x="750.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.955</text>
+<text x="845.0" y="156.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">1 步</text>
+<text x="531.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">1 步</text>
+<text x="628.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">1.0000</text>
+<text x="750.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.310</text>
+<text x="845.0" y="201.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">4 步</text>
+<text x="531.0" y="246.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">2 步</text>
+<text x="628.0" y="246.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.6180</text>
+<text x="750.0" y="246.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.200</text>
+<text x="845.0" y="246.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">6 步</text>
+<text x="531.0" y="291.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">4 步</text>
+<text x="628.0" y="291.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.3473</text>
+<text x="750.0" y="291.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.110</text>
+<text x="845.0" y="291.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">11 步</text>
+<text x="531.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle">8 步</text>
+<text x="628.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.1845</text>
+<text x="750.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#57606A" text-anchor="middle">0.060</text>
+<text x="845.0" y="336.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="700">20 步</text>
+<text x="512.0" y="384.0" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#57606A" text-anchor="start">稳定要求增益为正，且严格低于未舍入的上界。</text>
+<text x="900" y="427" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#57606A" text-anchor="end">计算 · 一维线性递推，200 步判定</text>
+</svg>

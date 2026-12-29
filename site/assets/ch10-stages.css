@@ -1,0 +1,41 @@
+.motion .m-link { fill: none; stroke: var(--g3); stroke-linecap: round; stroke-linejoin: round; }
+.motion .m-link.core { stroke: var(--g1); }
+.motion .m-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.motion .m-guide { stroke: var(--g3); stroke-width: 1.5; stroke-dasharray: 4 5; fill: none; }
+.motion .m-map { fill: transparent; cursor: crosshair; touch-action: none; }
+.motion .m-map:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.motion .m-map.by-pointer { outline: none; }
+.motion .m-clock { display: flex; align-items: center; max-width: var(--measure); margin: auto; gap: 16px; font-variant-numeric: tabular-nums; }
+.motion .m-clock input { flex: 1; min-width: 0; height: 32px; accent-color: var(--ink); cursor: ew-resize; }
+.motion .m-clock output { min-width: 4ch; text-align: right; }
+.motion .m-hint { margin: 4px auto !important; max-width: var(--measure); color: var(--ink-2); font-size: 13px; }
+.motion .m-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.motion .st-btn:disabled { opacity: .5; cursor: default; }
+.motion .st-btn, .motion .st-seg button { padding-inline: 12px; }
+.motion .st-bar { max-width: 100%; }
+.motion .m-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+@container (max-width: 370px) {
+  .motion .st-seg button, .motion .st-btn { padding-inline: 9px; }
+}
+
+.m-stops .st-bar { max-width: var(--measure); margin: 16px auto 8px; gap: 10px 24px; }
+.m-stops .st-seg button { padding-inline: clamp(6px, 2.5cqw, 14px); }
+.m-stops .t.m-name { font-size: 12px; }
+.m-stops .st-foot { margin-top: 0; }
+.m-stops .m-status { display: block; margin-bottom: 6px; font: 600 16px/1.5 var(--mono); }
+
+@media (max-width: 440px) {
+  .prose p[align="center"]:has(sub) { font-size: clamp(13px, 4vw, 17px); }
+}
+
+/* 只给排错表换行，窄屏把同一现象的四列连续排在一起。 */
+#延伸照着源码找这次失败 ~ .table-wrap td code { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  #延伸照着源码找这次失败 ~ .table-wrap th:first-child { width: 25%; }
+}
+@media (max-width: 760px) {
+  #延伸照着源码找这次失败 ~ .table-wrap thead { display: none; }
+  #延伸照着源码找这次失败 ~ .table-wrap tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  #延伸照着源码找这次失败 ~ .table-wrap td { display: block; border: 0; padding: 3px 0; }
+  #延伸照着源码找这次失败 ~ .table-wrap td + td::before { content: attr(data-label) "　"; color: var(--ink-3); }
+}

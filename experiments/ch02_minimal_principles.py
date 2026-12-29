@@ -1,6 +1,6 @@
 """第 2 章最小原理实验：两连杆平面机械臂的正/逆运动学 + 单关节 PD / PID 控制数值仿真。
 
-用途：为 docs/chapters/ch02.md 第 4、5、10 节提供数字，并生成图 2.6、图 2.7、图 2.8、图 2.11。
+用途：为 docs/chapters/ch02.md 第 4、5、8 节提供数字，并生成图 2.6、图 2.7、图 2.8、图 2.11。
 依赖：仅 Python 3 标准库（math、csv、argparse、pathlib），无随机数，结果确定。
 运行：python3 experiments/ch02_minimal_principles.py --out docs/assets
       其他用法：--fk 90 -90（给关节角求手的位置）、--ik 0.25 0.3（给位置求关节角）、
